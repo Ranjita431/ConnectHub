@@ -1,14 +1,26 @@
 "use client"
 
 import { useState, type FormEvent } from "react"
-import { Check, LockKeyhole, UserRound, Bell } from "lucide-react"
+import {
+  Check,
+  LockKeyhole,
+  UserRound,
+  Bell,
+  Palette,
+  ShieldCheck,
+} from "lucide-react"
 import { DemoNote } from "@/components/features/shared/demo-note"
 import { PageHeader } from "@/components/features/shared/page-header"
 import { Avatar } from "@/components/ui/avatar"
 import { useDemoPlatform } from "@/lib/demo-platform-state"
 import type { DemoPlatformState, DemoPreferences } from "@/lib/demo-platform"
 
-type SettingsTab = "profile" | "notifications" | "privacy"
+type SettingsTab =
+  | "profile"
+  | "notifications"
+  | "privacy"
+  | "appearance"
+  | "security"
 type EmailPreference = Exclude<keyof DemoPreferences, "profileVisibility">
 
 const emailPreferences: {
@@ -46,6 +58,8 @@ const tabItems: {
   { id: "profile", label: "Profile", icon: UserRound },
   { id: "notifications", label: "Notifications", icon: Bell },
   { id: "privacy", label: "Privacy", icon: LockKeyhole },
+  { id: "appearance", label: "Appearance", icon: Palette },
+  { id: "security", label: "Password & security", icon: ShieldCheck },
 ]
 
 function SettingRow({
@@ -86,7 +100,13 @@ function getTabDescription(state: DemoPlatformState, tab: SettingsTab) {
   if (tab === "notifications") {
     return "Choose which email updates you'd like to receive in this demo."
   }
-  return "Set a simple visibility preference for your profile."
+  if (tab === "privacy") {
+    return "Set a simple visibility preference for your profile."
+  }
+  if (tab === "appearance") {
+    return "Preview the page density and accent style used in this frontend demo."
+  }
+  return "Review the demo security controls; no account password is changed."
 }
 
 export function SettingsPage() {
@@ -97,6 +117,8 @@ export function SettingsPage() {
   const [bio, setBio] = useState(state.profile.bio)
   const [interests, setInterests] = useState(state.profile.interests.join(", "))
   const [status, setStatus] = useState("")
+  const [compactAppearance, setCompactAppearance] = useState(false)
+  const [securityStatus, setSecurityStatus] = useState("")
   const activeTabInfo = tabItems.find((tab) => tab.id === activeTab)!
 
   function saveProfile(event: FormEvent<HTMLFormElement>) {
@@ -327,6 +349,102 @@ export function SettingsPage() {
                 profiles can see.
               </p>
             </fieldset>
+          )}
+
+          {activeTab === "appearance" && (
+            <div className="space-y-5 p-5 sm:p-7">
+              <SettingRow
+                label="Compact cards"
+                description="Use tighter spacing for cards and list items in this frontend preview."
+                checked={compactAppearance}
+                onChange={setCompactAppearance}
+              />
+              <div className="grid gap-3 sm:grid-cols-2">
+                <div className="rounded-2xl border border-hub-primary-border bg-hub-primary-wash p-4">
+                  <p className="text-[10px] font-semibold tracking-[0.12em] text-hub-primary uppercase">
+                    Pink palette
+                  </p>
+                  <div className="mt-3 flex gap-2">
+                    <span className="size-8 rounded-full bg-[#FFF5F8] ring-1 ring-hub-primary-border" />
+                    <span className="size-8 rounded-full bg-[#FFDCEB]" />
+                    <span className="size-8 rounded-full bg-[#E9B5D1]" />
+                    <span className="size-8 rounded-full bg-[#BD83C9]" />
+                    <span className="size-8 rounded-full bg-[#8151A5]" />
+                    <span className="size-8 rounded-full bg-[#482A60]" />
+                  </div>
+                </div>
+                <div
+                  className={`rounded-2xl border border-hub-divider bg-white transition-[padding] ${
+                    compactAppearance ? "p-3" : "p-5"
+                  }`}
+                >
+                  <p className="text-sm font-semibold text-hub-heading">
+                    Card preview
+                  </p>
+                  <p className="mt-1.5 text-xs leading-5 text-hub-muted">
+                    {compactAppearance
+                      ? "Compact spacing is enabled."
+                      : "Comfortable spacing is enabled."}
+                  </p>
+                </div>
+              </div>
+              <p className="text-[10px] leading-5 text-hub-placeholder">
+                Appearance choices stay local to this component session.
+              </p>
+            </div>
+          )}
+
+          {activeTab === "security" && (
+            <form
+              className="space-y-5 p-5 sm:p-7"
+              onSubmit={(event) => {
+                event.preventDefault()
+                setSecurityStatus(
+                  "Demo confirmed. No password was sent or changed.",
+                )
+              }}
+            >
+              <div className="grid gap-4 sm:grid-cols-2">
+                <label className="space-y-1.5 text-xs font-medium text-hub-body-muted">
+                  New password
+                  <input
+                    type="password"
+                    minLength={8}
+                    required
+                    placeholder="At least 8 characters"
+                    className="h-10 w-full rounded-lg border border-hub-border-control bg-hub-input-surface px-3 text-sm font-normal text-hub-ink outline-none focus:border-hub-primary-light focus:ring-3 focus:ring-hub-accent/10"
+                  />
+                </label>
+                <label className="space-y-1.5 text-xs font-medium text-hub-body-muted">
+                  Confirm password
+                  <input
+                    type="password"
+                    minLength={8}
+                    required
+                    placeholder="Repeat password"
+                    className="h-10 w-full rounded-lg border border-hub-border-control bg-hub-input-surface px-3 text-sm font-normal text-hub-ink outline-none focus:border-hub-primary-light focus:ring-3 focus:ring-hub-accent/10"
+                  />
+                </label>
+              </div>
+              <div className="flex flex-wrap items-center gap-3 border-t border-hub-divider pt-5">
+                <button
+                  type="submit"
+                  className="inline-flex min-h-10 items-center rounded-full bg-hub-primary px-5 text-xs font-semibold text-white transition-colors hover:bg-hub-primary-hover"
+                >
+                  Update demo password
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setSecurityStatus("")}
+                  className="min-h-10 rounded-full px-4 text-xs font-semibold text-hub-muted hover:bg-hub-primary-wash"
+                >
+                  Cancel
+                </button>
+                <span aria-live="polite" className="text-xs text-hub-success">
+                  {securityStatus}
+                </span>
+              </div>
+            </form>
           )}
         </section>
       </div>

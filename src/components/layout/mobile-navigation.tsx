@@ -19,7 +19,7 @@ export function MobileNavigation() {
   return (
     <nav
       aria-label="Mobile navigation"
-      className="border-hub-border-subtle fixed inset-x-0 bottom-0 z-40 border-t bg-hub-surface/95 px-1.5 pt-1.5 pb-[env(safe-area-inset-bottom)] backdrop-blur-md lg:hidden"
+      className="fixed inset-x-0 bottom-0 z-40 border-t border-hub-primary-border/60 bg-white/95 px-1.5 pt-1.5 pb-[env(safe-area-inset-bottom)] shadow-[0_-8px_30px_rgba(72,42,96,0.06)] backdrop-blur-md lg:hidden"
     >
       <div className="mx-auto flex max-w-lg items-center justify-around">
         {navigation.map((item) => {

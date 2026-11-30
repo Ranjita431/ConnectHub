@@ -31,7 +31,7 @@ export function AppSidebar() {
   const { state } = useDemoPlatform()
 
   return (
-    <aside className="border-hub-border-subtle sticky top-0 hidden h-screen w-64 shrink-0 flex-col border-r bg-hub-surface-warm px-4 py-6 lg:flex">
+    <aside className="sticky top-0 hidden h-screen w-64 shrink-0 flex-col border-r border-hub-primary-border/60 bg-white/95 px-4 py-6 shadow-[6px_0_24px_rgba(72,42,96,0.025)] lg:flex">
       <Link
         href="/"
         aria-label="ConnectHub home"
