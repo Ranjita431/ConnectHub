@@ -37,7 +37,7 @@ export function ConnectionActionButton({ personId }: { personId: string }) {
         type="button"
         aria-pressed="true"
         onClick={() => actions.cancelConnectionRequest(personId)}
-        className="text-hub-primary-muted hover:bg-hub-surface-soft inline-flex min-h-9 items-center gap-1.5 rounded-full border border-[#e1dcef] px-3 text-[11px] font-semibold"
+        className="text-hub-primary-muted hover:bg-hub-surface-soft inline-flex min-h-9 items-center gap-1.5 rounded-full border border-[#eaeaea] px-3 text-[11px] font-semibold"
       >
         Pending
       </button>

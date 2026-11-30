@@ -141,7 +141,7 @@ export const demoPeople: DemoPerson[] = [
     role: "Product designer",
     bio: "Design-minded, always reading, and happiest when ideas become useful things.",
     interests: ["Design", "Books", "Creative tools"],
-    color: "bg-[#e5e0f5] text-[#5b4a9b]",
+    color: "bg-hub-primary-soft text-hub-primary-deep",
   },
   {
     id: "maya-chen",
@@ -157,7 +157,7 @@ export const demoPeople: DemoPerson[] = [
     role: "Librarian",
     bio: "Connecting people with books they didn't know they needed.",
     interests: ["Reading", "Local history", "Film"],
-    color: "bg-[#e5e0f5] text-[#5b4a9b]",
+    color: "bg-hub-primary-soft text-hub-primary-deep",
   },
   {
     id: "avery-brooks",

@@ -88,7 +88,7 @@ export function CommunityDiscovery() {
                     }
                     className={`focus-visible:outline-hub-primary inline-flex h-8 shrink-0 items-center gap-1.5 rounded-full px-3 text-[10px] font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 motion-reduce:transition-none ${
                       isJoined
-                        ? "text-hub-primary bg-[#e9e5fa]"
+                        ? "text-hub-primary bg-hub-primary-soft"
                         : "bg-hub-night-soft hover:bg-hub-primary text-white"
                     }`}
                   >

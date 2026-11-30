@@ -63,7 +63,7 @@ export function AppSidebar() {
                   className={`relative flex min-h-11 items-center gap-3 rounded-xl px-3 text-[13px] font-medium transition-colors ${
                     isActive
                       ? "bg-hub-primary-faint text-hub-primary before:bg-hub-focus before:absolute before:top-2.5 before:bottom-2.5 before:left-0 before:w-[3px] before:rounded-full"
-                      : "hover:bg-hub-lavender-surface hover:text-hub-ink text-[#68656f]"
+                      : "hover:bg-hub-primary-wash hover:text-hub-ink text-[#68656f]"
                   } focus-visible:outline-hub-accent focus-visible:outline-2 focus-visible:outline-offset-2 motion-reduce:transition-none`}
                 >
                   <Icon
@@ -84,7 +84,7 @@ export function AppSidebar() {
             className={`flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-medium transition-colors ${
               pathname === "/settings"
                 ? "bg-hub-primary-faint text-hub-primary"
-                : "hover:bg-hub-lavender-surface hover:text-hub-ink text-[#68656f]"
+                : "hover:bg-hub-primary-wash hover:text-hub-ink text-[#68656f]"
             } focus-visible:outline-hub-accent focus-visible:outline-2 focus-visible:outline-offset-2 motion-reduce:transition-none`}
           >
             <Settings size={18} strokeWidth={1.8} aria-hidden="true" />

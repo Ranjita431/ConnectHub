@@ -4,15 +4,11 @@ import { HeroIllustration } from "./hero-illustration"
 
 export function LandingHero() {
   return (
-    <section className="relative overflow-hidden" aria-labelledby="hero-title">
-      <div className="mx-auto grid min-h-[640px] max-w-[1320px] items-center gap-6 px-5 py-14 sm:px-8 sm:py-16 lg:min-h-[690px] lg:grid-cols-[1.02fr_0.98fr] lg:gap-4 lg:px-10 lg:py-14">
+    <section className="landingHero" aria-labelledby="hero-title">
+      <div className="landingHeroInner mx-auto grid max-w-[1320px] items-center gap-6 px-5 py-14 sm:px-8 sm:py-16 lg:min-h-[690px] lg:grid-cols-[1.02fr_0.98fr] lg:gap-4 lg:px-10 lg:py-14">
         <div className="relative z-10 max-w-[640px]">
           <p className="text-hub-primary mb-6 inline-flex items-center gap-2 text-[11px] font-semibold tracking-[0.17em] uppercase sm:text-xs">
-            <span
-              className="size-2 rounded-full bg-[#ec8d6b]"
-              aria-hidden="true"
-            />
-            A community for what moves you
+          A community for what moves you
           </p>
           <h1
             id="hero-title"
@@ -49,7 +45,7 @@ export function LandingHero() {
               <ArrowDown size={15} aria-hidden="true" />
             </a>
           </div>
-          <p className="mt-7 text-xs leading-5 text-[var(--landing-muted)]">
+          <p className="heroFootnote">
             A welcoming space for people, ideas, and shared interests.
           </p>
         </div>
@@ -58,12 +54,9 @@ export function LandingHero() {
           <HeroIllustration />
         </div>
       </div>
-      <div className="mx-auto flex max-w-[1320px] items-center gap-4 px-5 pb-7 sm:px-8 lg:px-10">
-        <span className="bg-hub-primary/40 h-px w-10" aria-hidden="true" />
-        <span className="text-[10px] font-semibold tracking-[0.16em] text-[var(--landing-muted)] uppercase">
-          Curiosity brings us together
-        </span>
-      </div>
+     <p className="heroClosingLine mx-auto max-w-[1320px] px-5 sm:px-8 lg:px-10">
+        A little curiosity can open up a whole new circle.
+      </p>
     </section>
   )
 }

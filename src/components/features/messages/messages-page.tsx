@@ -164,7 +164,7 @@ export function MessagesPage() {
                     aria-current={isSelected ? "true" : undefined}
                     onClick={() => chooseConversation(conversation.id)}
                     className={`focus-visible:outline-inset focus-visible:outline-hub-focus flex w-full items-center gap-3 border-b border-[#f1efea] p-4 text-left transition-colors hover:bg-[#faf9fc] focus-visible:outline-2 motion-reduce:transition-none ${
-                      isSelected ? "bg-hub-primary-wash" : ""
+                      isSelected ? "bg-hub-primary-wash"                       : ""
                     }`}
                   >
                     <span className="relative">

@@ -59,12 +59,12 @@ function WelcomePanel({ firstName }: { firstName: string }) {
       >
         <path
           d="M32 43C88 14 166 20 244 55M30 43C75 94 131 118 218 126M244 55C235 82 227 103 218 126"
-          stroke="#d8cbdc"
+          stroke="#e60023"
           strokeOpacity=".42"
           strokeDasharray="3 7"
         />
-        <circle cx="32" cy="43" r="13" fill="#d8cbdc" fillOpacity=".2" />
-        <circle cx="32" cy="43" r="4" fill="#d9d2fa" />
+        <circle cx="32" cy="43" r="13" fill="#e60023" fillOpacity=".12" />
+        <circle cx="32" cy="43" r="4" fill="#e60023" />
         <circle cx="244" cy="55" r="19" fill="#d9c8dc" fillOpacity=".16" />
         <circle cx="244" cy="55" r="5" fill="#e2d4e5" />
         <circle cx="218" cy="126" r="14" fill="#c9959f" fillOpacity=".18" />
@@ -88,7 +88,7 @@ function QuickAccess() {
         <Link
           key={href}
           href={href}
-          className="text-hub-primary focus-visible:outline-hub-primary inline-flex min-h-9 items-center gap-2 rounded-full border border-[#e6e2d9] bg-white/70 px-3 text-xs font-medium transition-colors hover:border-[#c9c0f1] hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 motion-reduce:transition-none"
+          className="text-hub-primary focus-visible:outline-hub-primary inline-flex min-h-9 items-center gap-2 rounded-full border border-[#eaeaea] bg-white/70 px-3 text-xs font-medium transition-colors hover:border-hub-primary-light hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 motion-reduce:transition-none"
         >
           <Icon size={14} aria-hidden="true" />
           {label}

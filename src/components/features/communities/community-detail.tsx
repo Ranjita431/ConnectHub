@@ -64,7 +64,7 @@ export function CommunityDetail({ communityId }: { communityId: string }) {
           <div className="min-w-0">
             <Badge
               variant="outline"
-              className="bg-hub-surface-soft text-hub-primary-muted border-[#e4dfef] text-[10px]"
+              className="bg-hub-surface-soft text-hub-primary-muted border-[#eaeaea] text-[10px]"
             >
               {community.category}
             </Badge>

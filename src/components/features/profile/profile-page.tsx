@@ -49,7 +49,7 @@ export function ProfilePage({ personId }: ProfilePageProps) {
             loading="lazy"
             decoding="async"
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#342e3b]/10 via-transparent to-white/30" />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#111111]/10 via-transparent to-white/30" />
         </div>
         <div className="relative px-5 pt-20 pb-6 sm:px-8">
           <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
@@ -57,7 +57,7 @@ export function ProfilePage({ personId }: ProfilePageProps) {
               <Avatar
                 name={profile.name}
                 size="xl"
-                className="size-[76px] border-4 border-white bg-[#e7e2f5] text-2xl text-[#57499a] shadow-sm"
+                className="size-[76px] border-4 border-white bg-[#f1f1f1] text-2xl text-[#333333] shadow-sm"
               />
               <div className="min-w-0 pb-1">
                 <p className="text-hub-primary-mid text-[10px] font-semibold tracking-[0.16em] uppercase">
@@ -90,7 +90,7 @@ export function ProfilePage({ personId }: ProfilePageProps) {
                   <button
                     type="button"
                     onClick={() => actions.cancelConnectionRequest(personId)}
-                    className="text-hub-primary hover:bg-hub-primary-wash focus-visible:outline-hub-primary inline-flex min-h-10 items-center gap-2 rounded-full border border-[#ded9ef] px-4 text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2"
+                    className="text-hub-primary hover:bg-hub-primary-wash focus-visible:outline-hub-primary inline-flex min-h-10 items-center gap-2 rounded-full border border-[#eaeaea] px-4 text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2"
                   >
                     Request sent · Cancel
                   </button>
@@ -125,7 +125,7 @@ export function ProfilePage({ personId }: ProfilePageProps) {
               <Link
                 key={interest}
                 href="/explore"
-                className="text-hub-primary-strong rounded-full bg-[#f1effb] px-3 py-1.5 text-[10px] font-medium transition-colors hover:bg-[#e8e4f8]"
+                className="text-hub-primary-strong rounded-full bg-hub-primary-soft px-3 py-1.5 text-[10px] font-medium transition-colors hover:bg-hub-primary-hover-wash"
               >
                 {interest}
               </Link>
@@ -219,7 +219,7 @@ export function ProfilePage({ personId }: ProfilePageProps) {
           </section>
           <Link
             href="/connections"
-            className="border-hub-border hover:bg-hub-primary-soft flex items-center gap-3 rounded-2xl border bg-[#f7f5fc] p-4 transition-colors"
+            className="border-hub-border hover:bg-hub-primary-soft flex items-center gap-3 rounded-2xl border bg-[#f7f7f7] p-4 transition-colors"
           >
             <span className="text-hub-primary-mid flex size-9 items-center justify-center rounded-full bg-white">
               <UsersRound size={16} aria-hidden="true" />

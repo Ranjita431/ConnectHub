@@ -38,7 +38,7 @@ export function CommunityCard({
           <div className="min-w-0">
             <Badge
               variant="outline"
-              className="bg-hub-surface-soft text-hub-primary-muted mb-2 border-[#e4dfef] text-[9px]"
+              className="bg-hub-surface-soft text-hub-primary-muted mb-2 border-[#eaeaea] text-[9px]"
             >
               {community.category}
             </Badge>

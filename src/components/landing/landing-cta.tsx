@@ -5,42 +5,39 @@ export function LandingCta() {
   return (
     <section
       id="about"
-      className="bg-hub-night-soft relative isolate overflow-hidden text-white"
+      className="finalCta relative isolate overflow-hidden text-white"
       aria-labelledby="cta-title"
     >
-      <div className="mx-auto grid min-h-[390px] max-w-[1320px] items-center gap-8 px-5 py-16 sm:px-8 sm:py-20 lg:grid-cols-[1fr_auto] lg:px-10 lg:py-24">
-        <div className="relative z-10 max-w-2xl">
-          <p className="text-[10px] font-semibold tracking-[0.18em] text-[#e0d5e5] uppercase">
-            Your next chapter can start small
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        className="finalCtaImage"
+        src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=1800&q=88"
+        alt=""
+        loading="lazy"
+      />
+      <div className="finalCtaOverlay" />
+      <div className="finalCtaInner mx-auto flex min-h-[440px] max-w-[1320px] items-center px-5 py-14 sm:px-8 sm:py-16 lg:px-10 lg:py-20">
+        <div className="relative z-10 max-w-3xl">
+          <p className="text-[10px] font-semibold tracking-[0.18em] text-white/75 uppercase">
+            Your place is waiting
           </p>
           <h2
             id="cta-title"
-            className="editorial-heading mt-4 text-3xl leading-[1.05] sm:text-4xl lg:text-[3.5rem]"
+            className="editorial-heading mt-4 text-[clamp(3rem,7vw,6.5rem)] leading-[0.92]"
           >
-            There&apos;s more out there.
+            Come as you are.
             <br />
-            <span className="ctaAccent">Find it together.</span>
+            <span className="ctaAccent">Find your people.</span>
           </h2>
-          <p className="mt-5 max-w-lg text-sm leading-7 text-white/70 sm:text-base">
-            Bring the things you love. See who you meet along the way.
+          <p className="mt-5 max-w-lg text-sm leading-7 text-white/80 sm:text-base">
+            Bring the things you love. Find the people who make them even
+            better.
           </p>
+          <Link href="/sign-up" className="finalCtaButton">
+            Join ConnectHub
+            <ArrowRight size={16} aria-hidden="true" />
+          </Link>
         </div>
-        <Link
-          href="/sign-up"
-          className="group text-hub-night-soft relative z-10 inline-flex min-h-12 w-fit items-center justify-center gap-3 rounded-full bg-[#eeeaff] px-6 text-sm font-semibold transition duration-200 hover:-translate-y-0.5 hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
-        >
-          Join ConnectHub
-          <ArrowRight
-            size={16}
-            className="transition-transform group-hover:translate-x-0.5"
-            aria-hidden="true"
-          />
-        </Link>
-      </div>
-      <div className="ctaOrbit" aria-hidden="true">
-        <span />
-        <span />
-        <span />
       </div>
     </section>
   )

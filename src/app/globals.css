@@ -133,63 +133,63 @@
   --popover: oklch(0.997 0.004 78);
   --popover-foreground: oklch(0.25 0.016 306);
 
-  /* ConnectHub plum */
-  --primary: oklch(0.47 0.11 302);
+  /* ConnectHub red */
+  --primary: oklch(0.56 0.245 27);
   --primary-foreground: oklch(1 0 0);
 
-  --hub-primary: #685575;
-  --hub-primary-hover: #51415e;
-  --hub-primary-deep: #40324b;
-  --hub-primary-strong: #62506f;
-  --hub-primary-mid: #766385;
-  --hub-primary-muted: #766783;
-  --hub-primary-soft: #f0ebf3;
-  --hub-primary-wash: #f8f5f8;
-  --hub-primary-faint: #e9e2ed;
-  --hub-primary-border: #d8cbdc;
-  --hub-primary-hover-wash: #e2d9e8;
-  --hub-primary-light: #a18cac;
-  --hub-brand-mark: #685575;
-  --hub-accent: #90769b;
-  --hub-canvas: #f8f6f1;
-  --hub-surface: #fffdfa;
-  --hub-surface-warm: #faf7f1;
-  --hub-surface-soft: #f5f0f5;
-  --hub-input-surface: #fcfafb;
-  --hub-neutral-hover: #f2efeb;
-  --hub-ink: #342f38;
-  --hub-title: #302b34;
-  --hub-heading: #45404a;
-  --hub-body: #514c55;
-  --hub-body-muted: #5d5760;
-  --hub-muted: #746e77;
-  --hub-muted-strong: #706b73;
-  --hub-subtle: #706b73;
-  --hub-subtle-alt: #706b73;
-  --hub-placeholder: #706b73;
-  --hub-border: #e8e1dc;
-  --hub-border-control: #e5dfe5;
-  --hub-border-subtle: #eae4df;
-  --hub-divider: #eee9e4;
-  --hub-divider-soft: #f1ece8;
-  --hub-divider-strong: #ece6e1;
-  --hub-focus: #80678f;
+  --hub-primary: #e60023;
+  --hub-primary-hover: #bd001b;
+  --hub-primary-deep: #9d0016;
+  --hub-primary-strong: #c50020;
+  --hub-primary-mid: #d8203a;
+  --hub-primary-muted: #767676;
+  --hub-primary-soft: #fdecef;
+  --hub-primary-wash: #fff5f6;
+  --hub-primary-faint: #fff0f2;
+  --hub-primary-border: #efccd2;
+  --hub-primary-hover-wash: #fbe4e7;
+  --hub-primary-light: #f57b8c;
+  --hub-brand-mark: #e60023;
+  --hub-accent: #e60023;
+  --hub-canvas: #ffffff;
+  --hub-surface: #ffffff;
+  --hub-surface-warm: #f7f7f7;
+  --hub-surface-soft: #f7f7f7;
+  --hub-input-surface: #ffffff;
+  --hub-neutral-hover: #f7f7f7;
+  --hub-ink: #111111;
+  --hub-title: #1c1c1c;
+  --hub-heading: #1c1c1c;
+  --hub-body: #333333;
+  --hub-body-muted: #767676;
+  --hub-muted: #767676;
+  --hub-muted-strong: #656565;
+  --hub-subtle: #767676;
+  --hub-subtle-alt: #767676;
+  --hub-placeholder: #767676;
+  --hub-border: #eaeaea;
+  --hub-border-control: #eaeaea;
+  --hub-border-subtle: #eaeaea;
+  --hub-divider: #eaeaea;
+  --hub-divider-soft: #f0f0f0;
+  --hub-divider-strong: #eaeaea;
+  --hub-focus: #e60023;
   --hub-danger: #a65368;
   --hub-danger-soft: #f8eaed;
   --hub-success: #586d53;
-  --hub-night: #342e3b;
-  --hub-night-soft: #302a36;
-  --hub-night-foreground: #eee6f0;
-  --hub-night-ink: #37303e;
+  --hub-night: #111111;
+  --hub-night-soft: #1c1c1c;
+  --hub-night-foreground: #ffffff;
+  --hub-night-ink: #111111;
   --hub-avatar-rose-ink: #8c594f;
-  --hub-avatar-lavender: #e8e0ec;
-  --hub-avatar-lavender-ink: #5e4b69;
+  --hub-avatar-lavender: #f1f1f1;
+  --hub-avatar-lavender-ink: #333333;
   --hub-avatar-sage-ink: #53694c;
   --hub-avatar-ochre-ink: #79603b;
-  --hub-avatar-plum-ink: #5c4c68;
+  --hub-avatar-plum-ink: #333333;
   --hub-caption: #746e77;
   --hub-caption-muted: #706b73;
-  --hub-lavender-surface: #f3eef4;
+  --hub-lavender-surface: #f7f7f7;
 
   --secondary: oklch(0.955 0.01 78);
   --secondary-foreground: oklch(0.31 0.02 306);
@@ -217,7 +217,7 @@
   /* Sidebar */
   --sidebar: oklch(0.992 0.005 78);
   --sidebar-foreground: oklch(0.25 0.016 306);
-  --sidebar-primary: oklch(0.47 0.11 302);
+  --sidebar-primary: oklch(0.56 0.245 27);
   --sidebar-primary-foreground: oklch(1 0 0);
   --sidebar-accent: oklch(0.955 0.01 78);
   --sidebar-accent-foreground: oklch(0.31 0.02 306);
@@ -245,7 +245,7 @@
   --popover: oklch(0.205 0.025 265);
   --popover-foreground: oklch(0.97 0.01 250);
 
-  --primary: oklch(0.65 0.22 276);
+  --primary: oklch(0.65 0.24 27);
   --primary-foreground: oklch(0.15 0.025 265);
 
   --secondary: oklch(0.269 0.025 265);
@@ -254,28 +254,28 @@
   --muted: oklch(0.269 0.025 265);
   --muted-foreground: oklch(0.71 0.03 255);
 
-  --accent: oklch(0.3 0.07 276);
-  --accent-foreground: oklch(0.92 0.04 276);
+  --accent: oklch(0.3 0.08 27);
+  --accent-foreground: oklch(0.92 0.04 27);
 
   --destructive: oklch(0.704 0.191 22.216);
 
   --border: oklch(1 0 0 / 12%);
   --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.65 0.22 276);
+  --ring: oklch(0.65 0.24 27);
 
   --success: oklch(0.65 0.15 150);
   --warning: oklch(0.75 0.15 75);
   --danger: oklch(0.704 0.191 22.216);
-  --focus: oklch(0.65 0.22 276);
+  --focus: oklch(0.65 0.24 27);
 
   --sidebar: oklch(0.18 0.025 265);
   --sidebar-foreground: oklch(0.97 0.01 250);
-  --sidebar-primary: oklch(0.65 0.22 276);
+  --sidebar-primary: oklch(0.65 0.24 27);
   --sidebar-primary-foreground: oklch(0.15 0.025 265);
   --sidebar-accent: oklch(0.269 0.025 265);
   --sidebar-accent-foreground: oklch(0.97 0.01 250);
   --sidebar-border: oklch(1 0 0 / 12%);
-  --sidebar-ring: oklch(0.65 0.22 276);
+  --sidebar-ring: oklch(0.65 0.24 27);
 
   --chart-1: oklch(0.65 0.22 276);
   --chart-2: oklch(0.7 0.14 190);
@@ -315,7 +315,7 @@
   }
 
   ::selection {
-    background: rgb(143 115 157 / 22%);
+    background: rgb(230 0 35 / 16%);
   }
 }
 
@@ -347,15 +347,15 @@
 .connecthub-cursor__dot {
   width: 6px;
   height: 6px;
-  background: #a85e72;
-  box-shadow: 0 0 9px 2px rgb(168 94 114 / 24%);
+  background: #e60023;
+  box-shadow: 0 0 9px 2px rgb(230 0 35 / 20%);
   transition: opacity 160ms ease;
 }
 
 .connecthub-cursor__ring {
   width: 25px;
   height: 25px;
-  border: 1px solid rgb(121 94 133 / 36%);
+  border: 1px solid rgb(230 0 35 / 28%);
   transition:
     width 180ms ease,
     height 180ms ease,
@@ -371,8 +371,8 @@ html[data-connecthub-cursor="active"][data-cursor-visible="true"] .connecthub-cu
 html[data-connecthub-cursor="active"][data-cursor-hover="true"] .connecthub-cursor__ring {
   width: 31px;
   height: 31px;
-  border-color: rgb(168 94 114 / 48%);
-  background: rgb(168 94 114 / 5%);
+  border-color: rgb(230 0 35 / 48%);
+  background: rgb(230 0 35 / 5%);
 }
 
 html[data-connecthub-cursor="active"][data-cursor-pressed="true"] .connecthub-cursor__dot {

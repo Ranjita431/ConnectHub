@@ -5,6 +5,7 @@ import { LandingFooter } from "./landing-footer"
 import { LandingHeader } from "./landing-header"
 import { LandingHero } from "./landing-hero"
 import { LandingHowItWorks } from "./landing-how-it-works"
+import { LandingPeople } from "./landing-people"
 import "./landing.css"
 
 export function LandingPage() {
@@ -20,6 +21,7 @@ export function LandingPage() {
       <main id="main-content">
         <LandingHero />
         <LandingFeatures />
+        <LandingPeople />
         <LandingCommunities />
         <LandingHowItWorks />
         <LandingCta />

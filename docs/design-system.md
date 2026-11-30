@@ -35,6 +35,22 @@ ConnectHub-specific utilities are defined in `src/app/globals.css` under the `hu
 
 Shared primitives also use semantic CSS variables for primary, secondary, background, surface, text, border, status, and focus states. These remain available for the `.dark` theme; the ConnectHub product palette is currently tuned for the light application design. Illustrations and sample avatars use a restrained set of additional accent colors.
 
+### Landing page editorial palette
+
+The public landing page uses ConnectHub's red accent palette scoped to `.landing-page`. It keeps the product's editorial identity while avoiding changes to authentication and application surfaces.
+
+| Token         | Value     | Use                                         |
+| ------------- | --------- | ------------------------------------------- |
+| Primary       | `#E60023` | Landing page actions and selected interests |
+| Primary hover | `#BD001B` | Landing page hover and active states        |
+| Primary soft  | `#FDECEF` | Selected interests and quiet accents        |
+| Canvas        | `#F7F6F2` | Landing page background                     |
+| Surface       | `#FFFFFF` | Navigation, cards, and footer               |
+| Primary text  | `#302D39` | Landing page body text                      |
+| Heading text  | `#292733` | Landing page headings                       |
+| Muted text    | `#77747B` | Secondary landing page copy                 |
+| Borders       | `#E7E4DC` | Landing page separators and controls        |
+
 ## 3. Typography
 
 ### UI and body
