@@ -114,7 +114,7 @@ export function MessagesPage() {
         </span>
       </header>
 
-      <div className="border-hub-border grid min-h-[520px] overflow-hidden rounded-2xl border bg-white md:grid-cols-[minmax(245px,0.78fr)_minmax(0,1.5fr)]">
+      <div className="border-hub-border grid min-h-[520px] overflow-hidden rounded-2xl border bg-white md:grid-cols-[245px_minmax(0,1fr)] xl:grid-cols-[245px_minmax(0,1fr)_220px]">
         <aside
           aria-label="Conversation list"
           className={`border-hub-divider min-w-0 flex-col border-r ${
@@ -333,6 +333,55 @@ export function MessagesPage() {
             </div>
           )}
         </section>
+
+        {activePerson && (
+          <aside
+            aria-label={`Details for ${activePerson.name}`}
+            className={`border-hub-divider hidden flex-col border-l xl:flex ${
+              showThread ? "xl:flex" : ""
+            }`}
+          >
+            <div className="flex flex-col items-center border-b border-hub-divider px-5 py-6 text-center">
+              <Avatar
+                name={activePerson.name}
+                size="xl"
+                className={activePerson.color}
+              />
+              <Link
+                href={`/profile/${activePerson.id}`}
+                className="mt-3 text-sm font-semibold text-hub-ink hover:text-hub-primary"
+              >
+                {activePerson.name}
+              </Link>
+              <p className="mt-1 text-[10px] text-hub-muted">
+                {activePerson.role}
+              </p>
+            </div>
+            <div className="p-5">
+              <p className="text-[9px] font-semibold tracking-[0.14em] text-hub-primary-mid uppercase">
+                Shared interests
+              </p>
+              <div className="mt-3 flex flex-wrap gap-2">
+                {activePerson.interests.slice(0, 3).map((interest) => (
+                  <span
+                    key={interest}
+                    className="rounded-full bg-hub-primary-soft px-2.5 py-1.5 text-[9px] font-medium text-hub-primary"
+                  >
+                    {interest}
+                  </span>
+                ))}
+              </div>
+              <div className="mt-5 border-t border-hub-divider-soft pt-5">
+                <p className="text-[9px] font-semibold tracking-[0.14em] text-hub-primary-mid uppercase">
+                  Conversation
+                </p>
+                <p className="mt-2 text-[10px] leading-5 text-hub-muted">
+                  {selectedConversation.messages.length} sample messages
+                </p>
+              </div>
+            </div>
+          </aside>
+        )}
       </div>
 
       <DemoNote>

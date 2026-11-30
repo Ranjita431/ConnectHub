@@ -49,7 +49,7 @@ export function ProfilePage({ personId }: ProfilePageProps) {
             loading="lazy"
             decoding="async"
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#111111]/10 via-transparent to-white/30" />
+          <div className="absolute inset-0 bg-gradient-to-b from-hub-night/10 via-transparent to-white/30" />
         </div>
         <div className="relative px-5 pt-20 pb-6 sm:px-8">
           <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">

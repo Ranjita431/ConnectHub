@@ -195,7 +195,7 @@ export function ActivityFeed() {
                 </div>
               )}
               {post.kind === "text" && (
-                <div className="mx-4 mb-4 aspect-[16/7] rounded-xl bg-[linear-gradient(135deg,#111111,#4a4a4a)] p-6 text-white">
+                <div className="mx-4 mb-4 aspect-[16/7] rounded-xl bg-hub-night p-6 text-white">
                   <p className="max-w-md text-xl font-semibold leading-8 tracking-tight">{post.message}</p>
                 </div>
               )}
