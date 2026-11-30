@@ -2,9 +2,12 @@ import Link from "next/link"
 import { BrandMark } from "./brand-mark"
 
 const footerLinks = [
-  { label: "The idea", href: "#features" },
+  { label: "The idea", href: "#introduction" },
+  { label: "Discover", href: "#features" },
   { label: "Communities", href: "#communities" },
+  { label: "People", href: "#people" },
   { label: "How it works", href: "#how-it-works" },
+  { label: "Preview", href: "#preview" },
   { label: "Explore", href: "/explore" },
 ]
 

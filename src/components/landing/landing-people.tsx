@@ -1,6 +1,7 @@
 import Link from "next/link"
 import { ArrowRight } from "lucide-react"
 import { demoPeople, initialDemoPlatformState } from "@/lib/demo-platform"
+import { LandingReveal } from "./landing-reveal"
 
 const profilePhotos: Record<string, string> = {
   "samira-patel":
@@ -27,7 +28,7 @@ export function LandingPeople() {
       aria-labelledby="people-title"
     >
       <div className="peopleEditorial mx-auto max-w-[1320px] px-5 sm:px-8 lg:px-10">
-        <div className="peopleIntro">
+        <LandingReveal className="peopleIntro">
           <p className="sectionEyebrow">People with your kind of curiosity</p>
           <h2 id="people-title" className="editorial-heading">
             Good conversations start with common ground.
@@ -39,9 +40,9 @@ export function LandingPeople() {
           <Link href="/explore" className="peopleExplore">
             Explore people <ArrowRight size={15} aria-hidden="true" />
           </Link>
-        </div>
+        </LandingReveal>
 
-        <div className="peopleList">
+        <LandingReveal className="peopleList" delay={0.08}>
           {people.map((person) => {
             const sharedInterests = person.interests.filter((interest) =>
               initialDemoPlatformState.profile.interests.some(
@@ -99,7 +100,7 @@ export function LandingPeople() {
               </article>
             )
           })}
-        </div>
+        </LandingReveal>
       </div>
     </section>
   )

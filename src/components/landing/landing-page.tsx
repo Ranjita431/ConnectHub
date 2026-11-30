@@ -4,8 +4,10 @@ import { LandingFeatures } from "./landing-features"
 import { LandingFooter } from "./landing-footer"
 import { LandingHeader } from "./landing-header"
 import { LandingHero } from "./landing-hero"
+import { LandingIntro } from "./landing-intro"
 import { LandingHowItWorks } from "./landing-how-it-works"
 import { LandingPeople } from "./landing-people"
+import { LandingProductPreview } from "./landing-product-preview"
 import "./landing.css"
 
 export function LandingPage() {
@@ -20,10 +22,12 @@ export function LandingPage() {
       <LandingHeader />
       <main id="main-content">
         <LandingHero />
+        <LandingIntro />
         <LandingFeatures />
-        <LandingPeople />
         <LandingCommunities />
+        <LandingPeople />
         <LandingHowItWorks />
+        <LandingProductPreview />
         <LandingCta />
       </main>
       <LandingFooter />

@@ -6,7 +6,8 @@ import { ArrowRight, Menu, X } from "lucide-react"
 import { BrandMark } from "./brand-mark"
 
 const sectionLinks = [
-  { label: "The idea", href: "#features" },
+  { label: "The idea", href: "#introduction" },
+  { label: "Discover", href: "#features" },
   { label: "Communities", href: "#communities" },
   { label: "How it works", href: "#how-it-works" },
 ]

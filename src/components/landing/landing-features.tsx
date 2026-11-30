@@ -1,5 +1,6 @@
 import Link from "next/link"
 import { ArrowUpRight } from "lucide-react"
+import { LandingReveal } from "./landing-reveal"
 
 const interests = [
   {
@@ -47,7 +48,7 @@ export function LandingFeatures() {
       aria-labelledby="features-title"
     >
       <div className="mx-auto max-w-[1320px] px-5 sm:px-8 lg:px-10">
-        <div className="interestHeader">
+        <LandingReveal className="interestHeader">
           <div>
             <p className="sectionEyebrow">A good place to begin</p>
             <h2
@@ -65,26 +66,31 @@ export function LandingFeatures() {
             Explore all interests
             <ArrowUpRight size={16} aria-hidden="true" />
           </Link>
-        </div>
-        <div className="interestMasonry">
-          {interests.map((interest) => (
-            <Link
+        </LandingReveal>
+        <LandingReveal className="interestMasonry" delay={0.08}>
+          {interests.map((interest, index) => (
+            <LandingReveal
               key={interest.title}
-              href="/explore"
-              className={`interestCard ${interest.className}`}
+              className={`masonryReveal ${interest.className}`}
+              delay={index * 0.06}
             >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={interest.image} alt="" loading="lazy" />
-              <span className="interestCategory">{interest.category}</span>
-              <div className="interestCaption">
-                <h3>{interest.title}</h3>
-                <span className="interestCardArrow">
-                  <ArrowUpRight size={16} aria-hidden="true" />
-                </span>
-              </div>
-            </Link>
+              <Link
+                href="/explore"
+                className={`interestCard ${interest.className}`}
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={interest.image} alt="" loading="lazy" />
+                <span className="interestCategory">{interest.category}</span>
+                <div className="interestCaption">
+                  <h3>{interest.title}</h3>
+                  <span className="interestCardArrow">
+                    <ArrowUpRight size={16} aria-hidden="true" />
+                  </span>
+                </div>
+              </Link>
+            </LandingReveal>
           ))}
-        </div>
+        </LandingReveal>
       </div>
     </section>
   )

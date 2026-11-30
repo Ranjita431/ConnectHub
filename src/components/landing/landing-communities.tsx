@@ -1,5 +1,6 @@
 import Link from "next/link"
 import { ArrowRight, ArrowUpRight } from "lucide-react"
+import { LandingReveal } from "./landing-reveal"
 
 export function LandingCommunities() {
   return (
@@ -9,7 +10,7 @@ export function LandingCommunities() {
       aria-labelledby="communities-title"
     >
       <div className="mx-auto max-w-[1320px] px-5 sm:px-8 lg:px-10">
-        <div className="communityHeader">
+        <LandingReveal className="communityHeader">
           <div>
             <p className="sectionEyebrow">Around a shared table</p>
             <h2
@@ -23,9 +24,9 @@ export function LandingCommunities() {
             Browse communities
             <ArrowRight size={16} aria-hidden="true" />
           </Link>
-        </div>
+        </LandingReveal>
 
-        <div className="communityShowcase">
+        <LandingReveal className="communityShowcase" delay={0.08}>
           <Link href="/explore" className="communityFeature">
             <div className="communityFeatureImage" aria-hidden="true">
               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -71,7 +72,7 @@ export function LandingCommunities() {
               <span>Open Studio</span>
             </Link>
           </div>
-        </div>
+        </LandingReveal>
       </div>
     </section>
   )

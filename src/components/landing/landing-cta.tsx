@@ -1,5 +1,6 @@
 import Link from "next/link"
 import { ArrowRight } from "lucide-react"
+import { LandingReveal } from "./landing-reveal"
 
 export function LandingCta() {
   return (
@@ -17,7 +18,7 @@ export function LandingCta() {
       />
       <div className="finalCtaOverlay" />
       <div className="finalCtaInner mx-auto flex min-h-[440px] max-w-[1320px] items-center px-5 py-14 sm:px-8 sm:py-16 lg:px-10 lg:py-20">
-        <div className="relative z-10 max-w-3xl">
+        <LandingReveal className="relative z-10 max-w-3xl">
           <p className="text-[10px] font-semibold tracking-[0.18em] text-white/75 uppercase">
             Your place is waiting
           </p>
@@ -37,7 +38,7 @@ export function LandingCta() {
             Join ConnectHub
             <ArrowRight size={16} aria-hidden="true" />
           </Link>
-        </div>
+        </LandingReveal>
       </div>
     </section>
   )
