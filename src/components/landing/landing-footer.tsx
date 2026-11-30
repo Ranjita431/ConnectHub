@@ -2,18 +2,21 @@ import Link from "next/link"
 import { BrandMark } from "./brand-mark"
 
 const footerLinks = [
-  { label: "The idea", href: "#features" },
+  { label: "The idea", href: "#introduction" },
+  { label: "Discover", href: "#features" },
   { label: "Communities", href: "#communities" },
+  { label: "People", href: "#people" },
   { label: "How it works", href: "#how-it-works" },
+  { label: "Preview", href: "#preview" },
   { label: "Explore", href: "/explore" },
 ]
 
 export function LandingFooter() {
   return (
-    <footer className="bg-[var(--landing-paper)]">
-      <div className="mx-auto max-w-[1320px] px-5 pt-10 pb-7 sm:px-8 lg:px-10">
-        <div className="flex flex-col gap-8 border-b border-[var(--landing-line)] pb-9 md:flex-row md:items-start md:justify-between">
-          <div className="max-w-xs">
+    <footer className="landingFooter">
+      <div className="landingFooterInner mx-auto max-w-[1320px] px-5 sm:px-8 lg:px-10">
+        <div className="landingFooterTop">
+          <div className="landingFooterBrand">
             <Link
               href="/"
               className="focus-visible:outline-hub-primary inline-flex items-center gap-2.5 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4"
@@ -30,7 +33,7 @@ export function LandingFooter() {
             </p>
           </div>
 
-          <div className="flex flex-wrap gap-x-8 gap-y-3 md:pt-3">
+          <nav aria-label="Footer navigation" className="landingFooterLinks">
             {footerLinks.map((item) => (
               <Link
                 key={item.href}
@@ -52,10 +55,10 @@ export function LandingFooter() {
             >
               Create account
             </Link>
-          </div>
+          </nav>
         </div>
 
-        <div className="flex flex-col gap-2 pt-5 text-[11px] leading-5 text-[var(--landing-muted)] sm:flex-row sm:items-center sm:justify-between">
+        <div className="landingFooterBottom">
           <p>© 2026 ConnectHub. Built around what brings us together.</p>
           <p>Frontend prototype · Some destinations are previews.</p>
         </div>

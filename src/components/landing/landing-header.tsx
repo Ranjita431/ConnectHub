@@ -6,7 +6,8 @@ import { ArrowRight, Menu, X } from "lucide-react"
 import { BrandMark } from "./brand-mark"
 
 const sectionLinks = [
-  { label: "The idea", href: "#features" },
+  { label: "The idea", href: "#introduction" },
+  { label: "Discover", href: "#features" },
   { label: "Communities", href: "#communities" },
   { label: "How it works", href: "#how-it-works" },
 ]
@@ -30,7 +31,7 @@ export function LandingHeader() {
   }
 
   return (
-    <header className="sticky top-0 z-50 border-b border-[var(--landing-line)] bg-[var(--landing-paper)]/95 backdrop-blur-sm">
+    <header className="sticky top-0 z-50 border-b border-[var(--landing-line)] bg-white/95 backdrop-blur-sm">
       <div className="mx-auto flex h-[76px] max-w-[1320px] items-center justify-between gap-3 px-4 sm:px-7 lg:px-10">
         <Link
           href="/"
@@ -67,7 +68,7 @@ export function LandingHeader() {
           </Link>
           <Link
             href="/sign-up"
-            className="bg-hub-night-soft hover:bg-hub-primary focus-visible:outline-hub-primary inline-flex h-10 items-center justify-center gap-2 rounded-full px-4 text-[12px] font-semibold text-white transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 sm:px-5 sm:text-[13px]"
+            className="bg-hub-primary hover:bg-hub-primary-hover focus-visible:outline-hub-primary inline-flex h-10 items-center justify-center gap-2 rounded-full px-4 text-[12px] font-semibold text-white shadow-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 sm:px-5 sm:text-[13px]"
           >
             <span className="sm:hidden">Join</span>
             <span className="hidden sm:inline">Get started</span>
