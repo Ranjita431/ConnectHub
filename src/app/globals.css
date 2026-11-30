@@ -388,3 +388,64 @@ html[data-connecthub-cursor="active"][data-cursor-native="true"] .connecthub-cur
     display: none;
   }
 }
+
+
+
+/* ConnectHub social dashboard */
+
+.dashboard-shell {
+  background:
+    radial-gradient(
+      circle at 10% 10%,
+      rgba(255, 220, 235, 0.75),
+      transparent 35%
+    ),
+    radial-gradient(
+      circle at 90% 85%,
+      rgba(189, 131, 201, 0.35),
+      transparent 35%
+    ),
+    linear-gradient(
+      135deg,
+      #dba7ed 0%,
+      #e9b5ed 50%,
+      #c99be9 100%
+    );
+}
+
+
+/* ConnectHub social dashboard */
+
+.dashboard-shell {
+  min-height: 100vh;
+  background: #fff5f8;
+}
+
+.dashboard-panel {
+  background: transparent;
+  box-shadow: none;
+}
+
+.dashboard-panel a,
+.dashboard-panel button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Dashboard entrance animation */
+@media (prefers-reduced-motion: no-preference) {
+  .dashboard-panel {
+    animation: dashboard-appear 0.5s ease-out both;
+  }
+}
+
+@keyframes dashboard-appear {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
