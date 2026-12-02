@@ -7,6 +7,7 @@ import {
   useEffect,
   useMemo,
   useReducer,
+  useState,
   type ReactNode,
 } from "react"
 import {
@@ -14,7 +15,12 @@ import {
   type DemoPlatformState,
   type DemoPreferences,
   type DemoProfile,
+  type SocialComment,
+  type SocialPost,
 } from "./demo-platform"
+
+const STORAGE_KEY = "connecthub-demo-state"
+const CURRENT_USER_ID = "alex"
 
 type PlatformAction =
   | { type: "state/hydrate"; state: DemoPlatformState }
@@ -23,6 +29,9 @@ type PlatformAction =
   | { type: "connection/decline"; personId: string }
   | { type: "connection/cancel"; personId: string }
   | { type: "connection/remove"; personId: string }
+  | { type: "follow/add"; personId: string }
+  | { type: "follow/remove"; personId: string }
+  | { type: "story/view"; storyId: string }
   | { type: "community/join"; communityId: string }
   | { type: "community/leave"; communityId: string }
   | {
@@ -34,7 +43,12 @@ type PlatformAction =
   | { type: "post/like"; postId: string }
   | { type: "social/like"; postId: string }
   | { type: "social/save"; postId: string }
-  | { type: "social/comment"; postId: string }
+  | {
+      type: "social/comment"
+      postId: string
+      text: string
+      createdAt: string
+    }
   | {
       type: "social/create"
       message: string
@@ -54,13 +68,59 @@ type PlatformAction =
   | { type: "profile/update"; profile: Partial<DemoProfile> }
   | { type: "preferences/update"; preferences: Partial<DemoPreferences> }
 
+function normalizeStoredState(
+  stored: Partial<DemoPlatformState>,
+): DemoPlatformState {
+  const base = initialDemoPlatformState
+
+  const socialPosts: SocialPost[] = (
+    stored.socialPosts ?? base.socialPosts
+  ).map((post) => ({
+    ...post,
+    comments: post.comments ?? [],
+    imageUrls: post.imageUrls ?? [],
+    likeCount: post.likeCount ?? 0,
+    commentCount: post.commentCount ?? 0,
+    likedByMe: post.likedByMe ?? false,
+    savedByMe: post.savedByMe ?? false,
+  }))
+
+  return {
+    ...base,
+    ...stored,
+    profile: {
+      ...base.profile,
+      ...stored.profile,
+    },
+    preferences: {
+      ...base.preferences,
+      ...stored.preferences,
+    },
+    communities: stored.communities ?? base.communities,
+    joinedCommunityIds: stored.joinedCommunityIds ?? base.joinedCommunityIds,
+    connectedPersonIds: stored.connectedPersonIds ?? base.connectedPersonIds,
+    receivedRequestIds: stored.receivedRequestIds ?? base.receivedRequestIds,
+    sentRequestIds: stored.sentRequestIds ?? base.sentRequestIds,
+    followingPersonIds: stored.followingPersonIds ?? base.followingPersonIds,
+    viewedStoryIds: stored.viewedStoryIds ?? [],
+    posts: stored.posts ?? base.posts,
+    socialPosts,
+    conversations: stored.conversations ?? base.conversations,
+    notifications: stored.notifications ?? base.notifications,
+    nextMessageId: stored.nextMessageId ?? base.nextMessageId,
+    nextPostId: stored.nextPostId ?? base.nextPostId,
+    nextCommentId: stored.nextCommentId ?? base.nextCommentId,
+  }
+}
+
 function platformReducer(
   state: DemoPlatformState,
   action: PlatformAction,
 ): DemoPlatformState {
   switch (action.type) {
     case "state/hydrate":
-      return action.state
+      return normalizeStoredState(action.state)
+
     case "connection/request":
       if (
         state.connectedPersonIds.includes(action.personId) ||
@@ -69,12 +129,15 @@ function platformReducer(
       ) {
         return state
       }
+
       return {
         ...state,
         sentRequestIds: [...state.sentRequestIds, action.personId],
       }
+
     case "connection/accept":
       if (!state.receivedRequestIds.includes(action.personId)) return state
+
       return {
         ...state,
         receivedRequestIds: state.receivedRequestIds.filter(
@@ -90,6 +153,7 @@ function platformReducer(
             : notification,
         ),
       }
+
     case "connection/decline":
       return {
         ...state,
@@ -103,6 +167,7 @@ function platformReducer(
             : notification,
         ),
       }
+
     case "connection/cancel":
       return {
         ...state,
@@ -110,6 +175,7 @@ function platformReducer(
           (id) => id !== action.personId,
         ),
       }
+
     case "connection/remove":
       return {
         ...state,
@@ -117,8 +183,39 @@ function platformReducer(
           (id) => id !== action.personId,
         ),
       }
+
+    case "follow/add":
+      if (
+        state.followingPersonIds.includes(action.personId) ||
+        action.personId === CURRENT_USER_ID
+      ) {
+        return state
+      }
+
+      return {
+        ...state,
+        followingPersonIds: [...state.followingPersonIds, action.personId],
+      }
+
+    case "follow/remove":
+      return {
+        ...state,
+        followingPersonIds: state.followingPersonIds.filter(
+          (id) => id !== action.personId,
+        ),
+      }
+
+    case "story/view":
+      if (state.viewedStoryIds.includes(action.storyId)) return state
+
+      return {
+        ...state,
+        viewedStoryIds: [...state.viewedStoryIds, action.storyId],
+      }
+
     case "community/join":
       if (state.joinedCommunityIds.includes(action.communityId)) return state
+
       return {
         ...state,
         joinedCommunityIds: [...state.joinedCommunityIds, action.communityId],
@@ -128,8 +225,10 @@ function platformReducer(
             : community,
         ),
       }
+
     case "community/leave":
       if (!state.joinedCommunityIds.includes(action.communityId)) return state
+
       return {
         ...state,
         joinedCommunityIds: state.joinedCommunityIds.filter(
@@ -144,11 +243,14 @@ function platformReducer(
             : community,
         ),
       }
+
     case "post/create": {
       const message = action.message.trim()
+
       if (!message || !state.joinedCommunityIds.includes(action.communityId)) {
         return state
       }
+
       return {
         ...state,
         nextPostId: state.nextPostId + 1,
@@ -156,7 +258,7 @@ function platformReducer(
           {
             id: `demo-post-${state.nextPostId}`,
             communityId: action.communityId,
-            authorId: "alex",
+            authorId: CURRENT_USER_ID,
             message,
             createdAt: action.createdAt,
             likeCount: 0,
@@ -166,6 +268,7 @@ function platformReducer(
         ],
       }
     }
+
     case "post/like":
       return {
         ...state,
@@ -182,6 +285,7 @@ function platformReducer(
             : post,
         ),
       }
+
     case "social/like":
       return {
         ...state,
@@ -198,6 +302,7 @@ function platformReducer(
             : post,
         ),
       }
+
     case "social/save":
       return {
         ...state,
@@ -207,69 +312,111 @@ function platformReducer(
             : post,
         ),
       }
-    case "social/comment":
+
+    case "social/comment": {
+      const text = action.text.trim()
+      if (!text) return state
+
+      const comment: SocialComment = {
+        id: `demo-comment-${state.nextCommentId}`,
+        postId: action.postId,
+        authorId: CURRENT_USER_ID,
+        text,
+        createdAt: action.createdAt,
+      }
+
       return {
         ...state,
+        nextCommentId: state.nextCommentId + 1,
         socialPosts: state.socialPosts.map((post) =>
           post.id === action.postId
-            ? { ...post, commentCount: post.commentCount + 1 }
+            ? {
+                ...post,
+                comments: [...(post.comments ?? []), comment],
+                commentCount: post.commentCount + 1,
+              }
             : post,
         ),
       }
+    }
+
     case "social/create": {
       const message = action.message.trim()
       if (!message && action.imageUrls.length === 0) return state
+
+      const newPost: SocialPost = {
+        id: `social-post-${state.nextPostId}`,
+        authorId: CURRENT_USER_ID,
+        message,
+        createdAt: action.createdAt,
+        kind:
+          action.imageUrls.length > 1
+            ? "multi"
+            : action.imageUrls.length === 1
+              ? "photo"
+              : "text",
+        imageUrls: action.imageUrls,
+        likeCount: 0,
+        likedByMe: false,
+        savedByMe: false,
+        commentCount: 0,
+        comments: [],
+        location: "Shared locally",
+      }
+
       return {
         ...state,
-        socialPosts: [
-          {
-            id: `social-post-${state.nextPostId}`,
-            authorId: "alex",
-            message,
-            createdAt: action.createdAt,
-            kind:
-              action.imageUrls.length > 1
-                ? "multi"
-                : action.imageUrls.length === 1
-                  ? "photo"
-                  : "text",
-            imageUrls: action.imageUrls,
-            likeCount: 0,
-            likedByMe: false,
-            savedByMe: false,
-            commentCount: 0,
-            location: "Shared locally",
-          },
-          ...state.socialPosts,
-        ],
+        socialPosts: [newPost, ...state.socialPosts],
         nextPostId: state.nextPostId + 1,
       }
     }
+
     case "message/send": {
       const text = action.text.trim()
       if (!text) return state
+
+      const conversationExists = state.conversations.some(
+        (conversation) => conversation.id === action.conversationId,
+      )
+
+      if (!conversationExists) return state
+
+      const updatedConversations = state.conversations.map((conversation) =>
+        conversation.id === action.conversationId
+          ? {
+              ...conversation,
+              unreadCount: 0,
+              messages: [
+                ...conversation.messages,
+                {
+                  id: `demo-message-${state.nextMessageId}`,
+                  senderId: CURRENT_USER_ID,
+                  text,
+                  createdAt: action.createdAt,
+                },
+              ],
+            }
+          : conversation,
+      )
+
+      const updatedConversation = updatedConversations.find(
+        (conversation) => conversation.id === action.conversationId,
+      )
+
       return {
         ...state,
         nextMessageId: state.nextMessageId + 1,
-        conversations: state.conversations.map((conversation) =>
-          conversation.id === action.conversationId
-            ? {
-                ...conversation,
-                unreadCount: 0,
-                messages: [
-                  ...conversation.messages,
-                  {
-                    id: `demo-message-${state.nextMessageId}`,
-                    senderId: "alex",
-                    text,
-                    createdAt: action.createdAt,
-                  },
-                ],
-              }
-            : conversation,
-        ),
+        conversations: updatedConversation
+          ? [
+              updatedConversation,
+              ...updatedConversations.filter(
+                (conversation) => conversation.id !== action.conversationId,
+              ),
+            ]
+          : updatedConversations,
       }
     }
+
     case "message/read":
       return {
         ...state,
@@ -288,6 +435,7 @@ function platformReducer(
             : notification,
         ),
       }
+
     case "notification/read":
       return {
         ...state,
@@ -297,6 +445,7 @@ function platformReducer(
             : notification,
         ),
       }
+
     case "notification/read-all":
       return {
         ...state,
@@ -305,6 +454,7 @@ function platformReducer(
           isRead: true,
         })),
       }
+
     case "notification/dismiss":
       return {
         ...state,
@@ -312,11 +462,13 @@ function platformReducer(
           (notification) => notification.id !== action.notificationId,
         ),
       }
+
     case "profile/update":
       return {
         ...state,
         profile: { ...state.profile, ...action.profile },
       }
+
     case "preferences/update":
       return {
         ...state,
@@ -331,13 +483,16 @@ type DemoPlatformActions = {
   declineConnection: (personId: string) => void
   cancelConnectionRequest: (personId: string) => void
   removeConnection: (personId: string) => void
+  followPerson: (personId: string) => void
+  unfollowPerson: (personId: string) => void
+  markStoryViewed: (storyId: string) => void
   joinCommunity: (communityId: string) => void
   leaveCommunity: (communityId: string) => void
   createPost: (communityId: string, message: string) => void
   togglePostLike: (postId: string) => void
   toggleSocialPostLike: (postId: string) => void
   toggleSocialPostSave: (postId: string) => void
-  addSocialPostComment: (postId: string) => void
+  addSocialPostComment: (postId: string, text?: string) => void
   createSocialPost: (message: string, imageUrls: string[]) => void
   sendMessage: (conversationId: string, text: string) => void
   markConversationRead: (conversationId: string) => void
@@ -367,60 +522,89 @@ export function DemoPlatformProvider({ children }: { children: ReactNode }) {
     platformReducer,
     initialDemoPlatformState,
   )
+  const [hasHydrated, setHasHydrated] = useState(false)
 
   useEffect(() => {
     try {
-      const storedState = window.localStorage.getItem("connecthub-demo-state")
+      const storedState = window.localStorage.getItem(STORAGE_KEY)
+
       if (storedState) {
+        const parsedState = JSON.parse(
+          storedState,
+        ) as Partial<DemoPlatformState>
+
         dispatch({
           type: "state/hydrate",
-          state: JSON.parse(storedState) as DemoPlatformState,
+          state: normalizeStoredState(parsedState),
         })
       }
     } catch {
-      // A blocked or unavailable localStorage keeps the demo fully usable in memory.
+      // If storage is unavailable or invalid, the initial demo state is used.
+    } finally {
+      setHasHydrated(true)
     }
   }, [])
 
   useEffect(() => {
+    if (!hasHydrated) return
+
     try {
-      window.localStorage.setItem(
-        "connecthub-demo-state",
-        JSON.stringify(state),
-      )
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state))
     } catch {
-      // A blocked or unavailable localStorage keeps the demo fully usable in memory.
+      // The demo remains usable in memory if storage is unavailable or full.
     }
-  }, [state])
+  }, [state, hasHydrated])
 
   const requestConnection = useCallback(
     (personId: string) => dispatch({ type: "connection/request", personId }),
     [],
   )
+
   const acceptConnection = useCallback(
     (personId: string) => dispatch({ type: "connection/accept", personId }),
     [],
   )
+
   const declineConnection = useCallback(
     (personId: string) => dispatch({ type: "connection/decline", personId }),
     [],
   )
+
   const cancelConnectionRequest = useCallback(
     (personId: string) => dispatch({ type: "connection/cancel", personId }),
     [],
   )
+
   const removeConnection = useCallback(
     (personId: string) => dispatch({ type: "connection/remove", personId }),
     [],
   )
+
+  const followPerson = useCallback(
+    (personId: string) => dispatch({ type: "follow/add", personId }),
+    [],
+  )
+
+  const unfollowPerson = useCallback(
+    (personId: string) => dispatch({ type: "follow/remove", personId }),
+    [],
+  )
+
+  const markStoryViewed = useCallback(
+    (storyId: string) => dispatch({ type: "story/view", storyId }),
+    [],
+  )
+
   const joinCommunity = useCallback(
     (communityId: string) => dispatch({ type: "community/join", communityId }),
     [],
   )
+
   const leaveCommunity = useCallback(
     (communityId: string) => dispatch({ type: "community/leave", communityId }),
     [],
   )
+
   const createPost = useCallback(
     (communityId: string, message: string) =>
       dispatch({
@@ -431,22 +615,33 @@ export function DemoPlatformProvider({ children }: { children: ReactNode }) {
       }),
     [],
   )
+
   const togglePostLike = useCallback(
     (postId: string) => dispatch({ type: "post/like", postId }),
     [],
   )
+
   const toggleSocialPostLike = useCallback(
     (postId: string) => dispatch({ type: "social/like", postId }),
     [],
   )
+
   const toggleSocialPostSave = useCallback(
     (postId: string) => dispatch({ type: "social/save", postId }),
     [],
   )
+
   const addSocialPostComment = useCallback(
-    (postId: string) => dispatch({ type: "social/comment", postId }),
+    (postId: string, text = "") =>
+      dispatch({
+        type: "social/comment",
+        postId,
+        text,
+        createdAt: currentTimeLabel(),
+      }),
     [],
   )
+
   const createSocialPost = useCallback(
     (message: string, imageUrls: string[]) =>
       dispatch({
@@ -457,6 +652,7 @@ export function DemoPlatformProvider({ children }: { children: ReactNode }) {
       }),
     [],
   )
+
   const sendMessage = useCallback(
     (conversationId: string, text: string) =>
       dispatch({
@@ -467,30 +663,36 @@ export function DemoPlatformProvider({ children }: { children: ReactNode }) {
       }),
     [],
   )
+
   const markConversationRead = useCallback(
     (conversationId: string) =>
       dispatch({ type: "message/read", conversationId }),
     [],
   )
+
   const markNotificationRead = useCallback(
     (notificationId: string) =>
       dispatch({ type: "notification/read", notificationId }),
     [],
   )
+
   const markAllNotificationsRead = useCallback(
     () => dispatch({ type: "notification/read-all" }),
     [],
   )
+
   const dismissNotification = useCallback(
     (notificationId: string) =>
       dispatch({ type: "notification/dismiss", notificationId }),
     [],
   )
+
   const updateProfile = useCallback(
     (profile: Partial<DemoProfile>) =>
       dispatch({ type: "profile/update", profile }),
     [],
   )
+
   const updatePreferences = useCallback(
     (preferences: Partial<DemoPreferences>) =>
       dispatch({ type: "preferences/update", preferences }),
@@ -504,6 +706,9 @@ export function DemoPlatformProvider({ children }: { children: ReactNode }) {
       declineConnection,
       cancelConnectionRequest,
       removeConnection,
+      followPerson,
+      unfollowPerson,
+      markStoryViewed,
       joinCommunity,
       leaveCommunity,
       createPost,
@@ -526,6 +731,9 @@ export function DemoPlatformProvider({ children }: { children: ReactNode }) {
       declineConnection,
       cancelConnectionRequest,
       removeConnection,
+      followPerson,
+      unfollowPerson,
+      markStoryViewed,
       joinCommunity,
       leaveCommunity,
       createPost,
@@ -555,11 +763,13 @@ export function DemoPlatformProvider({ children }: { children: ReactNode }) {
 
 export function useDemoPlatform() {
   const context = useContext(DemoPlatformContext)
+
   if (!context) {
     throw new Error(
       "useDemoPlatform must be used within a DemoPlatformProvider",
     )
   }
+
   return context
 }
 
