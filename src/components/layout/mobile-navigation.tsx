@@ -2,14 +2,14 @@
 
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { House, Compass, Users, MessageCircle, UsersRound, Clapperboard } from "lucide-react"
+import { House, Compass, MessageCircle, PlusSquare, Clapperboard, Search } from "lucide-react"
 
 const navigation = [
   { label: "Home", href: "/home", icon: House },
+  { label: "Search", href: "/search", icon: Search },
   { label: "Explore", href: "/explore", icon: Compass },
-  { label: "Connections", href: "/connections", icon: UsersRound },
-  { label: "Communities", href: "/communities", icon: Users },
-  { label: "Moments", href: "/moments", icon: Clapperboard },
+  { label: "Create", href: "/create", icon: PlusSquare },
+  { label: "Reels", href: "/reels", icon: Clapperboard },
   { label: "Messages", href: "/messages", icon: MessageCircle },
 ]
 

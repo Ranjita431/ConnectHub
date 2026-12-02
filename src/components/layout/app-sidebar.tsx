@@ -6,24 +6,26 @@ import {
   House,
   Compass,
   UsersRound,
-  Users,
   MessageCircle,
   Bell,
   Settings,
   Network,
   Clapperboard,
+  Search,
+  PlusSquare,
 } from "lucide-react"
 import { Avatar } from "@/components/ui/avatar"
 import { useDemoPlatform } from "@/lib/demo-platform-state"
 
 const navigation = [
   { label: "Home", href: "/home", icon: House },
+  { label: "Search", href: "/search", icon: Search },
   { label: "Explore", href: "/explore", icon: Compass },
-  { label: "Connections", href: "/connections", icon: UsersRound },
-  { label: "Communities", href: "/communities", icon: Users },
-  { label: "Moments", href: "/moments", icon: Clapperboard },
-  { label: "Messages", href: "/messages", icon: MessageCircle },
+  { label: "Reels", href: "/reels", icon: Clapperboard },
   { label: "Notifications", href: "/notifications", icon: Bell },
+  { label: "Create", href: "/create", icon: PlusSquare },
+  { label: "Messages", href: "/messages", icon: MessageCircle },
+  { label: "Connections", href: "/connections", icon: UsersRound },
 ]
 
 export function AppSidebar() {
@@ -31,24 +33,21 @@ export function AppSidebar() {
   const { state } = useDemoPlatform()
 
   return (
-    <aside className="sticky top-0 hidden h-screen w-64 shrink-0 flex-col border-r border-hub-primary-border/60 bg-white/95 px-4 py-6 shadow-[6px_0_24px_rgba(72,42,96,0.025)] lg:flex">
+    <aside className="sticky top-0 hidden h-screen w-[224px] shrink-0 flex-col border-r border-hub-border bg-white px-5 py-7 lg:flex xl:w-[244px]">
       <Link
         href="/"
         aria-label="ConnectHub home"
         className="focus-visible:outline-hub-accent flex items-center gap-2.5 rounded-lg px-2 focus-visible:outline-2 focus-visible:outline-offset-4"
       >
-        <div className="bg-hub-primary flex size-9 items-center justify-center rounded-xl text-white">
-          <Network size={18} aria-hidden="true" />
+        <div className="flex size-10 items-center justify-center rounded-[14px] bg-[linear-gradient(135deg,#E9B5D0,#D7C2EF)] text-[#413747] shadow-[0_6px_18px_rgba(233,181,208,0.28)]">
+          <Network size={19} aria-hidden="true" />
         </div>
-        <span className="text-hub-ink text-lg font-bold tracking-[-0.045em]">
-          Connect<span className="text-hub-primary-mid">Hub</span>
+        <span className="text-hub-ink text-[19px] font-bold tracking-[-0.04em]">
+          Connect<span className="text-[#B46D9E]">Hub</span>
         </span>
       </Link>
 
-      <nav aria-label="Primary navigation" className="mt-10 flex-1">
-        <p className="text-hub-caption-muted mb-3 px-3 text-[9px] font-semibold tracking-[0.16em] uppercase">
-          Your space
-        </p>
+      <nav aria-label="Primary navigation" className="mt-9 flex-1">
         <ul className="space-y-1">
           {navigation.map((item) => {
             const Icon = item.icon
@@ -62,7 +61,7 @@ export function AppSidebar() {
                   aria-current={isActive ? "page" : undefined}
                   className={`relative flex min-h-11 items-center gap-3 rounded-xl px-3 text-[13px] font-medium transition-colors ${
                     isActive
-                      ? "bg-hub-primary-faint text-hub-primary before:bg-hub-focus before:absolute before:top-2.5 before:bottom-2.5 before:left-0 before:w-[3px] before:rounded-full"
+                      ? "bg-hub-primary-wash text-hub-primary before:absolute before:top-2 before:bottom-2 before:left-[-20px] before:w-1 before:rounded-r-full before:bg-hub-primary"
                       : "hover:bg-hub-primary-wash hover:text-hub-ink text-[#68656f]"
                   } focus-visible:outline-hub-accent focus-visible:outline-2 focus-visible:outline-offset-2 motion-reduce:transition-none`}
                 >
