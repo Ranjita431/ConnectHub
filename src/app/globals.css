@@ -124,8 +124,8 @@
   color-scheme: light;
   --font-editorial: Georgia, "Times New Roman", serif;
 
-  --background: #fff5f8;
-  --foreground: #482a60;
+  --background: #fffafc;
+  --foreground: #413747;
 
   --card: oklch(0.997 0.004 78);
   --card-foreground: oklch(0.25 0.016 306);
@@ -137,42 +137,42 @@
   --primary: #8151a5;
   --primary-foreground: #ffffff;
 
-  --hub-primary: #8151a5;
-  --hub-primary-hover: #482a60;
+  --hub-primary: #b46d9e;
+  --hub-primary-hover: #9d5c8a;
   --hub-primary-deep: #482a60;
   --hub-primary-strong: #8151a5;
   --hub-primary-mid: #bd83c9;
   --hub-primary-muted: #746b79;
-  --hub-primary-soft: #ffdceb;
-  --hub-primary-wash: #fff5f8;
-  --hub-primary-faint: #fff5f8;
-  --hub-primary-border: #e9b5d1;
-  --hub-primary-hover-wash: #f3d4e5;
+  --hub-primary-soft: #e9b5d0;
+  --hub-primary-wash: #fff3f8;
+  --hub-primary-faint: #fffafc;
+  --hub-primary-border: #f0e5ed;
+  --hub-primary-hover-wash: #f8eaf2;
   --hub-primary-light: #bd83c9;
   --hub-brand-mark: #8151a5;
   --hub-accent: #bd83c9;
-  --hub-canvas: #fff5f8;
+  --hub-canvas: #fffafc;
   --hub-surface: #ffffff;
   --hub-surface-warm: #fffafc;
-  --hub-surface-soft: #fff5f8;
+  --hub-surface-soft: #fff3f8;
   --hub-input-surface: #ffffff;
   --hub-neutral-hover: #fff5f8;
-  --hub-ink: #482a60;
-  --hub-title: #482a60;
-  --hub-heading: #482a60;
-  --hub-body: #4e4553;
-  --hub-body-muted: #746b79;
-  --hub-muted: #746b79;
+  --hub-ink: #413747;
+  --hub-title: #413747;
+  --hub-heading: #413747;
+  --hub-body: #413747;
+  --hub-body-muted: #8a7d8e;
+  --hub-muted: #8a7d8e;
   --hub-muted-strong: #62566a;
   --hub-subtle: #746b79;
   --hub-subtle-alt: #746b79;
   --hub-placeholder: #8a7f8f;
-  --hub-border: #efdfea;
-  --hub-border-control: #e9b5d1;
-  --hub-border-subtle: #f2e4ed;
-  --hub-divider: #efdfea;
-  --hub-divider-soft: #f5ebf1;
-  --hub-divider-strong: #e9b5d1;
+  --hub-border: #f0e5ed;
+  --hub-border-control: #f0e5ed;
+  --hub-border-subtle: #f4edf2;
+  --hub-divider: #f0e5ed;
+  --hub-divider-soft: #f7eff4;
+  --hub-divider-strong: #e9b5d0;
   --hub-focus: #8151a5;
   --hub-danger: #8151a5;
   --hub-danger-soft: #ffdceb;
@@ -189,7 +189,7 @@
   --hub-avatar-plum-ink: #482a60;
   --hub-caption: #746e77;
   --hub-caption-muted: #706b73;
-  --hub-lavender-surface: #f7f7f7;
+  --hub-lavender-surface: #f3ecfa;
 
   --secondary: oklch(0.955 0.01 78);
   --secondary-foreground: oklch(0.31 0.02 306);
@@ -394,31 +394,10 @@ html[data-connecthub-cursor="active"][data-cursor-native="true"] .connecthub-cur
 /* ConnectHub social dashboard */
 
 .dashboard-shell {
+  min-height: calc(100vh - 68px);
   background:
-    radial-gradient(
-      circle at 10% 10%,
-      rgba(255, 220, 235, 0.75),
-      transparent 35%
-    ),
-    radial-gradient(
-      circle at 90% 85%,
-      rgba(189, 131, 201, 0.35),
-      transparent 35%
-    ),
-    linear-gradient(
-      135deg,
-      #dba7ed 0%,
-      #e9b5ed 50%,
-      #c99be9 100%
-    );
-}
-
-
-/* ConnectHub social dashboard */
-
-.dashboard-shell {
-  min-height: 100vh;
-  background: #fff5f8;
+    linear-gradient(180deg, rgb(255 243 248 / 62%), transparent 180px),
+    #fffafc;
 }
 
 .dashboard-panel {

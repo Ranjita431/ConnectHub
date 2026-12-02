@@ -1,14 +1,15 @@
 "use client"
 
 import { ChangeEvent, FormEvent, useState } from "react"
+import Link from "next/link"
 import {
   Bookmark,
-  ChevronLeft,
   ChevronRight,
+  Ellipsis,
+  ChevronLeft,
   Heart,
   ImagePlus,
   MessageCircle,
-  MoreHorizontal,
   Send,
   Share2,
   X,
@@ -24,6 +25,7 @@ export function ActivityFeed() {
   const [previews, setPreviews] = useState<string[]>([])
   const [commentPostId, setCommentPostId] = useState<string | null>(null)
   const [comment, setComment] = useState("")
+  const [openOptionsPostId, setOpenOptionsPostId] = useState<string | null>(null)
 
   function handleImages(event: ChangeEvent<HTMLInputElement>) {
     const files = Array.from(event.target.files ?? []).slice(0, 4)
@@ -46,23 +48,39 @@ export function ActivityFeed() {
     setComment("")
   }
 
+  async function sharePost(post: (typeof state.socialPosts)[number]) {
+    const shareData = {
+      title: "ConnectHub post",
+      text: post.message,
+      url: window.location.href,
+    }
+    try {
+      if (navigator.share) await navigator.share(shareData)
+      else {
+        await navigator.clipboard.writeText(window.location.href)
+      }
+    } catch {
+      // Sharing is optional in browsers that do not expose clipboard APIs.
+    }
+  }
+
   const activeStory =
     storyIndex === null ? null : demoStories[storyIndex % demoStories.length]
 
   return (
     <section aria-labelledby="feed-title" className="min-w-0 space-y-4">
-      <div className="overflow-hidden rounded-2xl border border-hub-border bg-white p-3.5">
-        <div className="flex gap-3 overflow-x-auto pb-1">
+      <div className="overflow-hidden rounded-[18px] border border-hub-border bg-white px-3 py-3.5 shadow-[0_5px_22px_rgba(65,55,71,0.025)]">
+        <div className="scrollbar-none flex gap-4 overflow-x-auto px-1 pb-1">
           <button
             type="button"
             onClick={() => document.getElementById("post-caption")?.focus()}
-            className="flex shrink-0 flex-col items-center gap-1.5 text-[10px] font-medium text-hub-muted"
+            className="group flex w-[66px] shrink-0 flex-col items-center gap-1.5 text-[10px] font-medium text-hub-muted"
           >
-            <span className="relative flex size-16 items-center justify-center rounded-full border-2 border-dashed border-hub-primary-light bg-hub-primary-wash">
+            <span className="relative flex size-[62px] items-center justify-center rounded-full border border-dashed border-[#D7C2EF] bg-hub-lavender-surface transition group-hover:scale-[1.03]">
               <Avatar
                 name={state.profile.name}
                 size="lg"
-                className="border-2 border-white bg-hub-avatar-lavender text-hub-avatar-lavender-ink"
+                className="size-11 border-2 border-white bg-hub-avatar-lavender text-hub-avatar-lavender-ink"
               />
               <span className="absolute right-0 bottom-0 flex size-5 items-center justify-center rounded-full bg-hub-primary text-white ring-2 ring-white">
                 +
@@ -78,9 +96,9 @@ export function ActivityFeed() {
                 key={story.id}
                 type="button"
                 onClick={() => setStoryIndex(index)}
-                className="flex shrink-0 flex-col items-center gap-1.5 text-[10px] font-medium text-hub-heading"
+                className="group flex w-[66px] shrink-0 flex-col items-center gap-1.5 text-[10px] font-medium text-hub-heading"
               >
-                <span className="rounded-full bg-[linear-gradient(135deg,#8e7398,#bd7d88)] p-[3px]">
+                <span className="rounded-full bg-[linear-gradient(135deg,#E9B5D0,#D7C2EF)] p-[2.5px] shadow-[0_4px_12px_rgba(180,109,158,0.12)] transition group-hover:scale-[1.03]">
                   <span className="block rounded-full bg-white p-[2px]">
                     <span
                       className="block size-14 overflow-hidden rounded-full"
@@ -101,7 +119,7 @@ export function ActivityFeed() {
 
       <form
         onSubmit={submitPost}
-        className="rounded-2xl border border-hub-border bg-white p-4"
+        className="rounded-[18px] border border-hub-border bg-white p-4 shadow-[0_5px_22px_rgba(65,55,71,0.025)]"
       >
         <div className="flex items-start gap-3">
           <Avatar
@@ -166,18 +184,47 @@ export function ActivityFeed() {
           const authorName = post.authorId === "alex" ? state.profile.name : person?.name ?? "ConnectHub member"
           const authorColor = person?.color ?? "bg-hub-avatar-lavender text-hub-avatar-lavender-ink"
           return (
-            <article key={post.id} className="mt-4 overflow-hidden rounded-2xl border border-hub-border bg-white">
-              <header className="flex items-center gap-3 px-4 py-3.5">
+            <article key={post.id} className="mt-4 overflow-hidden rounded-[18px] border border-hub-border bg-white shadow-[0_6px_24px_rgba(65,55,71,0.035)]">
+              <header className="relative flex items-center gap-3 px-4 py-3.5 sm:px-5">
                 <Avatar name={authorName} size="md" className={authorColor} />
                 <div className="min-w-0 flex-1">
-                  <p className="truncate text-sm font-semibold text-hub-ink">{authorName}</p>
+                  <p className="truncate text-[13px] font-semibold text-hub-ink">{authorName}</p>
                   <p className="mt-0.5 text-[10px] text-hub-muted">
                     {post.location ? `${post.location} · ` : ""}{post.createdAt}
                   </p>
                 </div>
-                <button type="button" aria-label="Post options" className="flex size-9 items-center justify-center rounded-full text-hub-muted hover:bg-hub-neutral-hover">
-                  <MoreHorizontal size={18} />
+                <button
+                  type="button"
+                  aria-label="Post options"
+                  aria-expanded={openOptionsPostId === post.id}
+                  onClick={() => setOpenOptionsPostId((current) => current === post.id ? null : post.id)}
+                  className="flex size-9 items-center justify-center rounded-full text-hub-muted hover:bg-hub-neutral-hover"
+                >
+                  <Ellipsis size={19} />
                 </button>
+                {openOptionsPostId === post.id && (
+                  <div className="absolute right-4 top-14 z-10 w-44 rounded-xl border border-hub-border bg-white p-1.5 shadow-[0_12px_32px_rgba(65,55,71,0.12)]">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        actions.toggleSocialPostSave(post.id)
+                        setOpenOptionsPostId(null)
+                      }}
+                      className="flex min-h-9 w-full items-center rounded-lg px-3 text-left text-xs text-hub-heading hover:bg-hub-primary-wash"
+                    >
+                      {post.savedByMe ? "Remove from saved" : "Save post"}
+                    </button>
+                    {post.authorId !== "alex" && (
+                      <Link
+                        href={`/profile/${post.authorId}`}
+                        onClick={() => setOpenOptionsPostId(null)}
+                        className="flex min-h-9 w-full items-center rounded-lg px-3 text-xs text-hub-heading hover:bg-hub-primary-wash"
+                      >
+                        View creator profile
+                      </Link>
+                    )}
+                  </div>
+                )}
               </header>
 
               {post.message && (
@@ -218,7 +265,12 @@ export function ActivityFeed() {
                   <MessageCircle size={18} />
                   {post.commentCount}
                 </button>
-                <button type="button" aria-label="Share post" className="flex size-9 items-center justify-center rounded-full text-hub-muted">
+                <button
+                  type="button"
+                  aria-label="Share post"
+                  onClick={() => sharePost(post)}
+                  className="flex size-9 items-center justify-center rounded-full text-hub-muted hover:bg-hub-primary-wash"
+                >
                   <Share2 size={18} />
                 </button>
                 <button

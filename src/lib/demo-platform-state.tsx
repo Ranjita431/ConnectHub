@@ -4,6 +4,7 @@ import {
   createContext,
   useCallback,
   useContext,
+  useEffect,
   useMemo,
   useReducer,
   type ReactNode,
@@ -16,6 +17,7 @@ import {
 } from "./demo-platform"
 
 type PlatformAction =
+  | { type: "state/hydrate"; state: DemoPlatformState }
   | { type: "connection/request"; personId: string }
   | { type: "connection/accept"; personId: string }
   | { type: "connection/decline"; personId: string }
@@ -57,6 +59,8 @@ function platformReducer(
   action: PlatformAction,
 ): DemoPlatformState {
   switch (action.type) {
+    case "state/hydrate":
+      return action.state
     case "connection/request":
       if (
         state.connectedPersonIds.includes(action.personId) ||
@@ -363,6 +367,31 @@ export function DemoPlatformProvider({ children }: { children: ReactNode }) {
     platformReducer,
     initialDemoPlatformState,
   )
+
+  useEffect(() => {
+    try {
+      const storedState = window.localStorage.getItem("connecthub-demo-state")
+      if (storedState) {
+        dispatch({
+          type: "state/hydrate",
+          state: JSON.parse(storedState) as DemoPlatformState,
+        })
+      }
+    } catch {
+      // A blocked or unavailable localStorage keeps the demo fully usable in memory.
+    }
+  }, [])
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(
+        "connecthub-demo-state",
+        JSON.stringify(state),
+      )
+    } catch {
+      // A blocked or unavailable localStorage keeps the demo fully usable in memory.
+    }
+  }, [state])
 
   const requestConnection = useCallback(
     (personId: string) => dispatch({ type: "connection/request", personId }),
