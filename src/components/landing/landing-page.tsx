@@ -1,4 +1,4 @@
-import { LandingCommunities } from "./landing-communities"
+﻿import { LandingCommunities } from "./landing-communities"
 import { LandingCta } from "./landing-cta"
 import { LandingFeatures } from "./landing-features"
 import { LandingFooter } from "./landing-footer"
@@ -15,7 +15,7 @@ export function LandingPage() {
     <div className="landing-page">
       <a
         href="#main-content"
-        className="focus:text-hub-night-soft sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:rounded-lg focus:bg-white focus:px-4 focus:py-3 focus:text-sm focus:font-semibold focus:shadow-lg"
+        className="focus:text-hub-night-soft focus:bg-hub-surface sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:rounded-lg focus:px-4 focus:py-3 focus:text-sm focus:font-semibold focus:shadow-lg"
       >
         Skip to content
       </a>

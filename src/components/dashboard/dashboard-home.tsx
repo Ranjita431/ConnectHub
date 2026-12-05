@@ -1,7 +1,6 @@
+﻿"use client"
 
-"use client"
-
-import { ArrowUpRight, Bell, Hash, Plus } from "lucide-react"
+import { ArrowUpRight, Hash, Plus } from "lucide-react"
 import Link from "next/link"
 import { ActivityFeed } from "./activity-feed"
 import { Avatar } from "@/components/ui/avatar"
@@ -10,6 +9,7 @@ import { useDemoPlatform } from "@/lib/demo-platform-state"
 
 export function DashboardHome() {
   const { state, actions } = useDemoPlatform()
+
   const suggestions = demoPeople
     .filter(
       (person) =>
@@ -19,113 +19,210 @@ export function DashboardHome() {
     )
     .slice(0, 4)
 
+  const trendingTopics = [
+    "CreativeProcess",
+    "WeekendStories",
+    "SlowLiving",
+    "CommunityDesign",
+  ]
+
   return (
-    <main className="dashboard-shell -mx-4 -my-6 min-h-[calc(100vh-68px)] px-3 py-5 sm:-mx-8 sm:px-6 sm:py-7 lg:px-8">
+    <main className="dashboard-shell bg-hub-canvas -mx-4 -my-6 min-h-[calc(100vh-68px)] px-3 py-6 sm:-mx-8 sm:px-6 sm:py-8 lg:px-8">
       <div className="dashboard-panel mx-auto grid w-full max-w-[1180px] grid-cols-1 items-start gap-7 xl:grid-cols-[minmax(0,620px)_280px] xl:justify-center">
+        {/* Main feed */}
         <section className="min-w-0">
-          <header className="mb-4 flex items-center justify-between">
-            <div>
-              <p className="text-[10px] font-bold tracking-[0.18em] text-[#A879A3] uppercase">
-                Today
-              </p>
-              <h1 className="mt-1 text-[23px] font-semibold tracking-[-0.035em] text-hub-title">
-                Your feed
-              </h1>
+          <header className="mb-7">
+            <div className="flex items-center justify-between">
+              <div>
+                <h1 className="text-hub-ink text-[28px] font-bold tracking-[-0.045em] sm:text-[30px]">
+                  Your feed
+                </h1>
+
+                <p className="text-hub-muted mt-1.5 text-[13px] leading-5">
+                  Catch up with what&apos;s happening around your community.
+                </p>
+              </div>
+
+              <Link
+                href="/explore"
+                className="text-hub-brand-mark hover:bg-hub-primary-soft hidden items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-semibold transition-colors sm:flex"
+              >
+                Explore
+                <ArrowUpRight size={14} />
+              </Link>
             </div>
-            <Link
-              href="/notifications"
-              aria-label="Notifications"
-              className="relative flex size-10 items-center justify-center rounded-full border border-hub-border bg-white text-hub-muted shadow-[0_4px_14px_rgba(65,55,71,0.05)] transition hover:-translate-y-0.5 hover:text-hub-primary"
-            >
-              <Bell size={17} />
-              {state.notifications.some((item) => !item.isRead) && (
-                <span className="absolute right-2.5 top-2.5 size-1.5 rounded-full bg-[#B46D9E] ring-2 ring-white" />
-              )}
-            </Link>
           </header>
+
           <ActivityFeed />
         </section>
 
-        <aside className="hidden self-start space-y-5 xl:sticky xl:top-7 xl:block">
-          <section className="rounded-[18px] border border-hub-border bg-white p-4">
+        {/* Right sidebar */}
+        <aside className="hidden space-y-5 self-start xl:sticky xl:top-7 xl:block">
+          {/* Profile */}
+          <section className="border-hub-border bg-hub-surface rounded-2xl border p-5">
+            <div className="mb-4 flex items-center justify-between">
+              <h2 className="text-hub-ink text-[14px] font-semibold">
+                Your profile
+              </h2>
+
+              <Link
+                href="/profile/demo"
+                aria-label="View profile"
+                className="text-hub-muted hover:bg-hub-primary-soft hover:text-hub-brand-mark flex size-8 items-center justify-center rounded-lg transition-colors"
+              >
+                <ArrowUpRight size={17} />
+              </Link>
+            </div>
+
             <div className="flex items-center gap-3">
               <Avatar
                 name={state.profile.name}
                 size="lg"
-                className="border-2 border-white bg-hub-lavender-surface text-hub-primary-deep shadow-[0_0_0_1px_#F0E5ED]"
+                className="border-hub-border-control bg-hub-primary-soft text-hub-primary-hover border font-semibold"
               />
+
               <div className="min-w-0 flex-1">
-                <p className="truncate text-sm font-semibold text-hub-heading">
+                <p className="text-hub-ink truncate text-[13px] font-semibold">
                   {state.profile.name}
                 </p>
-                <p className="mt-0.5 truncate text-xs text-hub-muted">@alexmorgan</p>
+
+                <p className="text-hub-muted mt-1 truncate text-[11px]">
+                  @ranjita
+                </p>
               </div>
+            </div>
+
+            <div className="border-hub-divider-soft mt-4 border-t pt-3">
               <Link
                 href="/profile/demo"
-                aria-label="View profile"
-                className="flex size-8 items-center justify-center rounded-full text-hub-muted hover:bg-hub-primary-wash hover:text-hub-primary"
+                className="bg-hub-primary-soft text-hub-primary-hover hover:bg-hub-primary-hover-wash flex items-center justify-center rounded-lg px-3 py-2.5 text-xs font-semibold transition-colors"
               >
-                <ArrowUpRight size={16} />
+                View your profile
               </Link>
             </div>
           </section>
 
-          <section className="rounded-[18px] border border-hub-border bg-white p-4">
-            <div className="mb-3 flex items-center justify-between">
-              <h2 className="text-sm font-semibold text-hub-heading">Suggested for you</h2>
-              <Link href="/explore" className="text-[11px] font-semibold text-hub-primary">
+          {/* Suggested people */}
+          <section className="border-hub-border bg-hub-surface rounded-2xl border p-5">
+            <div className="mb-5 flex items-center justify-between">
+              <div>
+                <h2 className="text-hub-ink text-[14px] font-semibold">
+                  People you may know
+                </h2>
+
+                <p className="text-hub-muted mt-1 text-[11px]">
+                  Find people to connect with
+                </p>
+              </div>
+
+              <Link
+                href="/connections"
+                className="text-hub-brand-mark hover:text-hub-primary-hover text-[11px] font-semibold transition-colors"
+              >
                 See all
               </Link>
             </div>
-            <div className="space-y-3">
+
+            <div className="space-y-4">
               {suggestions.map((person) => (
                 <div key={person.id} className="flex items-center gap-2.5">
-                  <Link href={`/profile/${person.id}`}>
-                    <Avatar name={person.name} size="md" className={person.color} />
+                  <Link href={`/profile/${person.id}`} className="shrink-0">
+                    <Avatar
+                      name={person.name}
+                      size="md"
+                      className={person.color}
+                    />
                   </Link>
+
                   <div className="min-w-0 flex-1">
                     <Link
                       href={`/profile/${person.id}`}
-                      className="block truncate text-xs font-semibold text-hub-heading hover:text-hub-primary"
+                      className="text-hub-ink hover:text-hub-brand-mark block truncate text-xs font-semibold transition-colors"
                     >
                       {person.name}
                     </Link>
-                    <p className="mt-0.5 truncate text-[10px] text-hub-muted">{person.role}</p>
+
+                    <p className="text-hub-muted mt-1 truncate text-[10px]">
+                      {person.role}
+                    </p>
                   </div>
+
                   <button
                     type="button"
                     onClick={() => actions.requestConnection(person.id)}
-                    className="flex h-8 items-center gap-1 rounded-full bg-hub-primary-wash px-3 text-[10px] font-bold text-hub-primary transition hover:bg-hub-primary-soft"
+                    className="bg-hub-primary text-hub-night hover:bg-hub-primary-hover focus-visible:outline-hub-focus flex h-8 shrink-0 items-center gap-1 rounded-lg px-2.5 text-[10px] font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 motion-reduce:transition-none"
                   >
-                    <Plus size={12} /> Follow
+                    <Plus size={12} strokeWidth={2.4} />
+                    Connect
                   </button>
                 </div>
               ))}
+
+              {suggestions.length === 0 && (
+                <p className="text-hub-muted py-3 text-center text-xs">
+                  You&apos;re all caught up with suggestions.
+                </p>
+              )}
             </div>
           </section>
 
-          <section className="rounded-[18px] border border-hub-border bg-white p-4">
-            <h2 className="text-sm font-semibold text-hub-heading">Trending now</h2>
-            <div className="mt-3 space-y-1">
-              {["CreativeProcess", "WeekendStories", "SlowLiving", "CommunityDesign"].map((topic) => (
+          {/* Trending topics */}
+          <section className="border-hub-border bg-hub-surface rounded-2xl border p-5">
+            <div className="mb-3">
+              <h2 className="text-hub-ink text-[14px] font-semibold">
+                Trending topics
+              </h2>
+
+              <p className="text-hub-muted mt-1 text-[11px]">
+                Conversations worth exploring
+              </p>
+            </div>
+
+            <div className="space-y-1">
+              {trendingTopics.map((topic) => (
                 <Link
                   key={topic}
                   href={`/explore?interest=${encodeURIComponent(topic)}`}
-                  className="flex items-center justify-between rounded-xl px-2 py-2 transition hover:bg-hub-primary-wash"
+                  className="group hover:bg-hub-canvas flex items-center justify-between rounded-lg px-2 py-2.5 transition-colors"
                 >
-                  <span className="flex items-center gap-2 text-xs font-medium text-hub-heading">
-                    <Hash size={13} className="text-hub-primary" />
+                  <span className="text-hub-body group-hover:text-hub-brand-mark flex items-center gap-2.5 text-xs font-medium transition-colors">
+                    <Hash
+                      size={15}
+                      className="text-hub-accent shrink-0"
+                      aria-hidden="true"
+                    />
                     {topic}
                   </span>
-                  <ArrowUpRight size={13} className="text-hub-placeholder" />
+
+                  <ArrowUpRight
+                    size={14}
+                    className="text-hub-placeholder group-hover:text-hub-brand-mark transition-colors"
+                  />
                 </Link>
               ))}
             </div>
           </section>
 
-          <p className="px-1 text-[10px] leading-5 text-hub-placeholder">
-            About · Help · Privacy · Terms · © 2026 ConnectHub
-          </p>
+          {/* Footer */}
+          <footer className="text-hub-muted px-1 text-[10px] leading-5">
+            <div className="flex flex-wrap gap-x-2">
+              <Link href="/about" className="hover:text-hub-brand-mark">
+                About
+              </Link>
+              <span>Â·</span>
+              <Link href="/help" className="hover:text-hub-brand-mark">
+                Help
+              </Link>
+              <span>Â·</span>
+              <Link href="/settings" className="hover:text-hub-brand-mark">
+                Privacy
+              </Link>
+              <span>Â·</span>
+              <span>Terms</span>
+            </div>
+
+            <p className="mt-1">Â© 2026 ConnectHub</p>
+          </footer>
         </aside>
       </div>
     </main>

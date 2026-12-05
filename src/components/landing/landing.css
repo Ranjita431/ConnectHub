@@ -1,28 +1,28 @@
 .landing-page {
-  --hub-primary: #8151a5;
-  --hub-primary-hover: #482a60;
-  --hub-primary-deep: #482a60;
-  --hub-primary-strong: #8151a5;
-  --hub-primary-mid: #bd83c9;
-  --hub-primary-muted: #746b79;
-  --hub-primary-soft: #ffdceb;
-  --hub-primary-wash: #fff5f8;
-  --hub-primary-faint: #fff5f8;
-  --hub-primary-border: #e9b5d1;
-  --hub-primary-hover-wash: #f3d4e5;
-  --hub-primary-light: #bd83c9;
-  --hub-brand-mark: #8151a5;
-  --hub-accent: #bd83c9;
-  --hub-focus: #8151a5;
-  --focus: #8151a5;
-  --ring: #8151a5;
-  --hub-night-soft: #482a60;
-  --landing-paper: #fff5f8;
+  --hub-primary: #6e19c6;
+  --hub-primary-hover: #5710b4;
+  --hub-primary-deep: #281641;
+  --hub-primary-strong: #7c13dc;
+  --hub-primary-mid: #a45be8;
+  --hub-primary-muted: #6b5d7f;
+  --hub-primary-soft: #efe5ff;
+  --hub-primary-wash: #fbf8ff;
+  --hub-primary-faint: #fcfaff;
+  --hub-primary-border: #ddc8f8;
+  --hub-primary-hover-wash: #f1e8ff;
+  --hub-primary-light: #d7baff;
+  --hub-brand-mark: #6e19c6;
+  --hub-accent: #a45be8;
+  --hub-focus: #6e19c6;
+  --focus: #6e19c6;
+  --ring: #6e19c6;
+  --hub-night-soft: #281641;
+
+  --landing-paper: #fbf8ff;
   --landing-surface: #ffffff;
-  --landing-ink: #482a60;
-  --landing-heading: #482a60;
-  --landing-muted: #746b79;
-  --landing-line: #e9b5d1;
+  --landing-ink: #281641;
+  --landing-heading: #281641;
+  --landing-muted: #6b5d7f;
   min-height: 100vh;
   overflow: clip;
   background-color: var(--landing-paper);
@@ -2192,4 +2192,456 @@ html:has(
 
 .landing-page .finalCtaButton:hover {
   background: linear-gradient(110deg, #6812bf 0%, #471091 100%);
+}
+
+/* Dark theme overrides */
+.dark .landing-page {
+  --hub-primary: #bd91ed;
+  --hub-primary-hover: #d0aff5;
+  --hub-primary-deep: #f0e5ff;
+  --hub-primary-soft: #382b48;
+  --hub-primary-wash: #292133;
+  --hub-primary-border: #514061;
+  --hub-brand-mark: #bd91ed;
+  --hub-focus: #bd91ed;
+
+  --landing-paper: #1d1726;
+  --landing-surface: #292133;
+  --landing-ink: #f7f1fc;
+  --landing-heading: #f7f1fc;
+  --landing-muted: #b9a9ca;
+  --landing-line: rgb(255 255 255 / 11%);
+
+  background-color: var(--landing-paper);
+  background-image:
+    radial-gradient(
+      ellipse 32rem 30rem at 0% 2%,
+      rgb(109 70 145 / 15%),
+      transparent 100%
+    ),
+    radial-gradient(
+      ellipse 36rem 31rem at 100% 12%,
+      rgb(109 70 145 / 13%),
+      transparent 100%
+    ),
+    linear-gradient(135deg, #1d1726 0%, #211a2b 52%, #1d1726 100%);
+  color: var(--landing-ink);
+}
+
+/* Header and floating hero cards */
+.dark .landing-page header {
+  border-color: var(--landing-line);
+  background: rgb(41 33 51 / 94%);
+}
+
+.dark .landing-page .heroTag,
+.dark .landing-page .heroProfileCard,
+.dark .landing-page .heroActivityCard,
+.dark .landing-page .productFloatingNote {
+  border-color: var(--landing-line);
+  background: #292133;
+  color: var(--landing-ink);
+}
+
+.dark .landing-page .heroTagDot,
+.dark .landing-page .heroActivityIcon,
+.dark .landing-page .heroProfileInitials,
+.dark .landing-page .stepNumber,
+.dark .landing-page .productAvatar,
+.dark .landing-page .productNoteIcon {
+  background-color: #382b48;
+  color: #e6d5f7;
+}
+
+/* Interactive links and accents */
+.dark .landing-page .serifAccent,
+.dark .landing-page .sectionEyebrow,
+.dark .landing-page .heroInterestTag,
+.dark .landing-page .communityNoteLabel,
+.dark .landing-page .peopleExplore,
+.dark .landing-page .step > a:last-child,
+.dark .landing-page .interestExplore,
+.dark .landing-page .communityLink,
+.dark .landing-page .personConnect,
+.dark .landing-page .productLink,
+.dark .landing-page .productFeedHeading {
+  color: #bd91ed;
+}
+
+.dark .landing-page .interestExplore:hover,
+.dark .landing-page .communityLink:hover,
+.dark .landing-page .peopleExplore:hover,
+.dark .landing-page .productLink:hover,
+.dark .landing-page .step > a:last-child:hover {
+  color: #e0c8fa;
+}
+
+/* People, community notes and step cards */
+.dark .landing-page .communityNote {
+  border-color: var(--landing-line);
+  background: #292133;
+  color: var(--landing-ink);
+}
+
+.dark .landing-page .communityNote blockquote,
+.dark .landing-page .personRowDetails h3,
+.dark .landing-page .step h3 {
+  color: var(--landing-heading);
+}
+
+.dark .landing-page .personBio,
+.dark .landing-page .personInterestTags span,
+.dark .landing-page .landingFooterLinks a {
+  color: var(--landing-muted);
+}
+
+.dark .landing-page .personInterestTags span {
+  background: #32273f;
+}
+
+.dark .landing-page .personInterestTags span.isShared {
+  background: #423251;
+  color: #eee2fa;
+}
+
+.dark .landing-page .personConnect {
+  border-color: #624b79;
+}
+
+.dark .landing-page .personConnect:hover {
+  border-color: #bd91ed;
+  background: #382b48;
+}
+
+.dark .landing-page .stepNumber {
+  border-color: #624b79;
+}
+
+/* Product preview surfaces */
+.dark .landing-page .productWindow {
+  border-color: var(--landing-line);
+  background: rgb(41 33 51 / 96%);
+}
+
+.dark .landing-page .productWindowTop,
+.dark .landing-page .productFeed {
+  border-color: var(--landing-line);
+  color: var(--landing-ink);
+}
+
+.dark .landing-page .productFeed {
+  background: #211a2b;
+}
+
+.dark .landing-page .productFeedHeading h3,
+.dark .landing-page .productPostPrompt,
+.dark .landing-page .productPostAuthor strong,
+.dark .landing-page .productPostAuthor small,
+.dark .landing-page .productSpace:first-of-type {
+  color: var(--landing-ink);
+}
+
+.dark .landing-page .productWindowGreeting,
+.dark .landing-page .productSidebar > p,
+.dark .landing-page .productSidebarNote,
+.dark .landing-page .productPostMessage,
+.dark .landing-page .productFloatingNote small,
+.dark .landing-page .productAside {
+  color: var(--landing-muted);
+}
+
+.dark .landing-page .productSpace {
+  color: var(--landing-muted);
+}
+
+.dark .landing-page .productSpace:first-of-type,
+.dark .landing-page .space-reading,
+.dark .landing-page .space-outdoors,
+.dark .landing-page .space-garden {
+  background: #382b48;
+}
+
+.dark .landing-page .productPost {
+  border-color: var(--landing-line);
+}
+
+.dark .landing-page .productOnlineDot {
+  background: #bd91ed;
+}
+
+/* Closing invitation and footer */
+.dark .landing-page .finalCta {
+  background: #160f20;
+}
+
+.dark .landing-page .finalCtaOverlay {
+  background: linear-gradient(115deg, rgb(22 15 32 / 94%), rgb(36 26 48 / 88%));
+}
+
+.dark .landing-page .finalCta .editorial-heading {
+  color: #f7f1fc;
+}
+
+.dark .landing-page .finalCta .ctaAccent {
+  background: linear-gradient(105deg, #bd91ed, #e0c8fa);
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+.dark .landing-page .finalCtaInner p:first-of-type {
+  color: #bd91ed;
+}
+
+.dark .landing-page .landingFooter {
+  background: #211a2b;
+}
+
+.dark .landing-page .landingFooterLinks a:hover {
+  color: #bd91ed;
+}
+
+/* Visible keyboard focus */
+.dark .landing-page :is(a, button):focus-visible {
+  outline-color: #bd91ed;
+}
+
+/* Dark theme overrides for the landing experience. */
+.dark .landing-page {
+  --hub-primary: #bd91ed;
+  --hub-primary-hover: #d0aff5;
+  --hub-primary-deep: #f0e5ff;
+  --hub-primary-strong: #a45be8;
+  --hub-primary-mid: #bd91ed;
+  --hub-primary-muted: #c3b1d5;
+  --hub-primary-soft: #382b48;
+  --hub-primary-wash: #292133;
+  --hub-primary-faint: #241d2e;
+  --hub-primary-border: #514061;
+  --hub-primary-hover-wash: #423251;
+  --hub-primary-light: #624b79;
+  --hub-brand-mark: #bd91ed;
+  --hub-accent: #bd91ed;
+  --hub-focus: #bd91ed;
+  --focus: #bd91ed;
+  --ring: #bd91ed;
+  --hub-night-soft: #241a30;
+  --landing-paper: #1d1726;
+  --landing-surface: #292133;
+  --landing-ink: #f7f1fc;
+  --landing-heading: #f7f1fc;
+  --landing-muted: #b9a9ca;
+  --landing-line: rgb(255 255 255 / 11%);
+  min-height: 100vh;
+  background-color: var(--landing-paper);
+  background-image:
+    radial-gradient(
+      ellipse 32rem 30rem at 0% 2%,
+      rgb(110 72 151 / 18%),
+      transparent 100%
+    ),
+    radial-gradient(
+      ellipse 36rem 31rem at 100% 12%,
+      rgb(85 59 112 / 20%),
+      transparent 100%
+    ),
+    radial-gradient(
+      ellipse 52rem 30rem at 50% 100%,
+      rgb(65 47 83 / 20%),
+      transparent 100%
+    ),
+    linear-gradient(135deg, #1d1726 0%, #211a2b 52%, #1d1726 100%);
+}
+
+.dark .landing-page .editorial-heading,
+.dark .landing-page .communityNote blockquote,
+.dark .landing-page .personRowDetails h3,
+.dark .landing-page .step h3,
+.dark .landing-page .productWindowTop,
+.dark .landing-page .productFeedHeading h3,
+.dark .landing-page .productPostAuthor strong,
+.dark .landing-page .productPostPrompt,
+.dark .landing-page .productAvatar,
+.dark .landing-page .productFloatingNote {
+  color: var(--landing-ink);
+}
+
+.dark .landing-page header {
+  border-color: var(--landing-line);
+  background: rgb(41 33 51 / 88%);
+  box-shadow: 0 10px 34px rgb(0 0 0 / 20%);
+}
+
+.dark .landing-page .heroTag,
+.dark .landing-page .heroProfileCard,
+.dark .landing-page .heroActivityCard,
+.dark .landing-page .communityNote,
+.dark .landing-page .productWindow,
+.dark .landing-page .productFeed,
+.dark .landing-page .productFloatingNote {
+  border-color: var(--landing-line);
+  background: #292133;
+  color: var(--landing-ink);
+}
+
+.dark .landing-page .heroTagDot,
+.dark .landing-page .heroActivityIcon,
+.dark .landing-page .heroProfileInitials,
+.dark .landing-page .stepNumber,
+.dark .landing-page .productAvatar,
+.dark .landing-page .productNoteIcon,
+.dark .landing-page .productSpaceIcon {
+  background: #382b48;
+  color: #f7f1fc;
+}
+
+.dark .landing-page .heroInterestTag,
+.dark .landing-page .sectionEyebrow,
+.dark .landing-page .communityNoteLabel,
+.dark .landing-page .peopleExplore,
+.dark .landing-page .step > a:last-child,
+.dark .landing-page .interestExplore,
+.dark .landing-page .communityLink,
+.dark .landing-page .personConnect,
+.dark .landing-page .productLink,
+.dark .landing-page .productAside > span:first-child,
+.dark .landing-page .productFeedHeading,
+.dark .landing-page .productPostActions,
+.dark .landing-page .introMark,
+.dark .landing-page .introBottom a {
+  color: #bd91ed;
+}
+
+.dark .landing-page .interestExplore,
+.dark .landing-page .communityLink,
+.dark .landing-page .personConnect,
+.dark .landing-page .introBottom a {
+  border-color: #624b79;
+}
+
+.dark .landing-page .interestExplore:hover,
+.dark .landing-page .communityLink:hover,
+.dark .landing-page .peopleExplore:hover,
+.dark .landing-page .productLink:hover,
+.dark .landing-page .step > a:last-child:hover {
+  color: #f0e5ff;
+}
+
+.dark .landing-page .personBio,
+.dark .landing-page .personInterestTags span,
+.dark .landing-page .landingFooterLinks a,
+.dark .landing-page .productWindowGreeting,
+.dark .landing-page .productSidebar > p,
+.dark .landing-page .productSidebarNote,
+.dark .landing-page .productPostAuthor small,
+.dark .landing-page .productPostMessage,
+.dark .landing-page .productFloatingNote small,
+.dark .landing-page .productAside {
+  color: #b9a9ca;
+}
+
+.dark .landing-page .personInterestTags span,
+.dark .landing-page .personAvatar,
+.dark .landing-page .interestCard,
+.dark .landing-page .communityNote,
+.dark .landing-page .productSpace:first-of-type {
+  background-color: #32273f;
+}
+
+.dark .landing-page .personInterestTags span.isShared,
+.dark .landing-page .productSpace:first-of-type {
+  color: #f7f1fc;
+}
+
+.dark .landing-page .personConnect:hover,
+.dark .landing-page .introBottom a:hover {
+  background: #382b48;
+  border-color: #bd91ed;
+}
+
+.dark .landing-page .stepNumber {
+  border-color: #514061;
+}
+
+.dark .landing-page .productWindowTop,
+.dark .landing-page .productPost,
+.dark .landing-page .productFeed,
+.dark .landing-page .landingFooterTop {
+  border-color: var(--landing-line);
+}
+
+.dark .landing-page .productSpace {
+  color: #d5c8e2;
+}
+
+.dark .landing-page .productSpaceIcon {
+  color: #bd91ed;
+}
+
+.dark .landing-page .productSpace:first-of-type {
+  background: #382b48;
+}
+
+.dark .landing-page .productFeedEyebrow,
+.dark .landing-page .productWindowGreeting {
+  color: #a998bb;
+}
+
+.dark .landing-page .productPostImage {
+  background: #382b48;
+}
+
+.dark .landing-page .productOnlineDot {
+  background: #bd91ed;
+}
+
+.dark .landing-page .finalCtaOverlay {
+  background: linear-gradient(115deg, rgb(29 23 38 / 94%), rgb(36 26 48 / 88%));
+}
+
+.dark .landing-page .finalCta .editorial-heading {
+  color: #f7f1fc;
+}
+
+.dark .landing-page .finalCta .ctaAccent,
+.dark .landing-page .serifAccent {
+  background: linear-gradient(105deg, #bd91ed, #e0c8ff);
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+.dark .landing-page .finalCtaInner p:first-of-type {
+  color: #bd91ed;
+}
+
+.dark .landing-page .finalCtaInner p:nth-of-type(2) {
+  color: #d5c8e2;
+}
+
+.dark .landing-page .finalCtaButton {
+  background: linear-gradient(110deg, #7c13dc 0%, #5710b4 100%);
+  color: white;
+}
+
+.dark .landing-page .landingFooter {
+  background: #292133;
+}
+
+.dark .landing-page .landingFooterLinks a:hover {
+  color: #bd91ed;
+}
+
+.dark .landing-page .heroPhoto {
+  border-color: #292133;
+}
+
+.dark .landing-page .heroPhotoMain,
+.dark .landing-page .heroPhotoSmall {
+  box-shadow: 0 25px 65px rgb(0 0 0 / 35%);
+}
+
+.dark .landing-page .communityFeature,
+.dark .landing-page .interestCard {
+  background-color: #292133;
 }

@@ -3,11 +3,13 @@
 ## 1. Project
 
 - Repository: https://github.com/Ranjita431/ConnectHub
-- Submission branch: `week1-final-submission`
+- Current working branch: `week1-foundation`
 - Base branch: `week1-foundation`
 - Framework: Next.js App Router
 - Language: TypeScript
 - Styling: Tailwind CSS
+- UI components: shadcn/ui with Base UI
+- Icons: Lucide React
 
 ## 2. Completed Deliverables
 
@@ -16,17 +18,19 @@
 - Responsive application shell
 - Desktop sidebar and header
 - Mobile navigation
-- Required application routes and community detail route
-- Local demo experiences for Home, Explore, Moments, Connections, Communities, Messages, Notifications, Profiles, and Settings
+- Application routes and community detail route
+- Local demo experiences for Home, Explore, Search, Create, Moments, Reels, Connections, Communities, Messages, Notifications, Profiles, and Settings
 - Reusable UI components
-- Loading, error and not-found states
-- Fictional sample identities and content; no backend or persistent user data
+- Loading, error, and not-found states
+- Fictional sample identities and content
+- Browser-local demo state persistence
 
 ## 3. Documentation
 
-- `product-foundation.md` — product overview, routes and user journeys
-- `design-system.md` — design tokens and component guidelines
-- `wireframes.md` — desktop and mobile wireframes
+- `README.md` — project overview, setup instructions, scripts, routes, structure, and limitations
+- `docs/product-foundation.md` — product overview, goals, routes, and user journeys
+- `docs/design-system.md` — design tokens and component guidelines
+- `docs/wireframes.md` — desktop and mobile wireframe documentation
 
 ## 4. Design Deliverables
 
@@ -34,27 +38,36 @@
 - Home feed wireframes
 - Explore wireframes
 - Profile wireframes
-- Current desktop and mobile screenshots of the landing page and logged-in home
+- Desktop and mobile screenshots of the landing page and logged-in home
 - Editable SVG wireframe source (Figma-equivalent; no native `.fig` file)
 
 ## 5. Quality Checks
 
-- Prettier check: passed
-- ESLint: passed
-- TypeScript: passed
-- Production build: passed
+Verify these checks before final submission:
+
+- [ ] Prettier check
+- [ ] ESLint
+- [ ] TypeScript
+- [ ] Production build
+- [ ] Review desktop and mobile screenshots
+- [ ] Review Git status and final documentation
 
 ## 6. Week 1 Limitations
 
-This is a frontend-only prototype. Authentication is demonstrative. Feature actions update in-memory sample state only; no production backend, persistence, real messaging, email delivery, or enforced privacy is implemented.
+ConnectHub is a frontend-only prototype. Authentication is demonstrative and does not use a production authentication service.
+
+Supported demo interactions are stored in browser `localStorage` under the key `connecthub-demo-state`. This allows supported state to persist across refreshes in the same browser where storage is available.
+
+There is no backend, server-side persistence, cross-device synchronization, real-time messaging, email delivery, or enforced production privacy.
 
 ## 7. Submission Status
 
-- Branch: `week1-final-submission` → `week1-foundation`
-- Pull request: [#1](https://github.com/Ranjita431/ConnectHub/pull/1) (merged into `week1-foundation` on November 28, 2026)
-- Screenshots: stored in `submission-assets/screenshots/`
-- Wireframes: stored as an editable SVG in `submission-assets/wireframes/`
+- Current working branch: `week1-foundation`
+- Latest merged landing-page redesign: PR #4
+- Screenshots: stored in `docs/submission-assets/screenshots/` (verify that the images reflect the current UI)
+- Wireframes: stored in `docs/submission-assets/wireframes/`
+- Final quality checks: pending verification
 
 ## 8. Next Steps
 
-Integrate a backend and real authentication in a later development phase.
+Continue with the next development tasks and integrate backend services and real authentication in a later development phase.

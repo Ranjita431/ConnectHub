@@ -1,4 +1,4 @@
-"use client"
+﻿"use client"
 
 import {
   useMemo,
@@ -79,14 +79,14 @@ export function AppSearch() {
     const communities: SearchResult[] = state.communities.map((community) => ({
       label: community.name,
       href: `/communities/${community.id}`,
-      description: `Community · ${community.category}`,
+      description: `Community Â· ${community.category}`,
       kind: "Community",
       searchText: `${community.name} ${community.category} ${community.description}`,
     }))
     const people: SearchResult[] = demoPeople.map((person) => ({
       label: person.name,
       href: `/profile/${person.id}`,
-      description: `Person · ${person.role}`,
+      description: `Person Â· ${person.role}`,
       kind: "Person",
       searchText: `${person.name} ${person.role} ${person.bio} ${person.interests.join(" ")}`,
     }))
@@ -98,7 +98,7 @@ export function AppSearch() {
     ].map((interest): SearchResult => ({
       label: interest,
       href: `/explore?interest=${encodeURIComponent(interest)}`,
-      description: "Interest · Browse people and communities",
+      description: "Interest Â· Browse people and communities",
       kind: "Interest",
       searchText: interest,
     }))
@@ -164,14 +164,14 @@ export function AppSearch() {
         aria-label="Search people, communities, and interests"
         aria-controls="app-search-suggestions"
         autoComplete="off"
-        className="border-hub-border-control bg-hub-input-surface text-hub-ink placeholder:text-hub-placeholder focus:border-hub-primary-light focus:ring-hub-accent/10 h-10 w-full rounded-xl border pr-4 pl-10 text-[12px] transition-colors outline-none hover:border-hub-primary-border focus:bg-hub-surface focus:ring-3 motion-reduce:transition-none sm:h-11 sm:text-[13px]"
+        className="border-hub-border-control bg-hub-input-surface text-hub-ink placeholder:text-hub-placeholder focus:border-hub-primary-light focus:ring-hub-accent/10 hover:border-hub-primary-border focus:bg-hub-surface h-10 w-full rounded-xl border pr-4 pl-10 text-[12px] transition-colors outline-none focus:ring-3 motion-reduce:transition-none sm:h-11 sm:text-[13px]"
       />
 
       {isOpen && (
         <div
           id="app-search-suggestions"
           aria-live="polite"
-          className="border-hub-border-control absolute top-full left-0 z-50 mt-2 w-[min(88vw,32rem)] overflow-hidden rounded-xl border bg-white p-2 shadow-xl shadow-[#272238]/10 sm:w-full"
+          className="border-hub-border-control bg-hub-surface absolute top-full left-0 z-50 mt-2 w-[min(88vw,32rem)] overflow-hidden rounded-xl border p-2 shadow-xl shadow-[#272238]/10 sm:w-full"
         >
           <p className="text-hub-subtle-alt px-2.5 py-2 text-[9px] font-semibold tracking-[0.14em] uppercase">
             {normalizedQuery ? "Matching demo data" : "Quick destinations"}
@@ -216,7 +216,7 @@ export function AppSearch() {
             </p>
           )}
           <p className="border-hub-divider-soft text-hub-placeholder border-t px-2.5 pt-2.5 pb-1 text-[9px]">
-            Demo search · No live users or server data is searched
+            Demo search Â· No live users or server data is searched
           </p>
         </div>
       )}

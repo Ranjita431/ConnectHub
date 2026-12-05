@@ -1,34 +1,35 @@
 # ConnectHub
 
-A responsive frontend prototype for a social networking and interest-discovery platform. ConnectHub helps people find shared interests, explore communities, and build meaningful connections.
+A responsive frontend prototype for a social networking and interest-discovery platform. ConnectHub helps people discover shared interests, explore communities, and build meaningful connections.
 
-The current app includes local, in-memory demonstrations of discovery, community membership, connection requests, posts, messages, notifications, profile editing, and preferences. These interactions are not backed by a server and reset when the page is refreshed.
+The project is built with Next.js, TypeScript, and Tailwind CSS. It includes interactive frontend demonstrations using fictional sample data and browser-local state.
 
 ## Project Overview
 
-This project is being developed as part of a frontend engineering assignment.
+ConnectHub is being developed as part of a frontend engineering assignment.
 
 The frontend includes:
 
-- A public landing page and demo sign-in/sign-up flow
+- A public landing page and demo sign-in/sign-up interfaces
 - Responsive application navigation and route coverage
-- Interactive in-memory previews of ConnectHub features
-- Reusable UI, layout, and feature components
-- Documented design tokens and wireframes
+- Interactive demonstrations of social networking features
+- Reusable UI, layout, feedback, and feature components
+- Documented design tokens and desktop/mobile wireframes
 - Accessibility and frontend quality checks
 
 ## Technology Stack
 
-| Technology     | Purpose                         |
-| -------------- | ------------------------------- |
-| Next.js        | React framework and routing     |
-| TypeScript     | Type-safe development           |
-| Tailwind CSS   | Styling and responsive design   |
-| shadcn/ui      | Reusable UI components          |
-| Base UI        | Accessible component primitives |
-| Lucide React   | Icons                           |
-| ESLint         | Code quality and linting        |
-| Git and GitHub | Version control                 |
+| Technology         | Purpose                         |
+| ------------------ | ------------------------------- |
+| Next.js App Router | React framework and routing     |
+| TypeScript         | Type-safe development           |
+| Tailwind CSS       | Styling and responsive design   |
+| shadcn/ui          | Reusable UI components          |
+| Base UI            | Accessible component primitives |
+| Lucide React       | Icons                           |
+| ESLint             | Code quality and linting        |
+| Prettier           | Code formatting                 |
+| Git and GitHub     | Version control                 |
 
 ## Getting Started
 
@@ -66,6 +67,27 @@ npm run dev
 
 Open http://localhost:3000 in your browser.
 
+## Application Routes
+
+| Route                        | Description                          |
+| ---------------------------- | ------------------------------------ |
+| `/`                          | Public landing page                  |
+| `/sign-in`                   | Demo sign-in interface               |
+| `/sign-up`                   | Demo sign-up interface               |
+| `/home`                      | Home dashboard and activity feed     |
+| `/explore`                   | Discover people and communities      |
+| `/search`                    | Search interface                     |
+| `/connections`               | Connections and requests             |
+| `/communities`               | Community discovery and membership   |
+| `/communities/[communityId]` | Community detail page                |
+| `/create`                    | Create a demo post                   |
+| `/moments`                   | Photo-led moments and story previews |
+| `/reels`                     | Short-form video feed                |
+| `/messages`                  | Simulated conversation interface     |
+| `/notifications`             | Demo notifications                   |
+| `/profile/[userId]`          | User profile                         |
+| `/settings`                  | Profile and preference settings      |
+
 ## Project Structure
 
 ```text
@@ -73,17 +95,13 @@ connecthub-frontend/
 ├── docs/
 │   ├── submission-assets/
 │   │   ├── screenshots/
-│   │   │   ├── landing-page-desktop.png
-│   │   │   ├── landing-page-mobile.png
-│   │   │   ├── app-shell-desktop.png
-│   │   │   └── app-shell-mobile.png
 │   │   └── wireframes/
-│   │       └── connecthub-wireframes.svg
 │   ├── design-system.md
 │   ├── product-foundation.md
-│   ├── wireframes.md
-│   └── submission-checklist.md
+│   ├── submission-checklist.md
+│   └── wireframes.md
 ├── public/
+│   └── videos/
 ├── src/
 │   ├── app/
 │   │   ├── (app)/
@@ -98,28 +116,10 @@ connecthub-frontend/
 │   │   ├── landing/
 │   │   ├── layout/
 │   │   └── ui/
-│   ├── lib/
+│   └── lib/
 ├── README.md
 └── package.json
 ```
-
-## Application Routes
-
-| Route                        | Description                                   |
-| ---------------------------- | --------------------------------------------- |
-| `/`                          | Public landing page                           |
-| `/sign-in`                   | Sign-in interface                             |
-| `/sign-up`                   | Sign-up interface                             |
-| `/home`                      | Home dashboard                                |
-| `/explore`                   | Discover people and communities               |
-| `/connections`               | Connections interface                         |
-| `/communities`               | Communities interface                         |
-| `/communities/[communityId]` | Community detail and local discussion preview |
-| `/moments`                   | Photo-led moments and story previews          |
-| `/messages`                  | Messages interface                            |
-| `/notifications`             | Notifications interface                       |
-| `/profile/[userId]`          | User profile                                  |
-| `/settings`                  | Settings interface                            |
 
 ## Screenshots
 
@@ -145,24 +145,35 @@ connecthub-frontend/
 
 ## Wireframes
 
-The wireframe deliverable includes desktop and mobile layouts for the landing page, home, explore, and profile experiences. The editable SVG is provided as the wireframe source; no native Figma `.fig` file is included.
+The wireframe deliverable includes desktop and mobile layouts for the landing page, home, explore, and profile experiences.
 
-[View the complete ConnectHub wireframes](docs/submission-assets/wireframes/connecthub-wireframes.svg).
+The editable SVG is provided as the wireframe source. A native Figma `.fig` file is not included.
+
+[View the ConnectHub wireframes](docs/submission-assets/wireframes/connecthub-wireframes.svg).
 
 ## Documentation
 
 Project planning and design documents are available in the `docs/` directory:
 
 - `product-foundation.md` — product overview, goals, routes, and user journeys.
-- `design-system.md` — design tokens, typography, spacing, and accessibility rules.
+- `design-system.md` — design tokens, typography, spacing, and accessibility guidelines.
 - `wireframes.md` — desktop and mobile layout plans.
 - `submission-checklist.md` — Week 1 submission deliverables and quality checks.
+
+## State and Persistence
+
+ConnectHub is a frontend-only prototype. Interactive demo state is managed on the client and stored in the browser's `localStorage` under the key `connecthub-demo-state`.
+
+Demo interactions can persist across page refreshes in the same browser when local storage is available. This is browser-local persistence only; data is not stored on a backend, synchronized across devices, or shared with other users.
+
+If browser storage is unavailable or contains invalid data, the application falls back to its initial in-memory demo state.
 
 ## Quality Checks
 
 Run these commands before submitting changes:
 
 ```bash
+npx prettier --check .
 npm run lint
 npx tsc --noEmit
 npm run build
@@ -177,16 +188,21 @@ The prototype does not include:
 - Backend or database integration
 - Real authentication or password storage
 - OAuth integration
-- Persistent user data or server-backed feed CRUD
-- Real-time or externally delivered messages
+- Server-backed feed or community data
+- Real-time or externally delivered messaging
 - Email delivery or production notifications
-- Production authorization or notifications
+- Production authorization or enforced privacy
+- Cross-device synchronization
 
-All people, posts, communities, and activity are fictional sample data. Demo interactions exist only in the current browser session and are not shared with other users.
+All people, posts, communities, and activity are fictional sample data. Browser-local demo state is not shared with other users.
 
 ## Development
 
-The submission branch is `week1-final-submission`, targeting `week1-foundation`. [Pull request #1](https://github.com/Ranjita431/ConnectHub/pull/1) was merged into `week1-foundation` on November 28, 2026.
+The current working branch is `week1-foundation`, which tracks `origin/week1-foundation`.
+
+The branch history includes merged pull requests, including PR #4 for the landing-page redesign. Refer to the GitHub repository for the latest branch and pull request history:
+
+https://github.com/Ranjita431/ConnectHub
 
 ## License
 

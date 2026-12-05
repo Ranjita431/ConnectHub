@@ -1,4 +1,4 @@
-"use client"
+﻿"use client"
 
 import { useState, type FormEvent } from "react"
 import {
@@ -16,11 +16,7 @@ import { useDemoPlatform } from "@/lib/demo-platform-state"
 import type { DemoPlatformState, DemoPreferences } from "@/lib/demo-platform"
 
 type SettingsTab =
-  | "profile"
-  | "notifications"
-  | "privacy"
-  | "appearance"
-  | "security"
+  "profile" | "notifications" | "privacy" | "appearance" | "security"
 type EmailPreference = Exclude<keyof DemoPreferences, "profileVisibility">
 
 const emailPreferences: {
@@ -119,7 +115,8 @@ export function SettingsPage() {
   const [status, setStatus] = useState("")
   const [compactAppearance, setCompactAppearance] = useState(false)
   const [securityStatus, setSecurityStatus] = useState("")
-  const activeTabInfo = tabItems.find((tab) => tab.id === activeTab)!
+  const activeTabInfo =
+    tabItems.find((tab) => tab.id === activeTab) ?? tabItems[0]
 
   function saveProfile(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -169,7 +166,7 @@ export function SettingsPage() {
               className={`focus-visible:outline-hub-focus inline-flex min-h-10 shrink-0 items-center gap-3 rounded-xl px-3 text-left text-xs font-medium transition-colors focus-visible:outline-2 motion-reduce:transition-none ${
                 activeTab === id
                   ? "text-hub-primary bg-hub-primary-soft"
-                  : "text-hub-muted hover:text-hub-heading hover:bg-[#f8f7f4]"
+                  : "text-hub-muted hover:text-hub-heading hover:bg-hub-surface-warm"
               }`}
             >
               <Icon size={15} aria-hidden="true" />
@@ -269,7 +266,7 @@ export function SettingsPage() {
                   <Check size={14} aria-hidden="true" />
                   Save profile
                 </button>
-                <span aria-live="polite" className="text-xs text-[#526c42]">
+                <span aria-live="polite" className="text-hub-success text-xs">
                   {status}
                 </span>
               </div>
@@ -360,12 +357,12 @@ export function SettingsPage() {
                 onChange={setCompactAppearance}
               />
               <div className="grid gap-3 sm:grid-cols-2">
-                <div className="rounded-2xl border border-hub-primary-border bg-hub-primary-wash p-4">
-                  <p className="text-[10px] font-semibold tracking-[0.12em] text-hub-primary uppercase">
+                <div className="border-hub-primary-border bg-hub-primary-wash rounded-2xl border p-4">
+                  <p className="text-hub-primary text-[10px] font-semibold tracking-[0.12em] uppercase">
                     Pink palette
                   </p>
                   <div className="mt-3 flex gap-2">
-                    <span className="size-8 rounded-full bg-[#FFF5F8] ring-1 ring-hub-primary-border" />
+                    <span className="ring-hub-primary-border size-8 rounded-full bg-[#FFF5F8] ring-1" />
                     <span className="size-8 rounded-full bg-[#FFDCEB]" />
                     <span className="size-8 rounded-full bg-[#E9B5D1]" />
                     <span className="size-8 rounded-full bg-[#BD83C9]" />
@@ -374,21 +371,21 @@ export function SettingsPage() {
                   </div>
                 </div>
                 <div
-                  className={`rounded-2xl border border-hub-divider bg-white transition-[padding] ${
+                  className={`border-hub-divider bg-hub-surface rounded-2xl border transition-[padding] ${
                     compactAppearance ? "p-3" : "p-5"
                   }`}
                 >
-                  <p className="text-sm font-semibold text-hub-heading">
+                  <p className="text-hub-heading text-sm font-semibold">
                     Card preview
                   </p>
-                  <p className="mt-1.5 text-xs leading-5 text-hub-muted">
+                  <p className="text-hub-muted mt-1.5 text-xs leading-5">
                     {compactAppearance
                       ? "Compact spacing is enabled."
                       : "Comfortable spacing is enabled."}
                   </p>
                 </div>
               </div>
-              <p className="text-[10px] leading-5 text-hub-placeholder">
+              <p className="text-hub-placeholder text-[10px] leading-5">
                 Appearance choices stay local to this component session.
               </p>
             </div>
@@ -405,42 +402,42 @@ export function SettingsPage() {
               }}
             >
               <div className="grid gap-4 sm:grid-cols-2">
-                <label className="space-y-1.5 text-xs font-medium text-hub-body-muted">
+                <label className="text-hub-body-muted space-y-1.5 text-xs font-medium">
                   New password
                   <input
                     type="password"
                     minLength={8}
                     required
                     placeholder="At least 8 characters"
-                    className="h-10 w-full rounded-lg border border-hub-border-control bg-hub-input-surface px-3 text-sm font-normal text-hub-ink outline-none focus:border-hub-primary-light focus:ring-3 focus:ring-hub-accent/10"
+                    className="border-hub-border-control bg-hub-input-surface text-hub-ink focus:border-hub-primary-light focus:ring-hub-accent/10 h-10 w-full rounded-lg border px-3 text-sm font-normal outline-none focus:ring-3"
                   />
                 </label>
-                <label className="space-y-1.5 text-xs font-medium text-hub-body-muted">
+                <label className="text-hub-body-muted space-y-1.5 text-xs font-medium">
                   Confirm password
                   <input
                     type="password"
                     minLength={8}
                     required
                     placeholder="Repeat password"
-                    className="h-10 w-full rounded-lg border border-hub-border-control bg-hub-input-surface px-3 text-sm font-normal text-hub-ink outline-none focus:border-hub-primary-light focus:ring-3 focus:ring-hub-accent/10"
+                    className="border-hub-border-control bg-hub-input-surface text-hub-ink focus:border-hub-primary-light focus:ring-hub-accent/10 h-10 w-full rounded-lg border px-3 text-sm font-normal outline-none focus:ring-3"
                   />
                 </label>
               </div>
-              <div className="flex flex-wrap items-center gap-3 border-t border-hub-divider pt-5">
+              <div className="border-hub-divider flex flex-wrap items-center gap-3 border-t pt-5">
                 <button
                   type="submit"
-                  className="inline-flex min-h-10 items-center rounded-full bg-hub-primary px-5 text-xs font-semibold text-white transition-colors hover:bg-hub-primary-hover"
+                  className="bg-hub-primary hover:bg-hub-primary-hover inline-flex min-h-10 items-center rounded-full px-5 text-xs font-semibold text-white transition-colors"
                 >
                   Update demo password
                 </button>
                 <button
                   type="button"
                   onClick={() => setSecurityStatus("")}
-                  className="min-h-10 rounded-full px-4 text-xs font-semibold text-hub-muted hover:bg-hub-primary-wash"
+                  className="text-hub-muted hover:bg-hub-primary-wash min-h-10 rounded-full px-4 text-xs font-semibold"
                 >
                   Cancel
                 </button>
-                <span aria-live="polite" className="text-xs text-hub-success">
+                <span aria-live="polite" className="text-hub-success text-xs">
                   {securityStatus}
                 </span>
               </div>

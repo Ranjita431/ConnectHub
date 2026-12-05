@@ -15,6 +15,8 @@ import {
   type DemoPlatformState,
   type DemoPreferences,
   type DemoProfile,
+  type MomentComment,
+  type ReelComment,
   type SocialComment,
   type SocialPost,
 } from "./demo-platform"
@@ -55,9 +57,30 @@ type PlatformAction =
       createdAt: string
       imageUrls: string[]
     }
+  | { type: "moment/like"; momentId: string }
+  | {
+      type: "moment/comment"
+      momentId: string
+      text: string
+      createdAt: string
+    }
+  | { type: "reel/like"; reelId: string }
+  | {
+      type: "reel/comment"
+      reelId: string
+      text: string
+      createdAt: string
+    }
   | {
       type: "message/send"
       conversationId: string
+      text: string
+      createdAt: string
+    }
+  | {
+      type: "message/reply"
+      conversationId: string
+      senderId: string
       text: string
       createdAt: string
     }
@@ -105,6 +128,12 @@ function normalizeStoredState(
     viewedStoryIds: stored.viewedStoryIds ?? [],
     posts: stored.posts ?? base.posts,
     socialPosts,
+    likedMomentIds: stored.likedMomentIds ?? [],
+    momentComments: stored.momentComments ?? [],
+    nextMomentCommentId: stored.nextMomentCommentId ?? 1,
+    likedReelIds: stored.likedReelIds ?? [],
+    reelComments: stored.reelComments ?? [],
+    nextReelCommentId: stored.nextReelCommentId ?? 1,
     conversations: stored.conversations ?? base.conversations,
     notifications: stored.notifications ?? base.notifications,
     nextMessageId: stored.nextMessageId ?? base.nextMessageId,
@@ -371,6 +400,66 @@ function platformReducer(
       }
     }
 
+    case "moment/like": {
+      const isLiked = state.likedMomentIds.includes(action.momentId)
+
+      return {
+        ...state,
+        likedMomentIds: isLiked
+          ? state.likedMomentIds.filter((id) => id !== action.momentId)
+          : [...state.likedMomentIds, action.momentId],
+      }
+    }
+
+    case "moment/comment": {
+      const text = action.text.trim()
+      if (!text) return state
+
+      const comment: MomentComment = {
+        id: `demo-moment-comment-${state.nextMomentCommentId}`,
+        momentId: action.momentId,
+        authorId: CURRENT_USER_ID,
+        text,
+        createdAt: action.createdAt,
+      }
+
+      return {
+        ...state,
+        momentComments: [...state.momentComments, comment],
+        nextMomentCommentId: state.nextMomentCommentId + 1,
+      }
+    }
+
+    case "reel/like": {
+      const isLiked = state.likedReelIds.includes(action.reelId)
+
+      return {
+        ...state,
+        likedReelIds: isLiked
+          ? state.likedReelIds.filter((id) => id !== action.reelId)
+          : [...state.likedReelIds, action.reelId],
+      }
+    }
+
+    case "reel/comment": {
+      const text = action.text.trim()
+      if (!text) return state
+
+      const comment: ReelComment = {
+        id: `demo-reel-comment-${state.nextReelCommentId}`,
+        reelId: action.reelId,
+        authorId: CURRENT_USER_ID,
+        text,
+        createdAt: action.createdAt,
+      }
+
+      return {
+        ...state,
+        reelComments: [...state.reelComments, comment],
+        nextReelCommentId: state.nextReelCommentId + 1,
+      }
+    }
+
     case "message/send": {
       const text = action.text.trim()
       if (!text) return state
@@ -391,6 +480,52 @@ function platformReducer(
                 {
                   id: `demo-message-${state.nextMessageId}`,
                   senderId: CURRENT_USER_ID,
+                  text,
+                  createdAt: action.createdAt,
+                },
+              ],
+            }
+          : conversation,
+      )
+
+      const updatedConversation = updatedConversations.find(
+        (conversation) => conversation.id === action.conversationId,
+      )
+
+      return {
+        ...state,
+        nextMessageId: state.nextMessageId + 1,
+        conversations: updatedConversation
+          ? [
+              updatedConversation,
+              ...updatedConversations.filter(
+                (conversation) => conversation.id !== action.conversationId,
+              ),
+            ]
+          : updatedConversations,
+      }
+    }
+
+    case "message/reply": {
+      const text = action.text.trim()
+      if (!text) return state
+
+      const conversationExists = state.conversations.some(
+        (conversation) => conversation.id === action.conversationId,
+      )
+
+      if (!conversationExists) return state
+
+      const updatedConversations = state.conversations.map((conversation) =>
+        conversation.id === action.conversationId
+          ? {
+              ...conversation,
+              unreadCount: 0,
+              messages: [
+                ...conversation.messages,
+                {
+                  id: `demo-message-${state.nextMessageId}`,
+                  senderId: action.senderId,
                   text,
                   createdAt: action.createdAt,
                 },
@@ -494,7 +629,16 @@ type DemoPlatformActions = {
   toggleSocialPostSave: (postId: string) => void
   addSocialPostComment: (postId: string, text?: string) => void
   createSocialPost: (message: string, imageUrls: string[]) => void
+  toggleMomentLike: (momentId: string) => void
+  addMomentComment: (momentId: string, text: string) => void
+  toggleReelLike: (reelId: string) => void
+  addReelComment: (reelId: string, text: string) => void
   sendMessage: (conversationId: string, text: string) => void
+  receiveMessage: (
+    conversationId: string,
+    senderId: string,
+    text: string,
+  ) => void
   markConversationRead: (conversationId: string) => void
   markNotificationRead: (notificationId: string) => void
   markAllNotificationsRead: () => void
@@ -653,11 +797,55 @@ export function DemoPlatformProvider({ children }: { children: ReactNode }) {
     [],
   )
 
+  const toggleMomentLike = useCallback(
+    (momentId: string) => dispatch({ type: "moment/like", momentId }),
+    [],
+  )
+
+  const addMomentComment = useCallback(
+    (momentId: string, text: string) =>
+      dispatch({
+        type: "moment/comment",
+        momentId,
+        text,
+        createdAt: currentTimeLabel(),
+      }),
+    [],
+  )
+
+  const toggleReelLike = useCallback(
+    (reelId: string) => dispatch({ type: "reel/like", reelId }),
+    [],
+  )
+
+  const addReelComment = useCallback(
+    (reelId: string, text: string) =>
+      dispatch({
+        type: "reel/comment",
+        reelId,
+        text,
+        createdAt: currentTimeLabel(),
+      }),
+    [],
+  )
+
   const sendMessage = useCallback(
     (conversationId: string, text: string) =>
       dispatch({
         type: "message/send",
         conversationId,
+        text,
+        createdAt: currentTimeLabel(),
+      }),
+    [],
+  )
+
+  const receiveMessage = useCallback(
+    (conversationId: string, senderId: string, text: string) =>
+      dispatch({
+        type: "message/reply",
+        conversationId,
+        senderId,
         text,
         createdAt: currentTimeLabel(),
       }),
@@ -717,7 +905,12 @@ export function DemoPlatformProvider({ children }: { children: ReactNode }) {
       toggleSocialPostSave,
       addSocialPostComment,
       createSocialPost,
+      toggleMomentLike,
+      addMomentComment,
+      toggleReelLike,
+      addReelComment,
       sendMessage,
+      receiveMessage,
       markConversationRead,
       markNotificationRead,
       markAllNotificationsRead,
@@ -742,7 +935,12 @@ export function DemoPlatformProvider({ children }: { children: ReactNode }) {
       toggleSocialPostSave,
       addSocialPostComment,
       createSocialPost,
+      toggleMomentLike,
+      addMomentComment,
+      toggleReelLike,
+      addReelComment,
       sendMessage,
+      receiveMessage,
       markConversationRead,
       markNotificationRead,
       markAllNotificationsRead,

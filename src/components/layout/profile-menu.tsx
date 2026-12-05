@@ -1,4 +1,4 @@
-"use client"
+﻿"use client"
 
 import { useEffect, useRef, useState } from "react"
 import Link from "next/link"
@@ -62,7 +62,7 @@ export function ProfileMenu() {
           size="sm"
           className="text-hub-brand-mark bg-hub-avatar-lavender"
         />
-        <span className="hidden text-[12px] font-semibold text-[#383541] md:block">
+        <span className="text-hub-ink hidden text-[12px] font-semibold md:block">
           {profileName}
         </span>
         <ChevronDown
@@ -90,7 +90,7 @@ export function ProfileMenu() {
               aria-current={
                 pathname.startsWith("/profile") ? "page" : undefined
               }
-              className="hover:bg-hub-primary-wash hover:text-hub-primary flex items-center gap-2.5 rounded-lg px-3 py-2.5 text-xs font-medium text-[#514e58] transition-colors motion-reduce:transition-none"
+              className="hover:bg-hub-primary-wash hover:text-hub-primary text-hub-body flex items-center gap-2.5 rounded-lg px-3 py-2.5 text-xs font-medium transition-colors motion-reduce:transition-none"
             >
               <UserRound size={15} aria-hidden="true" />
               View profile
@@ -99,7 +99,7 @@ export function ProfileMenu() {
               href="/settings"
               onClick={closeMenu}
               aria-current={pathname === "/settings" ? "page" : undefined}
-              className="hover:bg-hub-primary-wash hover:text-hub-primary flex items-center gap-2.5 rounded-lg px-3 py-2.5 text-xs font-medium text-[#514e58] transition-colors motion-reduce:transition-none"
+              className="hover:bg-hub-primary-wash hover:text-hub-primary text-hub-body flex items-center gap-2.5 rounded-lg px-3 py-2.5 text-xs font-medium transition-colors motion-reduce:transition-none"
             >
               <Settings size={15} aria-hidden="true" />
               Settings
@@ -107,7 +107,7 @@ export function ProfileMenu() {
             <Link
               href="/sign-in"
               onClick={closeMenu}
-              className="flex items-center gap-2.5 rounded-lg px-3 py-2.5 text-xs font-medium text-[#7b5961] transition-colors hover:bg-[#fbf2f2] motion-reduce:transition-none"
+              className="text-hub-danger hover:bg-hub-danger-soft flex items-center gap-2.5 rounded-lg px-3 py-2.5 text-xs font-medium transition-colors motion-reduce:transition-none"
             >
               <LogOut size={15} aria-hidden="true" />
               Demo sign out

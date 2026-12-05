@@ -1,4 +1,4 @@
-"use client"
+﻿"use client"
 
 import { useEffect, useState } from "react"
 import Link from "next/link"
@@ -31,7 +31,7 @@ export function LandingHeader() {
   }
 
   return (
-    <header className="sticky top-0 z-50 border-b border-[var(--landing-line)] bg-white/95 backdrop-blur-sm">
+    <header className="bg-hub-surface/95 sticky top-0 z-50 border-b border-[var(--landing-line)] backdrop-blur-sm">
       <div className="mx-auto flex h-[76px] max-w-[1320px] items-center justify-between gap-3 px-4 sm:px-7 lg:px-10">
         <Link
           href="/"
@@ -39,8 +39,8 @@ export function LandingHeader() {
           aria-label="ConnectHub home"
         >
           <BrandMark />
-          <span className="text-[17px] font-bold tracking-[-0.045em] text-[var(--landing-ink)] sm:text-lg">
-            Connect<span className="text-hub-primary">Hub</span>
+          <span className="text-hub-ink text-[17px] font-bold tracking-[-0.045em] sm:text-lg">
+            Connect<span className="text-hub-brand-mark">Hub</span>
           </span>
         </Link>
 

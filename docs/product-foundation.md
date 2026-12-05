@@ -6,7 +6,7 @@
 
 The Week 1 goal was to establish the product foundation, design system, and responsive application shell. The current frontend prototype has since expanded to include local demonstrations of the main social features.
 
-All feature data is fictional and held in shared in-memory state. There is no backend, real authentication, persistent user data, or delivery of messages or notifications to other people.
+All feature data is fictional. Interactive demo state is managed on the client and stored in the browser's `localStorage` under the key `connecthub-demo-state`. This allows supported demo interactions to persist across page refreshes in the same browser. There is no backend, real authentication, server-side data storage, cross-device synchronization, or delivery of messages or notifications to other people.
 
 ## 2. Product Goals
 
@@ -26,19 +26,22 @@ All feature data is fictional and held in shared in-memory state. There is no ba
 
 ## 4. Core Application Areas
 
-| Area           | Purpose                                            |
-| -------------- | -------------------------------------------------- |
-| Landing        | Introduce ConnectHub and guide visitors            |
-| Authentication | Provide sign-in and sign-up interfaces             |
-| Home           | Show sample community activity, people, and spaces |
-| Explore        | Search and filter sample people and communities    |
-| Connections    | Preview connection requests and suggestions        |
-| Communities    | Discover spaces and join or leave locally          |
-| Moments        | Browse photo-led story and moment previews         |
-| Messages       | Preview conversations and add local demo messages  |
-| Notifications  | Filter, read, and dismiss sample notifications     |
-| Profile        | Show sample profiles and local connection actions  |
-| Settings       | Edit the local demo profile and preferences        |
+| Area           | Purpose                                                     |
+| -------------- | ----------------------------------------------------------- |
+| Landing        | Introduce ConnectHub and guide visitors                     |
+| Authentication | Provide sign-in and sign-up interfaces                      |
+| Home           | Show sample community activity, people, and spaces          |
+| Explore        | Discover and filter sample people and communities           |
+| Search         | Search the available demo content                           |
+| Connections    | Preview connection requests and suggestions                 |
+| Communities    | Discover spaces and join or leave locally                   |
+| Create         | Create a local demo post                                    |
+| Moments        | Browse photo-led story and moment previews                  |
+| Reels          | Browse a short-form video feed with demo interactions       |
+| Messages       | Preview conversations and add simulated local demo messages |
+| Notifications  | Filter, read, and dismiss sample notifications              |
+| Profile        | Show sample profiles and local connection actions           |
+| Settings       | Edit the local demo profile and preferences                 |
 
 ## 5. Route Inventory
 
@@ -49,10 +52,13 @@ All feature data is fictional and held in shared in-memory state. There is no ba
 | `/sign-up`                   | Sign Up          | Public           |
 | `/home`                      | Home             | Application      |
 | `/explore`                   | Explore          | Application      |
+| `/search`                    | Search           | Application      |
 | `/connections`               | Connections      | Application      |
 | `/communities`               | Communities      | Application      |
 | `/communities/[communityId]` | Community detail | Application      |
+| `/create`                    | Create post      | Application      |
 | `/moments`                   | Moments          | Application      |
+| `/reels`                     | Reels            | Application      |
 | `/messages`                  | Messages         | Application      |
 | `/notifications`             | Notifications    | Application      |
 | `/profile/[userId]`          | Profile          | Application      |
@@ -78,20 +84,22 @@ Additional application-level states:
 ### Journey 2: Discover People and Communities
 
 1. User opens the Home page.
-2. User navigates to Explore.
+2. User navigates to Explore or Search.
 3. User searches or filters sample people and communities.
 4. User joins a sample community or sends a local connection request.
-5. User can revisit the result in Communities or Connections during the same session.
+5. User can revisit the result in Communities or Connections.
 
 ### Journey 3: Access Social Features
 
 1. User navigates using the application navigation.
-2. User opens a sample conversation and can add a local message.
-3. User reads or dismisses sample notifications.
-4. User visits sample profiles and updates their own demo profile.
-5. User changes local notification and visibility preferences.
+2. User creates a demo post or explores the sample activity feed.
+3. User browses Moments and Reels.
+4. User opens a sample conversation and can add a simulated local message.
+5. User reads or dismisses sample notifications.
+6. User visits sample profiles and updates their own demo profile.
+7. User changes local notification and visibility preferences.
 
-These behaviors are client-side demonstrations only and reset on refresh.
+Supported demo interactions are stored in browser `localStorage` and can persist across page refreshes in the same browser. They are not synchronized with a server or other users.
 
 ### Journey 4: Mobile Navigation
 
@@ -117,13 +125,14 @@ These behaviors are client-side demonstrations only and reset on refresh.
 - Backend or database integration.
 - Real authentication or password storage.
 - Google OAuth integration.
-- Persistent feed or community data.
+- Server-backed feed or community data.
 - Real-time or externally delivered messaging.
 - Email or production notifications.
 - Authorization and enforced profile privacy.
 - Real user data or private contact information.
 - Precise user location tracking.
+- Cross-device synchronization of demo state.
 
 ## 8. Current Frontend Outcome
 
-A responsive frontend prototype with the required routes, reusable components, local feature demonstrations, documented design tokens, consistent navigation, and a foundation for future backend work.
+A responsive frontend prototype with the required routes, reusable components, local feature demonstrations, documented design tokens, consistent navigation, and browser-local demo persistence. The project provides a foundation for future backend integration while keeping the current prototype independent of server-side services.

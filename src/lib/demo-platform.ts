@@ -78,6 +78,22 @@ export type SocialComment = {
   createdAt: string
 }
 
+export type MomentComment = {
+  id: string
+  momentId: string
+  authorId: string
+  text: string
+  createdAt: string
+}
+
+export type ReelComment = {
+  id: string
+  reelId: string
+  authorId: string
+  text: string
+  createdAt: string
+}
+
 export type SocialPost = {
   id: string
   authorId: string
@@ -128,6 +144,12 @@ export type DemoPlatformState = {
   nextMessageId: number
   nextPostId: number
   nextCommentId: number
+  likedMomentIds: string[]
+  momentComments: MomentComment[]
+  nextMomentCommentId: number
+  likedReelIds: string[]
+  reelComments: ReelComment[]
+  nextReelCommentId: number
 }
 
 export const demoPeople: DemoPerson[] = [
@@ -528,4 +550,14 @@ export const initialDemoPlatformState: DemoPlatformState = {
   nextMessageId: 1,
   nextPostId: 1,
   nextCommentId: 1,
+
+  // Moments interactions.
+  likedMomentIds: [],
+  momentComments: [],
+  nextMomentCommentId: 1,
+
+  // Reels interactions (independent from Moments).
+  likedReelIds: [],
+  reelComments: [],
+  nextReelCommentId: 1,
 }

@@ -1,4 +1,4 @@
-"use client"
+﻿"use client"
 
 import { useState } from "react"
 import Link from "next/link"
@@ -55,10 +55,13 @@ function filterNotifications(state: DemoPlatformState, activeTab: string) {
 export function NotificationsPage() {
   const [activeTab, setActiveTab] = useState("all")
   const { state, actions } = useDemoPlatform()
+
   const unreadCount = state.notifications.filter(
     (notification) => !notification.isRead,
   ).length
+
   const filteredNotifications = filterNotifications(state, activeTab)
+
   const tabs = tabDefinitions.map((tab) => ({
     ...tab,
     count:
@@ -82,7 +85,7 @@ export function NotificationsPage() {
             type="button"
             disabled={unreadCount === 0}
             onClick={actions.markAllNotificationsRead}
-            className="border-hub-border text-hub-primary-strong hover:bg-hub-primary-wash inline-flex min-h-9 items-center gap-2 rounded-full border bg-white px-3 text-[11px] font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 motion-reduce:transition-none"
+            className="border-hub-border-control bg-hub-surface text-hub-primary-hover hover:bg-hub-primary-soft inline-flex min-h-9 items-center gap-2 rounded-full border px-3 text-[11px] font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 motion-reduce:transition-none"
           >
             <CheckCheck size={14} aria-hidden="true" />
             Mark all read
@@ -101,7 +104,7 @@ export function NotificationsPage() {
       <TabPanel
         idPrefix="notifications"
         value={activeTab}
-        className="border-hub-border overflow-hidden rounded-2xl border bg-white"
+        className="border-hub-border bg-hub-surface overflow-hidden rounded-2xl border"
       >
         {filteredNotifications.length > 0 ? (
           <ul>
@@ -111,11 +114,13 @@ export function NotificationsPage() {
                     (person) => person.id === notification.actorId,
                   )
                 : undefined
+
               const Icon = typeIcons[notification.type]
+
               return (
                 <li
                   key={notification.id}
-                  className={`border-hub-divider flex items-start gap-3 border-b p-4 last:border-b-0 sm:gap-4 sm:p-5 ${
+                  className={`border-hub-border flex items-start gap-3 border-b p-4 last:border-b-0 sm:gap-4 sm:p-5 ${
                     notification.isRead ? "" : "bg-hub-primary-wash"
                   }`}
                 >
@@ -126,54 +131,60 @@ export function NotificationsPage() {
                       className={actor.color}
                     />
                   ) : (
-                    <span className="bg-hub-primary-soft text-hub-primary-mid flex size-10 shrink-0 items-center justify-center rounded-full">
+                    <span className="bg-hub-primary-soft text-hub-brand-mark flex size-10 shrink-0 items-center justify-center rounded-full">
                       <Icon size={17} aria-hidden="true" />
                     </span>
                   )}
+
                   <Link
                     href={notification.href}
                     onClick={() =>
                       actions.markNotificationRead(notification.id)
                     }
-                    className="focus-visible:outline-hub-focus min-w-0 flex-1 rounded-sm focus-visible:outline-2"
+                    className="focus-visible:outline-hub-focus min-w-0 flex-1 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2"
                   >
                     <span className="flex flex-wrap items-center gap-2">
                       <span className="text-hub-ink text-sm font-semibold">
                         {notification.title}
                       </span>
+
                       {!notification.isRead && (
-                        <span className="bg-hub-focus size-1.5 rounded-full" />
+                        <span className="bg-hub-primary size-1.5 rounded-full" />
                       )}
                     </span>
-                    <span className="text-hub-muted mt-1 block text-xs leading-5">
+
+                    <span className="text-hub-body-muted mt-1 block text-xs leading-5">
                       {notification.description}
                     </span>
-                    <span className="text-hub-placeholder mt-2 flex items-center gap-2 text-[9px]">
+
+                    <span className="text-hub-muted mt-2 flex items-center gap-2 text-[9px]">
                       {typeNames[notification.type]}
                       <span aria-hidden="true">·</span>
                       {notification.createdAt}
                     </span>
                   </Link>
+
                   <div className="flex shrink-0 items-center gap-1">
                     {!notification.isRead && (
                       <button
                         type="button"
-                        aria-label={`Mark “${notification.title}” as read`}
+                        aria-label={`Mark ${notification.title} as read`}
                         onClick={() =>
                           actions.markNotificationRead(notification.id)
                         }
-                        className="text-hub-muted hover:text-hub-primary flex size-8 items-center justify-center rounded-full hover:bg-hub-neutral-hover"
+                        className="text-hub-body-muted hover:bg-hub-primary-soft hover:text-hub-brand-mark flex size-8 items-center justify-center rounded-full transition-colors"
                       >
                         <Check size={14} aria-hidden="true" />
                       </button>
                     )}
+
                     <button
                       type="button"
-                      aria-label={`Dismiss “${notification.title}”`}
+                      aria-label={`Dismiss ${notification.title}`}
                       onClick={() =>
                         actions.dismissNotification(notification.id)
                       }
-                      className="text-hub-subtle hover:bg-hub-danger-soft flex size-8 items-center justify-center rounded-full hover:text-[#9b3e50]"
+                      className="text-hub-muted hover:bg-hub-danger-soft hover:text-hub-danger flex size-8 items-center justify-center rounded-full transition-colors"
                     >
                       <X size={14} aria-hidden="true" />
                     </button>
@@ -200,7 +211,7 @@ export function NotificationsPage() {
                   <button
                     type="button"
                     onClick={() => setActiveTab("all")}
-                    className="text-hub-primary text-xs font-semibold hover:underline"
+                    className="text-hub-brand-mark text-xs font-semibold hover:underline"
                   >
                     View all notifications
                   </button>
