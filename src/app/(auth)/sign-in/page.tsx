@@ -1,6 +1,6 @@
 "use client"
 
-import { Suspense, useState, type FormEvent } from "react"
+import { Suspense, useState } from "react"
 import Link from "next/link"
 import {
   ArrowRight,
@@ -11,37 +11,37 @@ import {
   ShieldCheck,
 } from "lucide-react"
 import { useRouter, useSearchParams } from "next/navigation"
+import { useForm } from "react-hook-form"
+import { zodResolver } from "@hookform/resolvers/zod"
+import { signInSchema, type SignInFormValues } from "@/lib/validations/auth"
 
 function SignInForm() {
   const [showPassword, setShowPassword] = useState(false)
-  const [email, setEmail] = useState("")
-  const [password, setPassword] = useState("")
-  const [rememberMe, setRememberMe] = useState(false)
-  const [message, setMessage] = useState("")
   const router = useRouter()
   const searchParams = useSearchParams()
   const registered = searchParams.get("registered") === "true"
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault()
+  const {
+    register,
+    handleSubmit,
+    formState: { errors, isSubmitting },
+  } = useForm<SignInFormValues>({
+    resolver: zodResolver(signInSchema),
+    defaultValues: {
+      email: "",
+      password: "",
+      rememberMe: false,
+    },
+  })
 
-    if (!email.trim() || !password) {
-      setMessage("Please enter your email and password.")
-      return
-    }
-
-    if (password.length < 8) {
-      setMessage("Your password must contain at least 8 characters.")
-      return
-    }
-
+  function onSubmit() {
+    // Demo only: no credentials are stored or sent.
     router.push("/home")
   }
 
   return (
     <div className="w-full max-w-md">
-      <div className="border-hub-border bg-hub-surface rounded-3xl border p-7 shadow-xl shadow-hub-primary/5 sm:p-9">
-        {/* Heading */}
+      <div className="border-hub-border bg-hub-surface shadow-hub-primary/5 rounded-3xl border p-7 shadow-xl sm:p-9">
         <div className="mb-8 text-center">
           <div className="bg-hub-primary-soft text-hub-primary mx-auto flex size-14 items-center justify-center rounded-2xl">
             <LockKeyhole size={25} />
@@ -55,14 +55,18 @@ function SignInForm() {
             Sign in to continue connecting with your community.
           </p>
         </div>
+
         {registered && (
           <div className="mb-5 rounded-xl border border-emerald-100 bg-emerald-50 px-4 py-3 text-sm text-emerald-700">
             Registration demo completed! You can now sign in.
           </div>
         )}
 
-        {/* Form */}
-        <form onSubmit={handleSubmit} className="space-y-5">
+        <form
+          onSubmit={handleSubmit(onSubmit)}
+          noValidate
+          className="space-y-5"
+        >
           <div>
             <label
               htmlFor="email"
@@ -82,15 +86,22 @@ function SignInForm() {
                 type="email"
                 autoComplete="email"
                 placeholder="you@example.com"
-                value={email}
-                onChange={(event) => {
-                  setEmail(event.target.value)
-                  setMessage("")
-                }}
-                required
-                className="border-hub-border-control bg-hub-input-surface text-hub-ink placeholder:text-hub-placeholder focus:border-hub-focus focus:ring-hub-focus/15 h-12 w-full rounded-xl border pr-4 pl-11 text-sm transition outline-none hover:border-hub-primary-border focus:ring-4"
+                aria-invalid={Boolean(errors.email)}
+                aria-describedby={errors.email ? "email-error" : undefined}
+                {...register("email")}
+                className="border-hub-border-control bg-hub-input-surface text-hub-ink placeholder:text-hub-placeholder focus:border-hub-focus focus:ring-hub-focus/15 hover:border-hub-primary-border h-12 w-full rounded-xl border pr-4 pl-11 text-sm transition outline-none focus:ring-4"
               />
             </div>
+
+            {errors.email && (
+              <p
+                id="email-error"
+                role="alert"
+                className="text-hub-danger mt-1.5 text-xs"
+              >
+                {errors.email.message}
+              </p>
+            )}
           </div>
 
           <div>
@@ -104,11 +115,9 @@ function SignInForm() {
 
               <button
                 type="button"
-                onClick={() =>
-                  setMessage(
-                    "Password recovery is not implemented in this demo.",
-                  )
-                }
+                onClick={() => {
+                  // Password recovery is not implemented in this demo.
+                }}
                 className="text-hub-primary hover:text-hub-primary-hover text-xs font-semibold transition-colors"
               >
                 Forgot password?
@@ -126,14 +135,12 @@ function SignInForm() {
                 type={showPassword ? "text" : "password"}
                 autoComplete="current-password"
                 placeholder="Enter your password"
-                value={password}
-                onChange={(event) => {
-                  setPassword(event.target.value)
-                  setMessage("")
-                }}
-                required
-                minLength={8}
-                className="border-hub-border-control bg-hub-input-surface text-hub-ink placeholder:text-hub-placeholder focus:border-hub-focus focus:ring-hub-focus/15 h-12 w-full rounded-xl border pr-12 pl-11 text-sm transition outline-none hover:border-hub-primary-border focus:ring-4"
+                aria-invalid={Boolean(errors.password)}
+                aria-describedby={
+                  errors.password ? "password-error" : undefined
+                }
+                {...register("password")}
+                className="border-hub-border-control bg-hub-input-surface text-hub-ink placeholder:text-hub-placeholder focus:border-hub-focus focus:ring-hub-focus/15 hover:border-hub-primary-border h-12 w-full rounded-xl border pr-12 pl-11 text-sm transition outline-none focus:ring-4"
               />
 
               <button
@@ -145,41 +152,37 @@ function SignInForm() {
                 {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
               </button>
             </div>
+
+            {errors.password && (
+              <p
+                id="password-error"
+                role="alert"
+                className="text-hub-danger mt-1.5 text-xs"
+              >
+                {errors.password.message}
+              </p>
+            )}
           </div>
 
-          {/* Remember me */}
           <label className="flex cursor-pointer items-center gap-2.5">
             <input
               type="checkbox"
-              checked={rememberMe}
-              onChange={(event) => setRememberMe(event.target.checked)}
-              className="accent-hub-primary size-4 rounded border-hub-border-control"
+              {...register("rememberMe")}
+              className="accent-hub-primary border-hub-border-control size-4 rounded"
             />
             <span className="text-hub-body text-sm">Remember me</span>
           </label>
 
-          {/* Feedback */}
-          {message && (
-            <div
-              role="status"
-              aria-live="polite"
-              className="border-hub-primary-border bg-hub-primary-soft text-hub-primary-deep rounded-xl border px-4 py-3 text-sm leading-6"
-            >
-              {message}
-            </div>
-          )}
-
-          {/* Submit */}
           <button
             type="submit"
-            className="bg-hub-primary hover:bg-hub-primary-hover focus-visible:outline-hub-focus flex h-12 w-full items-center justify-center gap-2 rounded-xl text-sm font-semibold text-white shadow-lg shadow-hub-primary/15 transition hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2"
+            disabled={isSubmitting}
+            className="bg-hub-primary hover:bg-hub-primary-hover focus-visible:outline-hub-focus shadow-hub-primary/15 flex h-12 w-full items-center justify-center gap-2 rounded-xl text-sm font-semibold text-white shadow-lg transition hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
           >
             Sign in
             <ArrowRight size={17} />
           </button>
         </form>
 
-        {/* Divider */}
         <div className="my-7 flex items-center gap-4">
           <div className="bg-hub-divider h-px flex-1" />
           <span className="text-hub-muted text-xs font-medium">
@@ -193,7 +196,6 @@ function SignInForm() {
           Your privacy matters to us.
         </div>
 
-        {/* Sign up link */}
         <p className="text-hub-muted mt-7 text-center text-sm">
           Don&apos;t have an account?{" "}
           <Link

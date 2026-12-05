@@ -1,8 +1,10 @@
 "use client"
 
-import { useState, type FormEvent } from "react"
+import { useState } from "react"
 import { useRouter } from "next/navigation"
 import Link from "next/link"
+import { useForm } from "react-hook-form"
+import { zodResolver } from "@hookform/resolvers/zod"
 import {
   ArrowRight,
   Eye,
@@ -13,46 +15,36 @@ import {
   ShieldCheck,
 } from "lucide-react"
 
+import { signUpSchema, type SignUpFormValues } from "@/lib/validations/auth"
+
 export default function SignUpPage() {
-  const [fullName, setFullName] = useState("")
-  const [email, setEmail] = useState("")
-  const [password, setPassword] = useState("")
-  const [confirmPassword, setConfirmPassword] = useState("")
   const [showPassword, setShowPassword] = useState(false)
   const [showConfirmPassword, setShowConfirmPassword] = useState(false)
-  const [acceptedTerms, setAcceptedTerms] = useState(false)
-  const [message, setMessage] = useState("")
   const router = useRouter()
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault()
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+  } = useForm<SignUpFormValues>({
+    resolver: zodResolver(signUpSchema),
+    defaultValues: {
+      fullName: "",
+      email: "",
+      password: "",
+      confirmPassword: "",
+      acceptedTerms: false,
+    },
+  })
 
-    if (fullName.trim().length < 2) {
-      setMessage("Please enter your full name.")
-      return
-    }
-
-    if (password.length < 8) {
-      setMessage("Your password must contain at least 8 characters.")
-      return
-    }
-
-    if (password !== confirmPassword) {
-      setMessage("Your passwords do not match.")
-      return
-    }
-
-    if (!acceptedTerms) {
-      setMessage("Please accept the terms and conditions to continue.")
-      return
-    }
-
+  function onSubmit() {
+    // Demo only: no credentials are stored or sent.
     router.push("/sign-in?registered=true")
   }
 
   return (
     <div className="w-full max-w-md">
-      <div className="border-hub-border bg-hub-surface rounded-3xl border p-7 shadow-xl shadow-hub-primary/5 sm:p-9">
+      <div className="border-hub-border bg-hub-surface shadow-hub-primary/5 rounded-3xl border p-7 shadow-xl sm:p-9">
         {/* Heading */}
         <div className="mb-7 text-center">
           <div className="bg-hub-primary-soft text-hub-primary mx-auto flex size-14 items-center justify-center rounded-2xl">
@@ -69,7 +61,11 @@ export default function SignUpPage() {
         </div>
 
         {/* Form */}
-        <form onSubmit={handleSubmit} className="space-y-4">
+        <form
+          onSubmit={handleSubmit(onSubmit)}
+          noValidate
+          className="space-y-4"
+        >
           {/* Full name */}
           <div>
             <label
@@ -90,16 +86,24 @@ export default function SignUpPage() {
                 type="text"
                 autoComplete="name"
                 placeholder="Enter your full name"
-                value={fullName}
-                onChange={(event) => {
-                  setFullName(event.target.value)
-                  setMessage("")
-                }}
-                required
-                minLength={2}
-                className="border-hub-border-control bg-hub-input-surface text-hub-ink placeholder:text-hub-placeholder focus:border-hub-focus focus:ring-hub-focus/15 h-12 w-full rounded-xl border pr-4 pl-11 text-sm transition outline-none hover:border-hub-primary-border focus:ring-4"
+                aria-invalid={!!errors.fullName}
+                aria-describedby={
+                  errors.fullName ? "fullName-error" : undefined
+                }
+                {...register("fullName")}
+                className="border-hub-border-control bg-hub-input-surface text-hub-ink placeholder:text-hub-placeholder focus:border-hub-focus focus:ring-hub-focus/15 hover:border-hub-primary-border h-12 w-full rounded-xl border pr-4 pl-11 text-sm transition outline-none focus:ring-4"
               />
             </div>
+
+            {errors.fullName && (
+              <p
+                id="fullName-error"
+                role="alert"
+                className="text-hub-danger mt-1.5 text-xs"
+              >
+                {errors.fullName.message}
+              </p>
+            )}
           </div>
 
           {/* Email */}
@@ -122,15 +126,22 @@ export default function SignUpPage() {
                 type="email"
                 autoComplete="email"
                 placeholder="you@example.com"
-                value={email}
-                onChange={(event) => {
-                  setEmail(event.target.value)
-                  setMessage("")
-                }}
-                required
-                className="border-hub-border-control bg-hub-input-surface text-hub-ink placeholder:text-hub-placeholder focus:border-hub-focus focus:ring-hub-focus/15 h-12 w-full rounded-xl border pr-4 pl-11 text-sm transition outline-none hover:border-hub-primary-border focus:ring-4"
+                aria-invalid={!!errors.email}
+                aria-describedby={errors.email ? "email-error" : undefined}
+                {...register("email")}
+                className="border-hub-border-control bg-hub-input-surface text-hub-ink placeholder:text-hub-placeholder focus:border-hub-focus focus:ring-hub-focus/15 hover:border-hub-primary-border h-12 w-full rounded-xl border pr-4 pl-11 text-sm transition outline-none focus:ring-4"
               />
             </div>
+
+            {errors.email && (
+              <p
+                id="email-error"
+                role="alert"
+                className="text-hub-danger mt-1.5 text-xs"
+              >
+                {errors.email.message}
+              </p>
+            )}
           </div>
 
           {/* Password */}
@@ -153,14 +164,12 @@ export default function SignUpPage() {
                 type={showPassword ? "text" : "password"}
                 autoComplete="new-password"
                 placeholder="Create a password"
-                value={password}
-                onChange={(event) => {
-                  setPassword(event.target.value)
-                  setMessage("")
-                }}
-                required
-                minLength={8}
-                className="border-hub-border-control bg-hub-input-surface text-hub-ink placeholder:text-hub-placeholder focus:border-hub-focus focus:ring-hub-focus/15 h-12 w-full rounded-xl border pr-12 pl-11 text-sm transition outline-none hover:border-hub-primary-border focus:ring-4"
+                aria-invalid={!!errors.password}
+                aria-describedby={
+                  errors.password ? "password-error" : "password-hint"
+                }
+                {...register("password")}
+                className="border-hub-border-control bg-hub-input-surface text-hub-ink placeholder:text-hub-placeholder focus:border-hub-focus focus:ring-hub-focus/15 hover:border-hub-primary-border h-12 w-full rounded-xl border pr-12 pl-11 text-sm transition outline-none focus:ring-4"
               />
 
               <button
@@ -173,9 +182,19 @@ export default function SignUpPage() {
               </button>
             </div>
 
-            <p className="text-hub-muted mt-2 text-xs">
-              Use at least 8 characters.
-            </p>
+            {errors.password ? (
+              <p
+                id="password-error"
+                role="alert"
+                className="text-hub-danger mt-1.5 text-xs"
+              >
+                {errors.password.message}
+              </p>
+            ) : (
+              <p id="password-hint" className="text-hub-muted mt-2 text-xs">
+                Use at least 8 characters.
+              </p>
+            )}
           </div>
 
           {/* Confirm password */}
@@ -198,14 +217,12 @@ export default function SignUpPage() {
                 type={showConfirmPassword ? "text" : "password"}
                 autoComplete="new-password"
                 placeholder="Re-enter your password"
-                value={confirmPassword}
-                onChange={(event) => {
-                  setConfirmPassword(event.target.value)
-                  setMessage("")
-                }}
-                required
-                minLength={8}
-                className="border-hub-border-control bg-hub-input-surface text-hub-ink placeholder:text-hub-placeholder focus:border-hub-focus focus:ring-hub-focus/15 h-12 w-full rounded-xl border pr-12 pl-11 text-sm transition outline-none hover:border-hub-primary-border focus:ring-4"
+                aria-invalid={!!errors.confirmPassword}
+                aria-describedby={
+                  errors.confirmPassword ? "confirmPassword-error" : undefined
+                }
+                {...register("confirmPassword")}
+                className="border-hub-border-control bg-hub-input-surface text-hub-ink placeholder:text-hub-placeholder focus:border-hub-focus focus:ring-hub-focus/15 hover:border-hub-primary-border h-12 w-full rounded-xl border pr-12 pl-11 text-sm transition outline-none focus:ring-4"
               />
 
               <button
@@ -221,48 +238,63 @@ export default function SignUpPage() {
                 {showConfirmPassword ? <EyeOff size={18} /> : <Eye size={18} />}
               </button>
             </div>
+
+            {errors.confirmPassword && (
+              <p
+                id="confirmPassword-error"
+                role="alert"
+                className="text-hub-danger mt-1.5 text-xs"
+              >
+                {errors.confirmPassword.message}
+              </p>
+            )}
           </div>
 
           {/* Terms */}
-          <label className="flex cursor-pointer items-start gap-2.5 pt-1">
-            <input
-              type="checkbox"
-              checked={acceptedTerms}
-              onChange={(event) => {
-                setAcceptedTerms(event.target.checked)
-                setMessage("")
-              }}
-              className="accent-hub-primary border-hub-border-control mt-0.5 size-4 shrink-0 rounded"
-            />
-
-            <span className="text-hub-muted text-xs leading-5">
-              I agree to the{" "}
-              <span className="text-hub-primary font-semibold">
-                Terms and Conditions
-              </span>{" "}
-              and{" "}
-              <span className="text-hub-primary font-semibold">
-                Privacy Policy
-              </span>
-              .
-            </span>
-          </label>
-
-          {/* Feedback */}
-          {message && (
-            <div
-              role="status"
-              aria-live="polite"
-              className="border-hub-primary-border bg-hub-primary-soft text-hub-primary-deep rounded-xl border px-4 py-3 text-sm leading-6"
+          <div className="pt-1">
+            <label
+              htmlFor="acceptedTerms"
+              className="flex cursor-pointer items-start gap-2.5"
             >
-              {message}
-            </div>
-          )}
+              <input
+                id="acceptedTerms"
+                type="checkbox"
+                aria-invalid={!!errors.acceptedTerms}
+                aria-describedby={
+                  errors.acceptedTerms ? "terms-error" : undefined
+                }
+                {...register("acceptedTerms")}
+                className="accent-hub-primary border-hub-border-control mt-0.5 size-4 shrink-0 rounded"
+              />
+
+              <span className="text-hub-muted text-xs leading-5">
+                I agree to the{" "}
+                <span className="text-hub-primary font-semibold">
+                  Terms and Conditions
+                </span>{" "}
+                and{" "}
+                <span className="text-hub-primary font-semibold">
+                  Privacy Policy
+                </span>
+                .
+              </span>
+            </label>
+
+            {errors.acceptedTerms && (
+              <p
+                id="terms-error"
+                role="alert"
+                className="text-hub-danger mt-1.5 text-xs"
+              >
+                {errors.acceptedTerms.message}
+              </p>
+            )}
+          </div>
 
           {/* Submit */}
           <button
             type="submit"
-            className="bg-hub-primary hover:bg-hub-primary-hover focus-visible:outline-hub-focus flex h-12 w-full items-center justify-center gap-2 rounded-xl text-sm font-semibold text-white shadow-lg shadow-hub-primary/15 transition hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2"
+            className="bg-hub-primary hover:bg-hub-primary-hover focus-visible:outline-hub-focus shadow-hub-primary/15 flex h-12 w-full items-center justify-center gap-2 rounded-xl text-sm font-semibold text-white shadow-lg transition hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2"
           >
             Create account
             <ArrowRight size={17} />
