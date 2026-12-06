@@ -6,6 +6,7 @@ import { ActivityFeed } from "./activity-feed"
 import { Avatar } from "@/components/ui/avatar"
 import { demoPeople } from "@/lib/demo-platform"
 import { useDemoPlatform } from "@/lib/demo-platform-state"
+import { ThemeToggle } from "@/components/layout/theme-toggle"
 
 export function DashboardHome() {
   const { state, actions } = useDemoPlatform()
@@ -43,13 +44,20 @@ export function DashboardHome() {
                 </p>
               </div>
 
-              <Link
-                href="/explore"
-                className="text-hub-brand-mark hover:bg-hub-primary-soft hidden items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-semibold transition-colors sm:flex"
-              >
-                Explore
-                <ArrowUpRight size={14} />
-              </Link>
+              <div className="flex shrink-0 items-center gap-2">
+                {/* Mobile-only theme control */}
+                <div className="lg:hidden">
+                  <ThemeToggle />
+                </div>
+
+                <Link
+                  href="/explore"
+                  className="text-hub-brand-mark hover:bg-hub-primary-soft hidden items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-semibold transition-colors sm:flex"
+                >
+                  Explore
+                  <ArrowUpRight size={14} />
+                </Link>
+              </div>
             </div>
           </header>
 
@@ -209,19 +217,19 @@ export function DashboardHome() {
               <Link href="/about" className="hover:text-hub-brand-mark">
                 About
               </Link>
-              <span>Â·</span>
+              <span>·</span>
               <Link href="/help" className="hover:text-hub-brand-mark">
                 Help
               </Link>
-              <span>Â·</span>
+              <span>·</span>
               <Link href="/settings" className="hover:text-hub-brand-mark">
                 Privacy
               </Link>
-              <span>Â·</span>
+              <span>·</span>
               <span>Terms</span>
             </div>
 
-            <p className="mt-1">Â© 2026 ConnectHub</p>
+            <p className="mt-1">© 2026 ConnectHub</p>
           </footer>
         </aside>
       </div>
