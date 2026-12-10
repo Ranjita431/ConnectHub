@@ -1,21 +1,9 @@
-export type DemoPerson = {
-  id: string
-  name: string
-  role: string
-  bio: string
-  interests: string[]
-  color: string
-}
+import type { Community, Post, PostComment, User } from "@/types"
 
-export type DemoCommunity = {
-  id: string
-  name: string
-  category: string
-  description: string
-  memberCount: number
-  style: "studio" | "reading" | "outdoors" | "garden" | "technology"
-  memberIds: string[]
-}
+export type DemoPerson = User
+export type DemoCommunity = Community
+export type SocialComment = PostComment
+export type SocialPost = Post
 
 export type CommunityPost = {
   id: string
@@ -70,14 +58,6 @@ export type DemoStory = {
   caption: string
 }
 
-export type SocialComment = {
-  id: string
-  postId: string
-  authorId: string
-  text: string
-  createdAt: string
-}
-
 export type MomentComment = {
   id: string
   momentId: string
@@ -92,21 +72,6 @@ export type ReelComment = {
   authorId: string
   text: string
   createdAt: string
-}
-
-export type SocialPost = {
-  id: string
-  authorId: string
-  message: string
-  createdAt: string
-  kind: "photo" | "text" | "video" | "multi"
-  imageUrls: string[]
-  likeCount: number
-  likedByMe: boolean
-  savedByMe: boolean
-  commentCount: number
-  comments?: SocialComment[]
-  location?: string
 }
 
 export type DemoMoment = {
@@ -152,7 +117,7 @@ export type DemoPlatformState = {
   nextReelCommentId: number
 }
 
-export const demoPeople: DemoPerson[] = [
+export const demoPeople: User[] = [
   {
     id: "samira-patel",
     name: "Samira Patel",
@@ -219,7 +184,7 @@ export const demoPeople: DemoPerson[] = [
   },
 ]
 
-export const demoCommunities: DemoCommunity[] = [
+export const demoCommunities: Community[] = [
   {
     id: "open-studio",
     name: "The Open Studio",
