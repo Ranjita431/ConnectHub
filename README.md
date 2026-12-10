@@ -179,6 +179,36 @@ npx tsc --noEmit
 npm run build
 ```
 
+## Testing
+
+ConnectHub uses Vitest with jsdom and React Testing Library for automated component and interaction testing.
+
+Run tests in watch mode:
+
+```bash
+npm test
+```
+
+Run tests once:
+
+```bash
+npm run test:run
+```
+
+The test environment is configured in `vitest.config.ts`, with shared test setup in `src/test/setup.ts`.
+
+## Continuous Integration
+
+GitHub Actions runs automated checks on pushes and pull requests.
+
+The CI workflow (`.github/workflows/ci.yml`) performs:
+
+- Dependency installation using `npm ci`
+- ESLint checks
+- TypeScript checks
+- Vitest test execution
+- Production build verification
+
 ## Current Scope and Limitations
 
 This is a frontend-only prototype.
