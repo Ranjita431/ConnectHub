@@ -1,4 +1,4 @@
-# ConnectHub
+﻿# ConnectHub
 
 A responsive frontend prototype for a social networking and interest-discovery platform. ConnectHub helps people discover shared interests, explore communities, and build meaningful connections.
 
@@ -25,11 +25,57 @@ The frontend includes:
 | TypeScript         | Type-safe development           |
 | Tailwind CSS       | Styling and responsive design   |
 | shadcn/ui          | Reusable UI components          |
-| Base UI            | Accessible component primitives |
+| Radix UI           | Accessible component primitives |
 | Lucide React       | Icons                           |
 | ESLint             | Code quality and linting        |
 | Prettier           | Code formatting                 |
 | Git and GitHub     | Version control                 |
+
+## Dependencies and Why
+
+### Runtime dependencies
+
+| Package                    | Why it is used                                                    |
+| -------------------------- | ----------------------------------------------------------------- |
+| `next`                     | Provides the application framework, App Router, and rendering.    |
+| `react`                    | Provides component-based UI development.                          |
+| `react-dom`                | Renders React components in the browser.                          |
+| `@hookform/resolvers`      | Connects React Hook Form with schema validation.                  |
+| `react-hook-form`          | Manages form state, validation, and submission.                   |
+| `zod`                      | Defines and validates typed data schemas and form inputs.         |
+| `radix-ui`                 | Supplies accessible UI primitives used by the component wrappers. |
+| `@base-ui/react`           | Installed but currently not imported in the application source.   |
+| `class-variance-authority` | Defines reusable component style variants.                        |
+| `clsx`                     | Builds conditional CSS class strings.                             |
+| `tailwind-merge`           | Resolves conflicting Tailwind CSS utility classes.                |
+| `lucide-react`             | Supplies icons used throughout the interface.                     |
+| `motion`                   | Provides animations and motion effects.                           |
+| `next-themes`              | Manages light and dark theme state.                               |
+| `sonner`                   | Displays toast notifications.                                     |
+| `tw-animate-css`           | Provides CSS animation utility classes.                           |
+| `shadcn`                   | Provides the CLI for adding and managing UI components.           |
+
+Radix UI is the current primitive library used by the UI wrappers. Base UI is installed but has no current source imports, so it should be reviewed before a future dependency cleanup.
+
+### Development dependencies
+
+| Package                       | Why it is used                                                    |
+| ----------------------------- | ----------------------------------------------------------------- |
+| `typescript`                  | Performs static type checking.                                    |
+| `@types/node`                 | Provides Node.js type definitions.                                |
+| `@types/react`                | Provides React type definitions.                                  |
+| `@types/react-dom`            | Provides React DOM type definitions.                              |
+| `eslint`                      | Checks code quality and identifies common errors.                 |
+| `eslint-config-next`          | Applies Next.js-specific ESLint rules.                            |
+| `prettier`                    | Formats source code and documentation.                            |
+| `prettier-plugin-tailwindcss` | Sorts Tailwind CSS classes during formatting.                     |
+| `tailwindcss`                 | Provides utility-first styling.                                   |
+| `@tailwindcss/turbopack`      | Integrates Tailwind CSS with the Turbopack development toolchain. |
+| `vitest`                      | Runs unit and component tests.                                    |
+| `jsdom`                       | Provides a browser-like DOM environment for tests.                |
+| `@testing-library/react`      | Tests React components through user-visible behavior.             |
+| `@testing-library/jest-dom`   | Adds DOM-specific assertions to tests.                            |
+| `@testing-library/user-event` | Simulates realistic user interactions in tests.                   |
 
 ## Getting Started
 
@@ -92,33 +138,33 @@ Open http://localhost:3000 in your browser.
 
 ```text
 connecthub-frontend/
-├── docs/
-│   ├── submission-assets/
-│   │   ├── screenshots/
-│   │   └── wireframes/
-│   ├── design-system.md
-│   ├── product-foundation.md
-│   ├── submission-checklist.md
-│   └── wireframes.md
-├── public/
-│   └── videos/
-├── src/
-│   ├── app/
-│   │   ├── (app)/
-│   │   ├── (auth)/
-│   │   ├── globals.css
-│   │   ├── layout.tsx
-│   │   └── page.tsx
-│   ├── components/
-│   │   ├── dashboard/
-│   │   ├── features/
-│   │   ├── feedback/
-│   │   ├── landing/
-│   │   ├── layout/
-│   │   └── ui/
-│   └── lib/
-├── README.md
-└── package.json
+|-- docs/
+|   |-- submission-assets/
+|   |   |-- screenshots/
+|   |   `-- wireframes/
+|   |-- design-system.md
+|   |-- product-foundation.md
+|   |-- submission-checklist.md
+|   `-- wireframes.md
+|-- public/
+|   `-- videos/
+|-- src/
+|   |-- app/
+|   |   |-- (app)/
+|   |   |-- (auth)/
+|   |   |-- globals.css
+|   |   |-- layout.tsx
+|   |   `-- page.tsx
+|   |-- components/
+|   |   |-- dashboard/
+|   |   |-- features/
+|   |   |-- feedback/
+|   |   |-- landing/
+|   |   |-- layout/
+|   |   `-- ui/
+|   `-- lib/
+|-- README.md
+`-- package.json
 ```
 
 ## Screenshots
@@ -155,10 +201,10 @@ The editable SVG is provided as the wireframe source. A native Figma `.fig` file
 
 Project planning and design documents are available in the `docs/` directory:
 
-- `product-foundation.md` — product overview, goals, routes, and user journeys.
-- `design-system.md` — design tokens, typography, spacing, and accessibility guidelines.
-- `wireframes.md` — desktop and mobile layout plans.
-- `submission-checklist.md` — Week 1 submission deliverables and quality checks.
+- `product-foundation.md` - product overview, goals, routes, and user journeys.
+- `design-system.md` - design tokens, typography, spacing, and accessibility guidelines.
+- `wireframes.md` - desktop and mobile layout plans.
+- `submission-checklist.md` - Week 1 submission deliverables and quality checks.
 
 ## State and Persistence
 

@@ -1,28 +1,15 @@
 "use client"
 
-import { useState } from "react"
+import PasswordField from "@/features/auth/components/password-field"
 import { useRouter } from "next/navigation"
 import Link from "next/link"
 import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
-import {
-  ArrowRight,
-  Eye,
-  EyeOff,
-  LockKeyhole,
-  Mail,
-  UserRound,
-  ShieldCheck,
-} from "lucide-react"
+import { ArrowRight, Mail, UserRound, ShieldCheck } from "lucide-react"
 
-import {
-  signUpSchema,
-  type SignUpFormValues,
-} from "@/features/auth/schemas/auth"
+import { signUpSchema, type SignUpFormValues } from "@/features/auth/schemas"
 
 export default function SignUpForm() {
-  const [showPassword, setShowPassword] = useState(false)
-  const [showConfirmPassword, setShowConfirmPassword] = useState(false)
   const router = useRouter()
 
   const {
@@ -148,110 +135,25 @@ export default function SignUpForm() {
           </div>
 
           {/* Password */}
-          <div>
-            <label
-              htmlFor="password"
-              className="text-hub-body mb-2 block text-sm font-semibold"
-            >
-              Password
-            </label>
-
-            <div className="relative">
-              <LockKeyhole
-                size={18}
-                className="text-hub-subtle absolute top-1/2 left-4 -translate-y-1/2"
-              />
-
-              <input
-                id="password"
-                type={showPassword ? "text" : "password"}
-                autoComplete="new-password"
-                placeholder="Create a password"
-                aria-invalid={!!errors.password}
-                aria-describedby={
-                  errors.password ? "password-error" : "password-hint"
-                }
-                {...register("password")}
-                className="border-hub-border-control bg-hub-input-surface text-hub-ink placeholder:text-hub-placeholder focus:border-hub-focus focus:ring-hub-focus/15 hover:border-hub-primary-border h-12 w-full rounded-xl border pr-12 pl-11 text-sm transition outline-none focus:ring-4"
-              />
-
-              <button
-                type="button"
-                aria-label={showPassword ? "Hide password" : "Show password"}
-                onClick={() => setShowPassword(!showPassword)}
-                className="text-hub-subtle hover:text-hub-body absolute top-1/2 right-4 -translate-y-1/2 transition-colors"
-              >
-                {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
-              </button>
-            </div>
-
-            {errors.password ? (
-              <p
-                id="password-error"
-                role="alert"
-                className="text-hub-danger mt-1.5 text-xs"
-              >
-                {errors.password.message}
-              </p>
-            ) : (
-              <p id="password-hint" className="text-hub-muted mt-2 text-xs">
-                Use at least 8 characters.
-              </p>
-            )}
-          </div>
+          <PasswordField
+            id="password"
+            label="Password"
+            autoComplete="new-password"
+            placeholder="Create a password"
+            registration={register("password")}
+            error={errors.password?.message}
+            hint="Use at least 8 characters."
+          />
 
           {/* Confirm password */}
-          <div>
-            <label
-              htmlFor="confirmPassword"
-              className="text-hub-body mb-2 block text-sm font-semibold"
-            >
-              Confirm password
-            </label>
-
-            <div className="relative">
-              <LockKeyhole
-                size={18}
-                className="text-hub-subtle absolute top-1/2 left-4 -translate-y-1/2"
-              />
-
-              <input
-                id="confirmPassword"
-                type={showConfirmPassword ? "text" : "password"}
-                autoComplete="new-password"
-                placeholder="Re-enter your password"
-                aria-invalid={!!errors.confirmPassword}
-                aria-describedby={
-                  errors.confirmPassword ? "confirmPassword-error" : undefined
-                }
-                {...register("confirmPassword")}
-                className="border-hub-border-control bg-hub-input-surface text-hub-ink placeholder:text-hub-placeholder focus:border-hub-focus focus:ring-hub-focus/15 hover:border-hub-primary-border h-12 w-full rounded-xl border pr-12 pl-11 text-sm transition outline-none focus:ring-4"
-              />
-
-              <button
-                type="button"
-                aria-label={
-                  showConfirmPassword
-                    ? "Hide confirm password"
-                    : "Show confirm password"
-                }
-                onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-                className="text-hub-subtle hover:text-hub-body absolute top-1/2 right-4 -translate-y-1/2 transition-colors"
-              >
-                {showConfirmPassword ? <EyeOff size={18} /> : <Eye size={18} />}
-              </button>
-            </div>
-
-            {errors.confirmPassword && (
-              <p
-                id="confirmPassword-error"
-                role="alert"
-                className="text-hub-danger mt-1.5 text-xs"
-              >
-                {errors.confirmPassword.message}
-              </p>
-            )}
-          </div>
+          <PasswordField
+            id="confirmPassword"
+            label="Confirm password"
+            autoComplete="new-password"
+            placeholder="Re-enter your password"
+            registration={register("confirmPassword")}
+            error={errors.confirmPassword?.message}
+          />
 
           {/* Terms */}
           <div className="pt-1">
