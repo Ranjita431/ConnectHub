@@ -1,0 +1,9 @@
+﻿services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: connecthub:week3
+    ports:
+      - "3000:3000"
+    restart: unless-stopped
