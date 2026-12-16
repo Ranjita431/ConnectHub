@@ -1,6 +1,5 @@
 ﻿import type { Metadata } from "next"
 import { Geist, Geist_Mono } from "next/font/google"
-import { ConnectHubCursor } from "@/components/layout/connecthub-cursor"
 import { ThemeProvider } from "@/components/layout/theme-provider"
 import { TooltipProvider } from "@/components/ui/tooltip"
 import { Toaster } from "@/components/ui/sonner"
@@ -46,7 +45,6 @@ export default function RootLayout({
           <TooltipProvider>
             {children}
             <Toaster position="top-right" />
-            <ConnectHubCursor />
           </TooltipProvider>
         </ThemeProvider>
       </body>

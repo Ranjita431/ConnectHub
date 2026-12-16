@@ -1,15 +1,8 @@
-"use client"
+﻿"use client"
 
-import { useState } from "react"
+import PasswordField from "@/features/auth/components/password-field"
 import Link from "next/link"
-import {
-  ArrowRight,
-  Eye,
-  EyeOff,
-  LockKeyhole,
-  Mail,
-  ShieldCheck,
-} from "lucide-react"
+import { ArrowRight, Mail, LockKeyhole, ShieldCheck } from "lucide-react"
 import { useRouter, useSearchParams } from "next/navigation"
 import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
@@ -19,7 +12,6 @@ import {
 } from "@/features/auth/schemas/auth"
 
 export default function SignInForm() {
-  const [showPassword, setShowPassword] = useState(false)
   const router = useRouter()
   const searchParams = useSearchParams()
   const registered = searchParams.get("registered") === "true"
@@ -107,15 +99,14 @@ export default function SignInForm() {
             )}
           </div>
 
-          <div>
-            <div className="mb-2 flex items-center justify-between">
-              <label
-                htmlFor="password"
-                className="text-hub-body text-sm font-semibold"
-              >
-                Password
-              </label>
-
+          <PasswordField
+            id="password"
+            label="Password"
+            autoComplete="current-password"
+            placeholder="Enter your password"
+            registration={register("password")}
+            error={errors.password?.message}
+            labelAccessory={
               <button
                 type="button"
                 onClick={() => {
@@ -125,47 +116,8 @@ export default function SignInForm() {
               >
                 Forgot password?
               </button>
-            </div>
-
-            <div className="relative">
-              <LockKeyhole
-                size={18}
-                className="text-hub-subtle absolute top-1/2 left-4 -translate-y-1/2"
-              />
-
-              <input
-                id="password"
-                type={showPassword ? "text" : "password"}
-                autoComplete="current-password"
-                placeholder="Enter your password"
-                aria-invalid={Boolean(errors.password)}
-                aria-describedby={
-                  errors.password ? "password-error" : undefined
-                }
-                {...register("password")}
-                className="border-hub-border-control bg-hub-input-surface text-hub-ink placeholder:text-hub-placeholder focus:border-hub-focus focus:ring-hub-focus/15 hover:border-hub-primary-border h-12 w-full rounded-xl border pr-12 pl-11 text-sm transition outline-none focus:ring-4"
-              />
-
-              <button
-                type="button"
-                aria-label={showPassword ? "Hide password" : "Show password"}
-                onClick={() => setShowPassword(!showPassword)}
-                className="text-hub-subtle hover:text-hub-body absolute top-1/2 right-4 -translate-y-1/2 transition-colors"
-              >
-                {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
-              </button>
-            </div>
-
-            {errors.password && (
-              <p
-                id="password-error"
-                role="alert"
-                className="text-hub-danger mt-1.5 text-xs"
-              >
-                {errors.password.message}
-              </p>
-            )}
-          </div>
+            }
+          />
 
           <label className="flex cursor-pointer items-center gap-2.5">
             <input

@@ -1,0 +1,68 @@
+import type { User } from "@/types"
+
+export const demoPeople: User[] = [
+  {
+    id: "samira-patel",
+    name: "Samira Patel",
+    role: "Illustrator & zine maker",
+    bio: "Collecting little stories, drawing in the margins, and always up for a slow coffee.",
+    interests: ["Drawing", "Zines", "Independent art"],
+    color: "bg-[#f1ddd3] text-[#915b47]",
+  },
+  {
+    id: "jordan-lee",
+    name: "Jordan Lee",
+    role: "Urban gardener",
+    bio: "Turning a tiny city balcony into a home for herbs, tomatoes, and bees.",
+    interests: ["Gardening", "Photo walks", "Slow living"],
+    color: "bg-[#e2ead7] text-[#526c42]",
+  },
+  {
+    id: "noa-williams",
+    name: "Noa Williams",
+    role: "Product designer",
+    bio: "Design-minded, always reading, and happiest when ideas become useful things.",
+    interests: ["Design", "Books", "Creative tools"],
+    color: "bg-hub-primary-soft text-hub-primary-deep",
+  },
+  {
+    id: "maya-chen",
+    name: "Maya Chen",
+    role: "Artist & curious person",
+    bio: "Making more things before they feel ready. Currently learning to print.",
+    interests: ["Printmaking", "Illustration", "Music"],
+    color: "bg-[#f1ddd3] text-[#915b47]",
+  },
+  {
+    id: "noah-williams",
+    name: "Noah Williams",
+    role: "Librarian",
+    bio: "Connecting people with books they didn't know they needed.",
+    interests: ["Reading", "Local history", "Film"],
+    color: "bg-hub-primary-soft text-hub-primary-deep",
+  },
+  {
+    id: "avery-brooks",
+    name: "Avery Brooks",
+    role: "Community cook",
+    bio: "Making weeknight dinners feel like a reason to gather.",
+    interests: ["Cooking", "Food stories", "Gardening"],
+    color: "bg-[#f2e5cc] text-[#876334]",
+  },
+  {
+    id: "eli-navarro",
+    name: "Eli Navarro",
+    role: "Sound designer",
+    bio: "Field recordings, strange instruments, and the good sounds of a city.",
+    interests: ["Music", "Sound art", "Technology"],
+    color: "bg-[#dce9ec] text-[#416b75]",
+  },
+  {
+    id: "camila-rocha",
+    name: "Camila Rocha",
+    role: "Outdoor educator",
+    bio: "Helping people feel at home outside, one small trail at a time.",
+    interests: ["Hiking", "Nature", "Photography"],
+    color: "bg-[#e2ead7] text-[#526c42]",
+  },
+]

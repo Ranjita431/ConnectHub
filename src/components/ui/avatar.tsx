@@ -1,5 +1,6 @@
-import type { HTMLAttributes } from "react"
+﻿import type { HTMLAttributes } from "react"
 import { cn } from "@/lib/utils"
+import { initials } from "@/lib/utils/initials"
 
 type AvatarProps = HTMLAttributes<HTMLDivElement> & {
   name: string
@@ -21,13 +22,7 @@ function Avatar({
   className,
   ...props
 }: AvatarProps) {
-  const initials = name
-    .trim()
-    .split(/\s+/)
-    .map((part) => part[0])
-    .slice(0, 2)
-    .join("")
-    .toUpperCase()
+  const avatarInitials = initials(name)
 
   return (
     <div
@@ -44,7 +39,7 @@ function Avatar({
         // eslint-disable-next-line @next/next/no-img-element
         <img src={imageUrl} alt="" className="size-full object-cover" />
       ) : (
-        initials
+        avatarInitials
       )}
     </div>
   )
