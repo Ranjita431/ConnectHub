@@ -4,7 +4,10 @@
 ): string {
   const targetDate = date instanceof Date ? date : new Date(date)
 
-  if (Number.isNaN(targetDate.getTime()) || Number.isNaN(now.getTime())) {
+  if (
+    Number.isNaN(targetDate.getTime()) ||
+    Number.isNaN(now.getTime())
+  ) {
     return "Unknown time"
   }
 
@@ -27,9 +30,9 @@
   ]
 
   const absoluteDifference = Math.abs(differenceInSeconds)
-  const selectedUnit =
-    units.find(({ limit }) => absoluteDifference < limit) ??
-    units[units.length - 1]
+  const selectedUnit = units.find(
+    ({ limit }) => absoluteDifference < limit,
+  ) ?? units[units.length - 1]
 
   return formatter.format(
     Math.round(differenceInSeconds / selectedUnit.seconds),

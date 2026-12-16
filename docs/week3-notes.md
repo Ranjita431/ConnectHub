@@ -71,20 +71,22 @@ A client boundary should remain where browser interaction or client-only hooks a
 
 ## 2. Retained useEffect Hooks
 
-There are 10 useEffect calls across 7 files. They synchronize React state with external systems or manage browser-side effects.
+There are 12 useEffect calls across 8 files. They synchronize React state with external systems.
 
-| File                                                 | Responsibility                        | Reason                                                                  |
-| ---------------------------------------------------- | ------------------------------------- | ----------------------------------------------------------------------- |
-| `src/app/error.tsx`                                  | Error reporting                       | Performs error-reporting side effects.                                  |
-| `src/components/features/messages/messages-page.tsx` | Clear reply timeout                   | Prevents delayed callbacks after unmounting.                            |
-| `src/components/features/messages/messages-page.tsx` | Mark conversation read                | Synchronizes read status with selection.                                |
-| `src/components/features/reels/reels-page.tsx`       | Observe video visibility              | Uses IntersectionObserver to manage video visibility behavior.          |
-| `src/components/landing/landing-header.tsx`          | Escape-key listener                   | Supports keyboard menu dismissal.                                       |
-| `src/components/layout/connecthub-cursor.tsx`        | Detect pointer and motion preferences | Tracks pointer capability and reduced-motion preference.                |
-| `src/components/layout/connecthub-cursor.tsx`        | Custom cursor lifecycle               | Manages pointer listeners, animation frames, cursor state, and cleanup. |
-| `src/components/layout/profile-menu.tsx`             | Outside-click and Escape handling     | Synchronizes menu state with browser events.                            |
-| `src/lib/demo-platform-state.tsx`                    | Restore demo state                    | Loads localStorage after mounting.                                      |
-| `src/lib/demo-platform-state.tsx`                    | Persist demo state                    | Saves state after hydration.                                            |
+| File                                       | Responsibility                    | Reason                                       |
+| ------------------------------------------ | --------------------------------- | -------------------------------------------- |
+| src/app/error.tsx                          | Error logging                     | Performs error-reporting side effects.       |
+| explore/category/explore-category-page.tsx | Restore likes and saves           | Reads browser storage after mounting.        |
+| explore/category/explore-category-page.tsx | Persist likes and saves           | Synchronizes state with localStorage.        |
+| explore/explore-page.tsx                   | Restore gallery likes             | Loads browser-persisted state.               |
+| explore/explore-page.tsx                   | Persist gallery likes             | Synchronizes state with storage.             |
+| messages/messages-page.tsx                 | Clear reply timeout               | Prevents delayed callbacks after unmounting. |
+| messages/messages-page.tsx                 | Mark conversation read            | Synchronizes read status with selection.     |
+| reels/reels-page.tsx                       | Observe video visibility          | Uses IntersectionObserver.                   |
+| landing/landing-header.tsx                 | Escape-key listener               | Supports keyboard menu dismissal.            |
+| layout/profile-menu.tsx                    | Outside-click and Escape handling | Synchronizes menu state with browser events. |
+| lib/demo-platform-state.tsx                | Restore demo state                | Loads localStorage after mounting.           |
+| lib/demo-platform-state.tsx                | Persist demo state                | Saves state after hydration.                 |
 
 ## 3. Next Improvements
 

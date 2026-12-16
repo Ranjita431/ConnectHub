@@ -45,7 +45,9 @@ describe("formatRelativeTime", () => {
   })
 
   it("returns a fallback for an invalid reference date", () => {
-    expect(formatRelativeTime(now, new Date("invalid"))).toBe("Unknown time")
+    expect(
+      formatRelativeTime(now, new Date("invalid")),
+    ).toBe("Unknown time")
   })
 
   it("formats the current time", () => {

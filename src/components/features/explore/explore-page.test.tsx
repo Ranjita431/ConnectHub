@@ -42,12 +42,10 @@ describe("ExplorePage filtering", () => {
       { target: { value: "librarian" } },
     )
 
-    expect(
-      screen.getByRole("link", { name: "Noah Williams" }),
-    ).toBeInTheDocument()
-    expect(
-      screen.queryByRole("link", { name: "Avery Brooks" }),
-    ).not.toBeInTheDocument()
+    expect(screen.getByRole("link", { name: "Noah Williams" }))
+      .toBeInTheDocument()
+    expect(screen.queryByRole("link", { name: "Avery Brooks" }))
+      .not.toBeInTheDocument()
   })
 
   it("filters people by interest", () => {
@@ -56,12 +54,10 @@ describe("ExplorePage filtering", () => {
     renderExplorePage()
     openPeopleTab()
 
-    expect(
-      screen.getByRole("link", { name: "Avery Brooks" }),
-    ).toBeInTheDocument()
-    expect(
-      screen.queryByRole("link", { name: "Camila Rocha" }),
-    ).not.toBeInTheDocument()
+    expect(screen.getByRole("link", { name: "Avery Brooks" }))
+      .toBeInTheDocument()
+    expect(screen.queryByRole("link", { name: "Camila Rocha" }))
+      .not.toBeInTheDocument()
   })
 
   it("applies search query and interest filters together", () => {
@@ -77,12 +73,10 @@ describe("ExplorePage filtering", () => {
       { target: { value: "community cook" } },
     )
 
-    expect(
-      screen.getByRole("link", { name: "Avery Brooks" }),
-    ).toBeInTheDocument()
-    expect(
-      screen.queryByRole("link", { name: "Noah Williams" }),
-    ).not.toBeInTheDocument()
+    expect(screen.getByRole("link", { name: "Avery Brooks" }))
+      .toBeInTheDocument()
+    expect(screen.queryByRole("link", { name: "Noah Williams" }))
+      .not.toBeInTheDocument()
   })
 
   it("shows an empty state when no people match", () => {
@@ -106,5 +100,29 @@ describe("ExplorePage filtering", () => {
     expect(
       within(peopleSection).queryByRole("link", { name: "Noah Williams" }),
     ).not.toBeInTheDocument()
+  })
+
+    it("toggles a gallery like and restores its original state", async () => {
+    renderExplorePage()
+
+    const likeButton = screen.getByRole("button", {
+      name: "Like In the print studio",
+    })
+
+    expect(likeButton).toHaveAttribute("aria-pressed", "false")
+
+    fireEvent.click(likeButton)
+
+    expect(
+      screen.getByRole("button", { name: "Unlike In the print studio" }),
+    ).toHaveAttribute("aria-pressed", "true")
+
+    fireEvent.click(
+      screen.getByRole("button", { name: "Unlike In the print studio" }),
+    )
+
+    expect(
+      screen.getByRole("button", { name: "Like In the print studio" }),
+    ).toHaveAttribute("aria-pressed", "false")
   })
 })

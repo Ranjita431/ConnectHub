@@ -1,6 +1,6 @@
 ﻿"use client"
 
-import { useMemo, useState } from "react"
+import { useEffect, useMemo, useState } from "react"
 import Link from "next/link"
 import { usePathname, useRouter, useSearchParams } from "next/navigation"
 import {
@@ -24,7 +24,17 @@ import {
 } from "@/components/features/shared/segmented-tabs"
 import { Badge } from "@/components/ui/badge"
 import { demoInterests, demoPeople } from "@/lib/demo-platform"
+import { createCategorySlug } from "@/lib/explore-categories"
 import { useDemoPlatform } from "@/lib/demo-platform-state"
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog"
+
+const GALLERY_LIKES_STORAGE_KEY = "connecthub-explore-gallery-likes"
 
 const exploreTabs = [
   { id: "all", label: "Everything" },
@@ -80,14 +90,56 @@ const galleryItems = [
 export function ExplorePage() {
   const [query, setQuery] = useState("")
   const [activeTab, setActiveTab] = useState("all")
-  const [likedGalleryItems, setLikedGalleryItems] = useState<Set<string>>(
-    new Set(),
-  )
+  const [likedGalleryItems, setLikedGalleryItems] =
+    useState<Set<string> | null>(null)
+  const [selectedGalleryItem, setSelectedGalleryItem] = useState<
+    (typeof galleryItems)[number] | null
+  >(null)
 
   const router = useRouter()
   const pathname = usePathname()
   const searchParams = useSearchParams()
   const { state } = useDemoPlatform()
+
+  useEffect(() => {
+    let frameId: number
+
+    try {
+      const storedLikes = window.localStorage.getItem(GALLERY_LIKES_STORAGE_KEY)
+      const parsedLikes: unknown = storedLikes ? JSON.parse(storedLikes) : []
+
+      const validLikes = Array.isArray(parsedLikes)
+        ? parsedLikes.filter(
+            (id): id is string =>
+              typeof id === "string" &&
+              galleryItems.some((item) => item.id === id),
+          )
+        : []
+
+      frameId = window.requestAnimationFrame(() => {
+        setLikedGalleryItems(new Set(validLikes))
+      })
+    } catch {
+      frameId = window.requestAnimationFrame(() => {
+        setLikedGalleryItems(new Set())
+      })
+    }
+
+    return () => window.cancelAnimationFrame(frameId)
+  }, [])
+
+  useEffect(() => {
+    if (likedGalleryItems === null) return
+
+    try {
+      window.localStorage.setItem(
+        GALLERY_LIKES_STORAGE_KEY,
+        JSON.stringify([...likedGalleryItems]),
+      )
+    } catch {
+      // Gallery likes remain usable in memory if storage is unavailable.
+    }
+  }, [likedGalleryItems])
 
   const selectedInterest = searchParams.get("interest") ?? "All interests"
   const normalizedQuery = query.trim().toLowerCase()
@@ -173,7 +225,7 @@ export function ExplorePage() {
 
   function toggleGalleryLike(id: string) {
     setLikedGalleryItems((current) => {
-      const next = new Set(current)
+      const next = new Set(current ?? [])
 
       if (next.has(id)) {
         next.delete(id)
@@ -335,21 +387,35 @@ export function ExplorePage() {
           <div className="flex gap-2 overflow-x-auto pb-1">
             {["All interests", ...interests].map((interest) => {
               const isSelected = selectedInterest === interest
+              const chipClassName = `focus-visible:outline-hub-focus inline-flex min-h-9 shrink-0 items-center rounded-full border px-4 text-[11px] font-medium transition-all focus-visible:outline-2 focus-visible:outline-offset-1 motion-reduce:transition-none ${
+                isSelected
+                  ? "border-hub-primary-mid bg-hub-primary text-white shadow-sm shadow-[#6E19C6]/20"
+                  : "border-hub-border bg-hub-surface text-hub-body-muted hover:border-hub-primary-light hover:bg-hub-primary-wash hover:text-hub-brand-mark"
+              }`
+
+              if (interest === "All interests") {
+                return (
+                  <button
+                    key={interest}
+                    type="button"
+                    aria-pressed={isSelected}
+                    onClick={() => chooseInterest(interest)}
+                    className={chipClassName}
+                  >
+                    {interest}
+                  </button>
+                )
+              }
 
               return (
-                <button
+                <Link
                   key={interest}
-                  type="button"
-                  aria-pressed={isSelected}
-                  onClick={() => chooseInterest(interest)}
-                  className={`focus-visible:outline-hub-focus min-h-9 shrink-0 rounded-full border px-4 text-[11px] font-medium transition-all focus-visible:outline-2 focus-visible:outline-offset-1 motion-reduce:transition-none ${
-                    isSelected
-                      ? "border-hub-primary-mid bg-hub-primary text-white shadow-sm shadow-[#6E19C6]/20"
-                      : "border-hub-border bg-hub-surface text-hub-body-muted hover:border-hub-primary-light hover:bg-hub-primary-wash hover:text-hub-brand-mark"
-                  }`}
+                  href={`/explore/category/${createCategorySlug(interest)}`}
+                  className={chipClassName}
+                  aria-label={`Explore ${interest}`}
                 >
                   {interest}
-                </button>
+                </Link>
               )
             })}
           </div>
@@ -426,20 +492,27 @@ export function ExplorePage() {
 
             <div className="columns-2 gap-3 sm:columns-3 lg:columns-4">
               {galleryItems.map((item) => {
-                const isLiked = likedGalleryItems.has(item.id)
+                const isLiked = likedGalleryItems?.has(item.id) ?? false
 
                 return (
                   <figure
                     key={item.id}
                     className={`group border-hub-border bg-hub-primary-soft relative mb-3 break-inside-avoid overflow-hidden rounded-2xl border shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-[#48216D]/10 motion-reduce:transform-none motion-reduce:transition-none ${item.height}`}
                   >
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={item.url}
-                      alt={item.title}
-                      loading="lazy"
-                      className="size-full object-cover transition-transform duration-700 group-hover:scale-105 motion-reduce:transition-none"
-                    />
+                    <button
+                      type="button"
+                      onClick={() => setSelectedGalleryItem(item)}
+                      aria-label={`View ${item.title}`}
+                      className="block size-full cursor-zoom-in text-left"
+                    >
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={item.url}
+                        alt={item.title}
+                        loading="lazy"
+                        className="size-full object-cover transition-transform duration-700 group-hover:scale-105 motion-reduce:transition-none"
+                      />
+                    </button>
 
                     <div
                       aria-hidden="true"
@@ -592,6 +665,37 @@ export function ExplorePage() {
           </section>
         )}
       </TabPanel>
+
+      <Dialog
+        open={Boolean(selectedGalleryItem)}
+        onOpenChange={(open) => {
+          if (!open) setSelectedGalleryItem(null)
+        }}
+      >
+        <DialogContent className="border-hub-border bg-hub-surface max-w-3xl p-3 sm:p-5">
+          {selectedGalleryItem && (
+            <>
+              <DialogHeader className="pr-8">
+                <DialogTitle className="text-hub-ink">
+                  {selectedGalleryItem.title}
+                </DialogTitle>
+                <DialogDescription>
+                  {selectedGalleryItem.category}
+                </DialogDescription>
+              </DialogHeader>
+
+              <div className="bg-hub-primary-soft flex max-h-[75vh] items-center justify-center overflow-hidden rounded-xl">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={selectedGalleryItem.url}
+                  alt={selectedGalleryItem.title}
+                  className="max-h-[75vh] w-full object-contain"
+                />
+              </div>
+            </>
+          )}
+        </DialogContent>
+      </Dialog>
 
       <DemoNote>
         Profiles and communities are illustrative. Connection and join actions

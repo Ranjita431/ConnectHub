@@ -1,5 +1,5 @@
-import { describe, expect, it } from "vitest"
-import { signInSchema, signUpSchema } from "./schemas"
+﻿import { describe, expect, it } from "vitest"
+import { signInSchema, signUpSchema } from "./auth"
 
 describe("signInSchema", () => {
   it("accepts valid sign-in data", () => {

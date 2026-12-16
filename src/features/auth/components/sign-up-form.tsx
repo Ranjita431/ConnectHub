@@ -1,4 +1,4 @@
-"use client"
+﻿"use client"
 
 import PasswordField from "@/features/auth/components/password-field"
 import { useRouter } from "next/navigation"
@@ -7,7 +7,7 @@ import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { ArrowRight, Mail, UserRound, ShieldCheck } from "lucide-react"
 
-import { signUpSchema, type SignUpFormValues } from "@/features/auth/schemas"
+import { signUpSchema, type SignUpFormValues } from "@/features/auth/schemas/auth"
 
 export default function SignUpForm() {
   const router = useRouter()
