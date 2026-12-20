@@ -1,5 +1,7 @@
+﻿
 "use client"
 
+import { useState } from "react"
 import PasswordField from "@/features/auth/components/password-field"
 import { useRouter } from "next/navigation"
 import Link from "next/link"
@@ -7,15 +9,16 @@ import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { ArrowRight, Mail, UserRound, ShieldCheck } from "lucide-react"
 
-import { signUpSchema, type SignUpFormValues } from "@/features/auth/schemas"
+import { signUpSchema, type SignUpFormValues } from "@/features/auth/schemas/auth"
 
 export default function SignUpForm() {
   const router = useRouter()
+  const [serverError, setServerError] = useState("")
 
   const {
     register,
     handleSubmit,
-    formState: { errors },
+    formState: { errors, isSubmitting },
   } = useForm<SignUpFormValues>({
     resolver: zodResolver(signUpSchema),
     defaultValues: {
@@ -27,9 +30,32 @@ export default function SignUpForm() {
     },
   })
 
-  function onSubmit() {
-    // Demo only: no credentials are stored or sent.
-    router.push("/sign-in?registered=true")
+  async function onSubmit(data: SignUpFormValues) {
+    setServerError("")
+
+    try {
+      const response = await fetch("/api/auth/sign-up", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(data),
+      })
+
+      const result: {
+        success: boolean
+        message: string
+      } = await response.json()
+
+      if (!response.ok) {
+        setServerError(result.message || "Unable to create your account.")
+        return
+      }
+
+      router.push("/sign-in?registered=true")
+    } catch {
+      setServerError("Unable to connect to the server. Please try again.")
+    }
   }
 
   return (
@@ -196,12 +222,23 @@ export default function SignUpForm() {
             )}
           </div>
 
+          {/* Server error */}
+          {serverError && (
+            <p
+              role="alert"
+              className="text-hub-danger rounded-xl bg-red-50 px-4 py-3 text-sm"
+            >
+              {serverError}
+            </p>
+          )}
+
           {/* Submit */}
           <button
             type="submit"
-            className="bg-hub-primary hover:bg-hub-primary-hover focus-visible:outline-hub-focus shadow-hub-primary/15 flex h-12 w-full items-center justify-center gap-2 rounded-xl text-sm font-semibold text-white shadow-lg transition hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2"
+            disabled={isSubmitting}
+            className="bg-hub-primary hover:bg-hub-primary-hover focus-visible:outline-hub-focus shadow-hub-primary/15 flex h-12 w-full items-center justify-center gap-2 rounded-xl text-sm font-semibold text-white shadow-lg transition hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
           >
-            Create account
+            {isSubmitting ? "Creating account..." : "Create account"}
             <ArrowRight size={17} />
           </button>
         </form>
@@ -209,7 +246,7 @@ export default function SignUpForm() {
         {/* Privacy note */}
         <div className="text-hub-muted mt-6 flex items-center justify-center gap-2 text-xs">
           <ShieldCheck size={16} className="text-hub-success" />
-          Your information stays private in this demo.
+          Your information is handled securely in this demo.
         </div>
 
         {/* Sign in link */}
@@ -225,7 +262,7 @@ export default function SignUpForm() {
       </div>
 
       <p className="text-hub-muted mt-5 text-center text-xs">
-        Demonstration only. No credentials are stored and no account is created.
+        Demonstration only. Accounts are stored temporarily in server memory.
       </p>
     </div>
   )

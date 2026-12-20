@@ -1487,25 +1487,6 @@ html:has(.landing-page) {
   outline-color: #6e19c6;
 }
 
-html:has(.landing-page)[data-connecthub-cursor="active"]
-  .connecthub-cursor__dot {
-  background: #6e19c6;
-  box-shadow: 0 0 9px 2px rgb(110 25 198 / 22%);
-}
-
-html:has(.landing-page)[data-connecthub-cursor="active"]
-  .connecthub-cursor__ring {
-  border-color: rgb(110 25 198 / 32%);
-}
-
-html:has(
-    .landing-page
-  )[data-connecthub-cursor="active"][data-cursor-hover="true"]
-  .connecthub-cursor__ring {
-  border-color: rgb(110 25 198 / 52%);
-  background: rgb(110 25 198 / 5%);
-}
-
 .landing-page .introSection {
   position: relative;
   overflow: hidden;

@@ -1,5 +1,5 @@
-﻿import { beforeEach, describe, expect, it, vi } from "vitest"
-import { render, screen } from "@testing-library/react"
+﻿import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
+import { render, screen, waitFor } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
 import SignInForm from "./sign-in-form"
 
@@ -15,6 +15,11 @@ vi.mock("next/navigation", () => ({
 describe("SignInForm", () => {
   beforeEach(() => {
     vi.clearAllMocks()
+    vi.stubGlobal("fetch", vi.fn())
+  })
+
+  afterEach(() => {
+    vi.unstubAllGlobals()
   })
 
   it("renders the sign-in form fields", () => {
@@ -38,6 +43,7 @@ describe("SignInForm", () => {
     expect(
       await screen.findByText("Password must contain at least 8 characters."),
     ).toBeInTheDocument()
+    expect(fetch).not.toHaveBeenCalled()
     expect(push).not.toHaveBeenCalled()
   })
 
@@ -50,28 +56,79 @@ describe("SignInForm", () => {
     expect(password).toHaveAttribute("type", "password")
 
     await user.click(screen.getByRole("button", { name: "Show password" }))
-
     expect(password).toHaveAttribute("type", "text")
-    expect(
-      screen.getByRole("button", { name: "Hide password" }),
-    ).toBeInTheDocument()
 
     await user.click(screen.getByRole("button", { name: "Hide password" }))
-
     expect(password).toHaveAttribute("type", "password")
-    expect(
-      screen.getByRole("button", { name: "Show password" }),
-    ).toBeInTheDocument()
   })
 
-  it("navigates to home after valid submission", async () => {
+  it("sends credentials to the API and navigates after successful sign-in", async () => {
     const user = userEvent.setup()
+
+    vi.mocked(fetch).mockResolvedValue({
+      ok: true,
+      json: async () => ({
+        success: true,
+        message: "Sign-in successful.",
+      }),
+    } as Response)
+
     render(<SignInForm />)
 
     await user.type(screen.getByLabelText("Email address"), "alex@example.com")
     await user.type(screen.getByLabelText("Password"), "securepass123")
     await user.click(screen.getByRole("button", { name: /sign in/i }))
 
-    expect(push).toHaveBeenCalledWith("/home")
+    await waitFor(() => {
+      expect(push).toHaveBeenCalledWith("/home")
+    })
+
+    expect(fetch).toHaveBeenCalledWith(
+      "/api/auth/sign-in",
+      expect.objectContaining({ method: "POST" }),
+    )
+  })
+
+  it("displays an error when the API rejects the credentials", async () => {
+    const user = userEvent.setup()
+
+    vi.mocked(fetch).mockResolvedValue({
+      ok: false,
+      json: async () => ({
+        success: false,
+        message: "Invalid email or password.",
+      }),
+    } as Response)
+
+    render(<SignInForm />)
+
+    await user.type(screen.getByLabelText("Email address"), "alex@example.com")
+    await user.type(screen.getByLabelText("Password"), "wrongpass123")
+    await user.click(screen.getByRole("button", { name: /sign in/i }))
+
+    expect(
+      await screen.findByText("Invalid email or password."),
+    ).toBeInTheDocument()
+    expect(push).not.toHaveBeenCalled()
+  })
+
+  it("displays an error when the network request fails", async () => {
+    const user = userEvent.setup()
+
+    vi.mocked(fetch).mockRejectedValueOnce(new Error("Network error"))
+
+    render(<SignInForm />)
+
+    await user.type(screen.getByLabelText("Email address"), "alex@example.com")
+    await user.type(screen.getByLabelText("Password"), "securepass123")
+    await user.click(screen.getByRole("button", { name: /sign in/i }))
+
+    expect(
+      await screen.findByText(
+        "Unable to connect to the server. Please try again.",
+      ),
+    ).toBeInTheDocument()
+
+    expect(push).not.toHaveBeenCalled()
   })
 })

@@ -1,4 +1,6 @@
-"use client"
+﻿"use client"
+
+import { useState } from "react"
 
 import PasswordField from "@/features/auth/components/password-field"
 import Link from "next/link"
@@ -6,12 +8,16 @@ import { ArrowRight, Mail, LockKeyhole, ShieldCheck } from "lucide-react"
 import { useRouter, useSearchParams } from "next/navigation"
 import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
-import { signInSchema, type SignInFormValues } from "@/features/auth/schemas"
+import {
+  signInSchema,
+  type SignInFormValues,
+} from "@/features/auth/schemas/auth"
 
 export default function SignInForm() {
   const router = useRouter()
   const searchParams = useSearchParams()
   const registered = searchParams.get("registered") === "true"
+  const [serverError, setServerError] = useState("")
 
   const {
     register,
@@ -26,9 +32,32 @@ export default function SignInForm() {
     },
   })
 
-  function onSubmit() {
-    // Demo only: no credentials are stored or sent.
-    router.push("/home")
+  async function onSubmit(values: SignInFormValues) {
+    setServerError("")
+
+    try {
+      const response = await fetch("/api/auth/sign-in", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(values),
+      })
+
+      const result: {
+        success: boolean
+        message: string
+      } = await response.json()
+
+      if (!response.ok) {
+        setServerError(result.message)
+        return
+      }
+
+      router.push("/home")
+    } catch {
+      setServerError("Unable to connect to the server. Please try again.")
+    }
   }
 
   return (
@@ -115,6 +144,15 @@ export default function SignInForm() {
               </button>
             }
           />
+
+          {serverError && (
+            <p
+              role="alert"
+              className="text-hub-danger rounded-xl bg-red-50 px-4 py-3 text-sm"
+            >
+              {serverError}
+            </p>
+          )}
 
           <label className="flex cursor-pointer items-center gap-2.5">
             <input
