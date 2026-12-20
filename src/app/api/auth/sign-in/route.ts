@@ -1,5 +1,6 @@
 ﻿import { NextResponse } from "next/server"
 import { signInSchema } from "@/features/auth/schemas/auth"
+import { findUser, verifyPassword } from "@/lib/demo-users"
 
 export async function POST(request: Request) {
   try {
@@ -20,8 +21,9 @@ export async function POST(request: Request) {
 
     const { email, password } = validation.data
 
-    // Demo credentials only. No real authentication is performed.
-    if (email !== "alex@example.com" || password !== "securepass123") {
+    const user = findUser(email)
+
+    if (!user || !verifyPassword(user, password)) {
       return NextResponse.json(
         {
           success: false,
@@ -36,9 +38,9 @@ export async function POST(request: Request) {
         success: true,
         message: "Sign-in successful.",
         user: {
-          id: "alex",
-          name: "Alex Morgan",
-          email,
+          id: user.id,
+          name: user.fullName,
+          email: user.email,
         },
       },
       { status: 200 },

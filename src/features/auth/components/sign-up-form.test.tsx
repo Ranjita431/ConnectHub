@@ -1,5 +1,12 @@
-﻿import { beforeEach, describe, expect, it, vi } from "vitest"
-import { render, screen } from "@testing-library/react"
+﻿import {
+  afterEach,
+  beforeEach,
+  describe,
+  expect,
+  it,
+  vi,
+} from "vitest"
+import { render, screen, waitFor } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
 import SignUpForm from "./sign-up-form"
 
@@ -14,6 +21,10 @@ vi.mock("next/navigation", () => ({
 describe("SignUpForm", () => {
   beforeEach(() => {
     vi.clearAllMocks()
+  })
+
+  afterEach(() => {
+    vi.unstubAllGlobals()
   })
 
   it("renders all sign-up fields", () => {
@@ -47,6 +58,7 @@ describe("SignUpForm", () => {
     expect(
       await screen.findByText("You must accept the terms and conditions."),
     ).toBeInTheDocument()
+
     expect(push).not.toHaveBeenCalled()
   })
 
@@ -64,6 +76,7 @@ describe("SignUpForm", () => {
     expect(
       await screen.findByText("Passwords do not match."),
     ).toBeInTheDocument()
+
     expect(push).not.toHaveBeenCalled()
   })
 
@@ -84,6 +97,7 @@ describe("SignUpForm", () => {
 
     expect(password).toHaveAttribute("type", "text")
     expect(confirmPassword).toHaveAttribute("type", "text")
+
     expect(
       screen.getByRole("button", { name: "Hide password" }),
     ).toBeInTheDocument()
@@ -94,6 +108,18 @@ describe("SignUpForm", () => {
 
   it("navigates to sign-in after valid submission", async () => {
     const user = userEvent.setup()
+
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue({
+        ok: true,
+        json: async () => ({
+          success: true,
+          message: "Account created successfully.",
+        }),
+      }),
+    )
+
     render(<SignUpForm />)
 
     await user.type(screen.getByLabelText("Full name"), "Alex Morgan")
@@ -103,6 +129,13 @@ describe("SignUpForm", () => {
     await user.click(screen.getByLabelText(/I agree to the/i))
     await user.click(screen.getByRole("button", { name: /create account/i }))
 
-    expect(push).toHaveBeenCalledWith("/sign-in?registered=true")
+    await waitFor(() => {
+      expect(push).toHaveBeenCalledWith("/sign-in?registered=true")
+    })
+
+    expect(fetch).toHaveBeenCalledWith(
+      "/api/auth/sign-up",
+      expect.objectContaining({ method: "POST" }),
+    )
   })
 })
